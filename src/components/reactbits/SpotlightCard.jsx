@@ -1,5 +1,5 @@
 import { useCallback, useRef } from "react";
-import { token } from "../../lib/tokens.js";
+import { token } from "../../utils/theme/TokenUtility.js";
 
 /**
  * Lights the card under the pointer.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Renderer, Camera, Geometry, Program, Mesh } from "ogl";
-import { sparkPalette } from "../../lib/tokens.js";
+import { sparkPalette } from "../../utils/theme/TokenUtility.js";
 import useFrameLoop from "../../hooks/useFrameLoop.js";
 import { drawsInSoftware } from "../../services/rendering/SoftwareRendererService.js";
 
