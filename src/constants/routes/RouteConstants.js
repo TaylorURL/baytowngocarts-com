@@ -48,7 +48,7 @@ export const ROUTES = [
   {
     path: "privacy",
     prerender: "/privacy",
-    ...page(() => import("../../pages/PrivacyPage.jsx")),
+    ...page(() => import("../../views/legal/PrivacyView.jsx")),
   },
   {
     path: "terms",
