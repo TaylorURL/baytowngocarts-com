@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { NAV_ITEMS } from "../../lib/content/navigation.js";
+import { NAV_ITEMS } from "../../constants/navigation/NavigationConstants.js";
 import {
   CLOSED_DAYS_NOTE,
   CONTACT_INFO,
