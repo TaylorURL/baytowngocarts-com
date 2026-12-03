@@ -189,7 +189,7 @@ const PRODUCTS: Record<
 
 const PROMO_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
-/** A code nobody can guess or misread: no 0/O, no 1/I/L. */
+/** A code nobody can guess or misread: no characters that look alike (0 and O, 1, I and L). */
 export function newPromoCode(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(6));
   let suffix = "";
@@ -559,8 +559,6 @@ function contentFor(input: EmailInput): Content {
   }
 }
 
-/* ---------- HTML ---------- */
-
 function button(
   label: string,
   url: string,
@@ -666,8 +664,6 @@ ${block.rows
 </table>`;
   }
 }
-
-/* ---------- Text ---------- */
 
 function blockText(block: Block): string {
   switch (block.type) {
