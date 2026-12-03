@@ -15,7 +15,7 @@ import ErrorBoundary from "../shell/ErrorBoundary.jsx";
 import RotatingText from "../reactbits/RotatingText.jsx";
 import BlurText from "../reactbits/BlurText.jsx";
 import Magnet from "../reactbits/Magnet.jsx";
-import useImageSlideshow from "../../hooks/useImageSlideshow.js";
+import useImageSlideshow from "../../hooks/media/useImageSlideshow.js";
 import { whenStill } from "../../utils/timing/IdleUtility.js";
 import { srcSet } from "../../utils/images/ImageUtility.js";
 import {

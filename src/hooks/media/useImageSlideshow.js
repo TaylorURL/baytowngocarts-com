@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { whenStill } from "../utils/timing/IdleUtility.js";
+import { whenStill } from "../../utils/timing/IdleUtility.js";
 /**
  * The rotation begins once the page has arrived. A frame swapped behind the
  * headline while the rest of the document is still landing repaints the
