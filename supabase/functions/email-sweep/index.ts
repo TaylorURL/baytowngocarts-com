@@ -15,11 +15,11 @@ import {
   type EmailKind,
   type Kind,
   type Offer,
-} from "../_shared/services/email/MailTemplateService.ts";
+} from "../_shared/services/emails/MailTemplateService.ts";
 import {
   mailer,
   type OrderDue,
-} from "../_shared/services/email/MailService.ts";
+} from "../_shared/services/emails/MailService.ts";
 
 /* pg_cron posts every 30 s (orders only: settle open checkouts with Stripe, confirm new orders) and every 15 min (all kinds).
    The caller proves itself with x-sweep-secret from the database vault. */

@@ -4,7 +4,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkouts } from "../_shared/services/checkout/CheckoutService.ts";
 import { completer } from "../_shared/services/checkout/CheckoutCompleteService.ts";
-import { mailer } from "../_shared/services/email/MailService.ts";
+import { mailer } from "../_shared/services/emails/MailService.ts";
 
 /* The success page posts here to save the order and send its confirmation from what Stripe says was paid.
    The logic is in _shared/services/checkout/CheckoutCompleteService.ts; email-sweep covers buyers who never come back. */

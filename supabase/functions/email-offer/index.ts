@@ -7,8 +7,8 @@ import {
   newPromoCode,
   renderEmail,
   type Offer,
-} from "../_shared/services/email/MailTemplateService.ts";
-import { mailer } from "../_shared/services/email/MailService.ts";
+} from "../_shared/services/emails/MailTemplateService.ts";
+import { mailer } from "../_shared/services/emails/MailService.ts";
 
 /* Mails a one-time 10% code (mailing proves the address). One code per inbox ever, claimed in email_log first;
    sign-ups are rate-limited per network and site-wide. `dryRun` renders the email and touches nothing. */

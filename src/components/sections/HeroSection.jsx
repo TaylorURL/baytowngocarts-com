@@ -20,7 +20,7 @@ import {
   HERO_STATS,
   SLIDESHOW_INTERVAL_MS,
 } from "../../constants/home/HeroConstants.js";
-import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import {
   PHOTO_ATTEMPTS as FRAME_ATTEMPTS,
   announceRecovered,

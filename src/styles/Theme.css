@@ -119,7 +119,7 @@
   --ink-veil: color-mix(in srgb, var(--color-black) 65%, transparent);
   --ink-veil-soft: color-mix(in srgb, var(--color-black) 50%, transparent);
 
-  /* Read by canvas and WebGL through src/utils/theme/TokenUtility.js, so colours stay in this file. */
+  /* Read by canvas and WebGL through src/utils/themes/TokenUtility.js, so colours stay in this file. */
   --spark-primary: var(--color-race-500);
   --spark-secondary: var(--color-ignite-500);
   --spark-tertiary: var(--color-chalk);
