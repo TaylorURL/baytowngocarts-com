@@ -1,5 +1,5 @@
 import type { checkouts } from "./CheckoutService.ts";
-import type { mailer } from "../../MailService.ts";
+import type { mailer } from "../email/MailService.ts";
 import {
   isPaid,
   isSiteSession,
