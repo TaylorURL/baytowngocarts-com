@@ -200,7 +200,7 @@ body {
     outline-offset: 0;
   }
 
-  /* The OS select arrow ignores our colours, so it is hidden and redrawn from the palette. */
+  /* The OS select arrow ignores the site colours, so it is hidden and redrawn from the palette. */
   select {
     appearance: none;
     -webkit-appearance: none;
