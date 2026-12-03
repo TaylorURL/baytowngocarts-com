@@ -28,7 +28,7 @@ export const ROUTES = [
   {
     path: "pricing",
     prerender: "/pricing",
-    ...page(() => import("../../pages/PricingPage.jsx")),
+    ...page(() => import("../../views/pricing/PricingView.jsx")),
   },
   {
     path: "events",

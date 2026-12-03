@@ -1,31 +1,31 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { useToast } from "../hooks/toasts/useToast.js";
-import { BOUNCE_PRICING } from "../constants/attractions/BounceConstants.js";
+import { useToast } from "../../hooks/toasts/useToast.js";
+import { BOUNCE_PRICING } from "../../constants/attractions/BounceConstants.js";
 import {
   STRIPE_PRODUCTS,
   STRIPE_PARTY_PACKAGES,
-} from "../constants/checkout/StripeConstants.js";
-import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
-import SectionEyebrow from "../components/ui/SectionEyebrow.jsx";
-import { UNLIMITED_WRISTBAND_SPECIAL } from "../constants/promos/SpecialConstants.js";
-import useNovemberPromo from "../hooks/promos/useNovemberPromo.js";
-import { parsePriceString } from "../utils/pricing/PricingUtility.js";
-import { formatDollars } from "../utils/format/FormatUtility.js";
-import { useCart } from "../hooks/carts/useCart";
-import useHydrated from "../hooks/rendering/useHydrated.js";
-import Icon from "../components/ui/Icon.jsx";
-import PageHero from "../components/layout/PageHero.jsx";
-import SpotlightCard from "../components/reactbits/SpotlightCard.jsx";
-import TabButton from "../components/pricing/TabButton.jsx";
-import QuantityStepper from "../components/pricing/QuantityStepper.jsx";
-import RacingProductCard from "../components/pricing/RacingProductCard.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
+} from "../../constants/checkout/StripeConstants.js";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import SectionEyebrow from "../../components/ui/SectionEyebrow.jsx";
+import { UNLIMITED_WRISTBAND_SPECIAL } from "../../constants/promos/SpecialConstants.js";
+import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
+import { parsePriceString } from "../../utils/pricing/PricingUtility.js";
+import { formatDollars } from "../../utils/format/FormatUtility.js";
+import { useCart } from "../../hooks/carts/useCart";
+import useHydrated from "../../hooks/rendering/useHydrated.js";
+import Icon from "../../components/ui/Icon.jsx";
+import PageHero from "../../components/layout/PageHero.jsx";
+import SpotlightCard from "../../components/reactbits/SpotlightCard.jsx";
+import TabButton from "../../components/pricing/TabButton.jsx";
+import QuantityStepper from "../../components/pricing/QuantityStepper.jsx";
+import RacingProductCard from "../../components/pricing/RacingProductCard.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import {
   SHARE_IMAGE,
   SITE_URL,
   productSchema,
-} from "../utils/seo/SchemaUtility.js";
+} from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Go-Kart Prices & Wristbands | Speedway 146 Baytown",
@@ -113,7 +113,7 @@ const PRICING_SCHEMA = [...STRIPE_PRODUCTS, ...STRIPE_PARTY_PACKAGES].map(
     }),
 );
 
-const PricingPage = () => {
+const PricingView = () => {
   const navigate = useNavigate();
   const { addItems } = useCart();
   const [quantities, setQuantities] = useState({});
@@ -794,4 +794,4 @@ const PricingPage = () => {
   );
 };
 
-export default PricingPage;
+export default PricingView;
