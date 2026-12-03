@@ -55,7 +55,7 @@ const inline = new Beasties({
 const VIEWPORT =
   '<meta content="width=device-width, initial-scale=1.0" name="viewport" />';
 
-const { render, PRERENDER_PATHS } = await import("../dist-ssr/entry-server.js");
+const { render, PRERENDER_PATHS } = await import("../dist-ssr/EntryServer.js");
 const shell = readFileSync(join(DIST, "index.html"), "utf8");
 
 const escape = (value) =>
