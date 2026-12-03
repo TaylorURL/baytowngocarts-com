@@ -6,7 +6,7 @@ import {
   STRIPE_PRODUCTS,
   STRIPE_PARTY_PACKAGES,
 } from "../constants/checkout/StripeConstants.js";
-import { CONTACT_INFO } from "../lib/content/business.js";
+import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
 import SectionEyebrow from "../components/ui/SectionEyebrow.jsx";
 import { UNLIMITED_WRISTBAND_SPECIAL } from "../lib/content/specials.js";
 import useNovemberPromo from "../hooks/useNovemberPromo.js";

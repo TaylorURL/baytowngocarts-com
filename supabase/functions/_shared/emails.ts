@@ -12,7 +12,7 @@
  * The business details are written out here rather than imported from
  * src/lib/content, because an edge function is bundled from supabase/functions
  * alone.
- * They are the same values as src/lib/content/business.js, november.js,
+ * They are the same values as src/constants/business/BusinessConstants.js, november.js,
  * specials.js and src/constants/checkout/StripeConstants.js.
  */
 

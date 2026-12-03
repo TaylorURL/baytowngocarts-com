@@ -3,7 +3,7 @@ import TrackDivider from "../components/decor/TrackDivider.jsx";
 import TurfFringe from "../components/decor/TurfFringe.jsx";
 import Icon from "../components/ui/Icon.jsx";
 import Pill from "../components/ui/Pill.jsx";
-import { CONTACT_INFO } from "../lib/content/business.js";
+import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
 import {
   SHARE_IMAGE,

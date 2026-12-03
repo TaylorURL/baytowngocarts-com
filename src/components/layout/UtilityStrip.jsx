@@ -1,4 +1,4 @@
-import { CONTACT_INFO } from "../../lib/content/business.js";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
 import { NOVEMBER_PROMO } from "../../lib/content/november.js";
 import useNovemberPromo from "../../hooks/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";

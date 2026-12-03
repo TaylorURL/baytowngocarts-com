@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Button from "../ui/Button.jsx";
 import Icon from "../ui/Icon.jsx";
 import SectionEyebrow from "../ui/SectionEyebrow.jsx";
-import { CONTACT_INFO } from "../../lib/content/business.js";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
 import { PARTY_PROMO } from "../../lib/content/party.js";
 import Photo from "../ui/Photo.jsx";
 

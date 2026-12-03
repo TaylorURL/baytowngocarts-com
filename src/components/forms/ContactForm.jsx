@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Button from "../ui/Button.jsx";
 import Icon from "../ui/Icon.jsx";
-import { CONTACT_INFO } from "../../lib/content/business.js";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
 
 const INPUT_CLASS =
   "w-full px-4 py-3 bg-white border border-asphalt-200 rounded-md text-asphalt-900 focus:outline-none focus:ring-2 focus:ring-race-500 focus:border-race-500 transition-[border-color,box-shadow] duration-base";

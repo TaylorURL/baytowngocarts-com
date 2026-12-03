@@ -3,7 +3,7 @@ import {
   CLOSED_DAYS_NOTE,
   CONTACT_INFO,
   HOLIDAY_HOURS_NOTE,
-} from "../../lib/content/business.js";
+} from "../../constants/business/BusinessConstants.js";
 import { NOVEMBER_PROMO, hoursToPrint } from "../../lib/content/november.js";
 import useNovemberPromo from "../../hooks/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";

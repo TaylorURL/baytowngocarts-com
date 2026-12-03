@@ -5,7 +5,7 @@ import Icon from "../components/ui/Icon.jsx";
 import AuthShell from "../components/layout/AuthShell.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
 import { supabaseClient } from "../services/supabase/SupabaseService";
-import { CONTACT_INFO } from "../lib/content/business.js";
+import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
 import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 
 export const metadata = {

@@ -3,7 +3,7 @@ import {
   BUSINESS_HOURS,
   CONTACT_INFO,
   SOCIAL_URLS,
-} from "../../lib/content/business.js";
+} from "../../constants/business/BusinessConstants.js";
 import { NOVEMBER_PROMO } from "../../lib/content/november.js";
 
 export const SITE_URL = "https://baytowngokarts.com";

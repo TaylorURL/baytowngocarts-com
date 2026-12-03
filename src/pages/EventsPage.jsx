@@ -4,7 +4,7 @@ import PageHero from "../components/layout/PageHero.jsx";
 import SectionEyebrow from "../components/ui/SectionEyebrow.jsx";
 import SpotlightCard from "../components/reactbits/SpotlightCard.jsx";
 import Magnet from "../components/reactbits/Magnet.jsx";
-import { CONTACT_INFO } from "../lib/content/business.js";
+import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
 import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 import { srcSet } from "../utils/images/ImageUtility.js";
