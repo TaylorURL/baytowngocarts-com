@@ -4,7 +4,10 @@ import {
   CONTACT_INFO,
   HOLIDAY_HOURS_NOTE,
 } from "../../constants/business/BusinessConstants.js";
-import { NOVEMBER_PROMO, hoursToPrint } from "../../lib/content/november.js";
+import {
+  NOVEMBER_PROMO,
+  hoursToPrint,
+} from "../../constants/promos/NovemberPromoConstants.js";
 import useNovemberPromo from "../../hooks/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";
 

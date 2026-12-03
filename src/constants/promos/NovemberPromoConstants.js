@@ -1,5 +1,5 @@
 import { partsAt } from "../../utils/dates/TimeZoneUtility.js";
-import { BUSINESS_HOURS } from "../../constants/business/BusinessConstants.js";
+import { BUSINESS_HOURS } from "../business/BusinessConstants.js";
 
 /*
  * November, the one month the gate also opens on Thursday.

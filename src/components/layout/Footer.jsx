@@ -6,7 +6,10 @@ import {
   HOLIDAY_HOURS_NOTE,
   SOCIAL_URLS,
 } from "../../constants/business/BusinessConstants.js";
-import { NOVEMBER_PROMO, hoursToPrint } from "../../lib/content/november.js";
+import {
+  NOVEMBER_PROMO,
+  hoursToPrint,
+} from "../../constants/promos/NovemberPromoConstants.js";
 import useNovemberPromo from "../../hooks/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";
 import Wordmark from "./Wordmark.jsx";

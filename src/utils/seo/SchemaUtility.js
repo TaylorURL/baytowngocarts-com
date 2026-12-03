@@ -4,7 +4,7 @@ import {
   CONTACT_INFO,
   SOCIAL_URLS,
 } from "../../constants/business/BusinessConstants.js";
-import { NOVEMBER_PROMO } from "../../lib/content/november.js";
+import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js";
 
 export const SITE_URL = "https://baytowngokarts.com";
 export const SHARE_IMAGE = `${SITE_URL}/images/share-card.jpg`;

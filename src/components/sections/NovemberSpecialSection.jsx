@@ -2,7 +2,7 @@ import Button from "../ui/Button.jsx";
 import Icon from "../ui/Icon.jsx";
 import Pill from "../ui/Pill.jsx";
 import TurfFringe from "../decor/TurfFringe.jsx";
-import { NOVEMBER_PROMO } from "../../lib/content/november.js";
+import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js";
 import useNovemberPromo from "../../hooks/useNovemberPromo.js";
 
 /*

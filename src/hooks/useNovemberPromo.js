@@ -1,4 +1,4 @@
-import { novemberPromoOver } from "../lib/content/november.js";
+import { novemberPromoOver } from "../constants/promos/NovemberPromoConstants.js";
 import useHydrated from "./useHydrated.js";
 
 /*
