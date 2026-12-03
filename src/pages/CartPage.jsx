@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useCart, useCartHydrated } from "../hooks/useCart";
+import { useCart, useCartHydrated } from "../hooks/carts/useCart";
 import { useAuth } from "../hooks/auth/useAuth";
 import { supabaseClient } from "../services/supabase/SupabaseService";
 import { parsePriceString } from "../utils/pricing/PricingUtility.js";

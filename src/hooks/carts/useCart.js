@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { parsePriceString } from "../utils/pricing/PricingUtility.js";
+import { parsePriceString } from "../../utils/pricing/PricingUtility.js";
 import {
   STRIPE_PARTY_PACKAGES,
   STRIPE_PRODUCTS,
-} from "../constants/checkout/StripeConstants.js";
+} from "../../constants/checkout/StripeConstants.js";
 
 const CATALOG = new Map(
   [...STRIPE_PRODUCTS, ...STRIPE_PARTY_PACKAGES].map((product) => [

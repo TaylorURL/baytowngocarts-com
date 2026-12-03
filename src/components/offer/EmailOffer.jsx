@@ -11,7 +11,7 @@ import ErrorBoundary from "../shell/ErrorBoundary.jsx";
 import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 import { whenSettled } from "../../utils/timing/IdleUtility.js";
 import { hasStoredSession } from "../../services/supabase/SupabaseService.js";
-import { useCart } from "../../hooks/useCart.js";
+import { useCart } from "../../hooks/carts/useCart.js";
 
 const EmailOfferDialog = lazy(
   withBuildRefresh(() => import("./EmailOfferDialog.jsx")),

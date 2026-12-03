@@ -12,7 +12,7 @@ import { UNLIMITED_WRISTBAND_SPECIAL } from "../constants/promos/SpecialConstant
 import useNovemberPromo from "../hooks/useNovemberPromo.js";
 import { parsePriceString } from "../utils/pricing/PricingUtility.js";
 import { formatDollars } from "../utils/format/FormatUtility.js";
-import { useCart } from "../hooks/useCart";
+import { useCart } from "../hooks/carts/useCart";
 import useHydrated from "../hooks/useHydrated.js";
 import Icon from "../components/ui/Icon.jsx";
 import PageHero from "../components/layout/PageHero.jsx";

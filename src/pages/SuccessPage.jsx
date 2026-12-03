@@ -5,7 +5,7 @@ import Icon from "../components/ui/Icon.jsx";
 import AuthShell from "../components/layout/AuthShell.jsx";
 import { useAuth } from "../hooks/auth/useAuth";
 import { supabaseClient } from "../services/supabase/SupabaseService";
-import { useCart } from "../hooks/useCart";
+import { useCart } from "../hooks/carts/useCart";
 import { priceStringToCents } from "../utils/pricing/PricingUtility.js";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
 import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
