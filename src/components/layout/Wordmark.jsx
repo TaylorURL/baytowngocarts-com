@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { logoSrcSet } from "../../lib/images.js";
+import { logoSrcSet } from "../../utils/images/ImageUtility.js";
 
 const SIZES = {
   sm: { logo: "h-9 w-9", primary: "text-lg", secondary: "text-[10px]" },

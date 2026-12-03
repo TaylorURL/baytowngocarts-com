@@ -1,4 +1,4 @@
-import { logoSrcSet } from "../../lib/images.js";
+import { logoSrcSet } from "../../utils/images/ImageUtility.js";
 
 /*
  * The trackside board that stands in the verge of TrackDivider, planted under

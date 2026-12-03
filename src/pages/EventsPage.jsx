@@ -7,7 +7,7 @@ import Magnet from "../components/reactbits/Magnet.jsx";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
 import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
-import { srcSet } from "../lib/images.js";
+import { srcSet } from "../utils/images/ImageUtility.js";
 
 export const metadata = {
   title: "Birthday Parties & Group Events | Speedway 146",

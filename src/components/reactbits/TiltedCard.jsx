@@ -1,7 +1,7 @@
 import { useRef } from "react";
 // eslint-disable-next-line no-unused-vars -- `motion` used as a JSX namespace (<motion.div>)
 import { motion, useMotionValue, useSpring } from "motion/react";
-import { photoSize, srcSet } from "../../lib/images.js";
+import { photoSize, srcSet } from "../../utils/images/ImageUtility.js";
 
 const springValues = {
   damping: 30,

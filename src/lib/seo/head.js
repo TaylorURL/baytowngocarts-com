@@ -1,5 +1,5 @@
 import { BRAND } from "../content/brand.js";
-import { photoSize, srcSet } from "../images.js";
+import { photoSize, srcSet } from "../../utils/images/ImageUtility.js";
 import {
   SHARE_IMAGE,
   SITE_URL,

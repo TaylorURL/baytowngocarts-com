@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { srcSet } from "../../lib/images.js";
+import { srcSet } from "../../utils/images/ImageUtility.js";
 import {
   PHOTO_ATTEMPTS,
   announceRecovered,

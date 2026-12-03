@@ -17,7 +17,7 @@ import BlurText from "../reactbits/BlurText.jsx";
 import Magnet from "../reactbits/Magnet.jsx";
 import useImageSlideshow from "../../hooks/useImageSlideshow.js";
 import { whenStill } from "../../utils/timing/IdleUtility.js";
-import { srcSet } from "../../lib/images.js";
+import { srcSet } from "../../utils/images/ImageUtility.js";
 import {
   HERO_BACKGROUND_IMAGES,
   HERO_STATS,

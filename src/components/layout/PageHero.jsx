@@ -3,7 +3,7 @@ import TrackDivider from "../decor/TrackDivider.jsx";
 import TurfFringe from "../decor/TurfFringe.jsx";
 import Breadcrumbs from "./Breadcrumbs.jsx";
 import ParticleField from "../reactbits/ParticleField.jsx";
-import { photoSize, srcSet } from "../../lib/images.js";
+import { photoSize, srcSet } from "../../utils/images/ImageUtility.js";
 
 const PageHero = ({
   badge,

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { logoSrcSet } from "../../lib/images.js";
+import { logoSrcSet } from "../../utils/images/ImageUtility.js";
 import SplitRail from "@taylorurl/split-rail";
 
 // The chrome Login, Signup and post-checkout Success share, so the three stay
