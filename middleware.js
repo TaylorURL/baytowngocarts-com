@@ -1,26 +1,17 @@
-/**
- * Holds the site offline while TaylorURL has it paused, and lets every page
- * through the rest of the time.
- *
- * TaylorURL pauses a client's site once an invoice is a week past due and
- * lifts the pause a few minutes after it is paid. The answer comes from its
- * own endpoint, and anything short of a clear yes from there - an error, a
- * slow reply, no reply - leaves the site up, so trouble on that side never
- * takes this site down with it.
- */
+/* Shows the paused page while TaylorURL has the site paused for an unpaid invoice.
+   Any error or slow answer from the status endpoint leaves the site up. */
 
 const SITE = "baytowngokarts.com";
 const STATUS_URL = `https://www.taylorurl.com/api/site-status?site=${SITE}`;
 
-/** How long a page waits on the answer before it loads anyway. */
+/* How long a page waits on the answer before loading anyway. */
 const WAIT_MS = 1500;
 
-/** How long an answer is trusted before the question is asked again. */
+/* How long an answer is trusted before asking again. */
 const REMEMBER_MS = 60 * 1000;
 
 export const config = {
-  // Pages, not files: a path ending in an extension is a script, a style, an
-  // image or a font, and none of those needs the question asked.
+  // Pages only: paths with a file extension are assets and are never paused.
   matcher: ["/((?!.*\\.[^/]*$).*)"],
 };
 
@@ -36,7 +27,7 @@ async function isPaused() {
     });
     if (response.ok) paused = (await response.json()).paused === true;
   } catch {
-    // Unreachable or too slow to wait for: the site stays up.
+    // Unreachable or too slow: the site stays up.
   }
   answer = { paused, until: now + REMEMBER_MS };
   return paused;
@@ -82,7 +73,7 @@ export default async function middleware() {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",
       "Retry-After": "3600",
-      // How TaylorURL's own monitoring tells a pause from an outage.
+      // Lets TaylorURL's monitoring tell a pause from an outage.
       "X-Site-Paused": "1",
     },
   });

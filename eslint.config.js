@@ -27,9 +27,7 @@ export default [
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      // Each route exports the `metadata` object that describes its head, so
-      // the description sits beside the markup it describes. It is data, and
-      // Fast Refresh has nothing to do on it.
+      // Routes export a `metadata` object beside their component; ToastContext sits beside its provider.
       "react-refresh/only-export-components": [
         "warn",
         {
@@ -37,9 +35,8 @@ export default [
           allowExportNames: ["metadata", "ToastContext"],
         },
       ],
-      // Core no-unused-vars can't see identifiers referenced only in JSX
-      // (no eslint-plugin-react installed), so exempt capitalized component
-      // names and underscore-prefixed throwaways.
+      // Core no-unused-vars can't see names used only in JSX (no eslint-plugin-react),
+      // so capitalised and underscore names are exempt.
       "no-unused-vars": [
         "error",
         {
@@ -51,7 +48,7 @@ export default [
     },
   },
   {
-    // The build's own scripts run in Node, not in a browser.
+    // Build scripts run in Node, not a browser.
     files: ["scripts/**/*.js"],
     languageOptions: { globals: globals.node },
   },

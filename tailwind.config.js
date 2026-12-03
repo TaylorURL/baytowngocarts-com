@@ -1,8 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-// Colors resolve through the CSS vars in src/styles/Theme.css. The function
-// form is what keeps Tailwind's `/opacity` modifiers working on top of a
-// var() color — a plain string here makes Tailwind silently drop every
-// `bg-asphalt-950/80`-style utility instead of generating it.
+// Colours come from the CSS vars in Theme.css. The function form keeps `/opacity` modifiers
+// working; a plain var() string makes Tailwind silently drop utilities like `bg-asphalt-950/80`.
 const withAlpha =
   (cssVar) =>
   ({ opacityValue }) =>
@@ -51,10 +49,7 @@ export default {
         slow: "250ms",
         ambient: "1800ms",
       },
-      // Named layers, so a stacking decision is a name rather than a number
-      // guessed against whatever else happened to be on the page. The steps
-      // are spaced far enough apart that a layer can be slipped between two of
-      // them without renumbering the rest.
+      // Named, widely spaced layers, so a new one can go between two others without renumbering.
       zIndex: {
         base: "0",
         raised: "10",
