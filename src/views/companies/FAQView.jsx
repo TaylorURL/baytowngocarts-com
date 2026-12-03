@@ -6,7 +6,7 @@ import TopicRail from "../../components/faqs/TopicRail.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import useHydrated from "../../hooks/rendering/useHydrated.js";
 import useSectionSpy from "../../hooks/scroll/useSectionSpy.js";
-import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import { FAQ_SECTIONS, FAQS } from "../../constants/faqs/FAQConstants.js";
 import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 import { Link, useSearchParams } from "react-router-dom";

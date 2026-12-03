@@ -15,7 +15,7 @@ export const ROUTES = [
   {
     path: "about",
     prerender: "/about",
-    ...page(() => import("../../views/company/AboutView.jsx")),
+    ...page(() => import("../../views/companies/AboutView.jsx")),
   },
   {
     path: "pricing",
@@ -30,12 +30,12 @@ export const ROUTES = [
   {
     path: "contact",
     prerender: "/contact",
-    ...page(() => import("../../views/company/ContactView.jsx")),
+    ...page(() => import("../../views/companies/ContactView.jsx")),
   },
   {
     path: "faq",
     prerender: "/faq",
-    ...page(() => import("../../views/company/FAQView.jsx")),
+    ...page(() => import("../../views/companies/FAQView.jsx")),
   },
   {
     path: "privacy",
@@ -77,7 +77,7 @@ export const BARE_ROUTES = [
   },
   {
     path: "/unsubscribe",
-    ...page(() => import("../../views/email/UnsubscribeView.jsx")),
+    ...page(() => import("../../views/emails/UnsubscribeView.jsx")),
   },
 ];
 

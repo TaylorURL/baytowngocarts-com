@@ -1,5 +1,5 @@
 import { useCallback, useRef } from "react";
-import { token } from "../../utils/theme/TokenUtility.js";
+import { token } from "../../utils/themes/TokenUtility.js";
 
 /* Pointer position goes to custom properties, not state, to avoid a render per frame.
    The box is measured once on enter; measuring on every move forces repeated layout. */

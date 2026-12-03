@@ -1,5 +1,5 @@
 import { useRef, useEffect, useCallback } from "react";
-import { token } from "../../utils/theme/TokenUtility.js";
+import { token } from "../../utils/themes/TokenUtility.js";
 import useFrameLoop from "../../hooks/motion/useFrameLoop.js";
 
 const NO_SPARKS = "(prefers-reduced-motion: reduce)";

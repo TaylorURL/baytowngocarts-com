@@ -3,7 +3,7 @@ import Pill from "../ui/Pill.jsx";
 import Icon from "../ui/Icon.jsx";
 import ParticleField from "../reactbits/ParticleField.jsx";
 import Magnet from "../reactbits/Magnet.jsx";
-import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 
 const ActionSection = () => (
   <section className="relative bg-asphalt-900 text-chalk overflow-hidden">

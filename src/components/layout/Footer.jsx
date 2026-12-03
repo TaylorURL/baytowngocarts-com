@@ -5,7 +5,7 @@ import {
   CONTACT_INFO,
   HOLIDAY_HOURS_NOTE,
   SOCIAL_URLS,
-} from "../../constants/business/BusinessConstants.js";
+} from "../../constants/businesses/BusinessConstants.js";
 import {
   NOVEMBER_PROMO,
   hoursToPrint,

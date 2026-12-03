@@ -9,7 +9,7 @@ import {
   formatLongDateTime,
   formatCents,
 } from "../../utils/format/FormatUtility.js";
-import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import Icon from "../../components/ui/Icon.jsx";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
