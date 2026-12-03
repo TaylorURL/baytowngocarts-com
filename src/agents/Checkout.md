@@ -7,7 +7,7 @@ The edge functions live in `supabase/functions/<name>/index.ts`, with shared cod
 - The browser never decides a price. `create-checkout` checks every line against its own price map and refuses an unknown product or a price that doesn't match.
 - Promo codes are read and spent with the service role, so the browser can't mint one or mark one unused.
 - Stripe's notice never reaches this project: the `stripe-webhook` endpoint listens to connected accounts, and these checkouts are the platform's. So the site asks Stripe itself, on two paths that share `_shared/services/checkout/CheckoutService.ts`:
-  - The success page posts the session to `checkout-complete` (`_shared/CheckoutCompleteService.ts`) as soon as the buyer lands back. It checks with Stripe that the session is paid, writes the order dated when they paid, spends the promo code and sends the confirmation.
+  - The success page posts the session to `checkout-complete` (`_shared/services/checkout/CheckoutCompleteService.ts`) as soon as the buyer lands back. It checks with Stripe that the session is paid, writes the order dated when they paid, spends the promo code and sends the confirmation.
   - For a buyer who never lands back, `email-sweep` looks up every open checkout every 30 seconds and does the same.
 - Both paths are keyed on the session, so an order is written and confirmed once, whichever gets there first. If `checkout-complete` can't be reached, the page writes the order from the cart it kept.
 - Checkouts stay open one hour, not Stripe's default day, so a reminder can still go out the same afternoon.

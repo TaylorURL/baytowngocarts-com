@@ -1,6 +1,10 @@
-import type { checkouts } from "./services/checkout/CheckoutService.ts";
-import type { mailer } from "./MailService.ts";
-import { isPaid, isSiteSession, type StripeSession } from "./OrderUtility.ts";
+import type { checkouts } from "./CheckoutService.ts";
+import type { mailer } from "../../MailService.ts";
+import {
+  isPaid,
+  isSiteSession,
+  type StripeSession,
+} from "../../OrderUtility.ts";
 
 /* What checkout-complete does with a request. The session id is the only credential, which is safe:
    it can only record a sale Stripe already took. Unpaid sessions and other sites' sessions are refused. */
