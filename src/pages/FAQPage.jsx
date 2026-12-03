@@ -4,7 +4,7 @@ import Icon from "../components/ui/Icon.jsx";
 import PageHero from "../components/layout/PageHero.jsx";
 import TopicRail from "../components/faq/TopicRail.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import useHydrated from "../hooks/useHydrated.js";
+import useHydrated from "../hooks/rendering/useHydrated.js";
 import useSectionSpy from "../hooks/useSectionSpy.js";
 import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
 import { FAQ_SECTIONS, FAQS } from "../constants/faqs/FAQConstants.js";
