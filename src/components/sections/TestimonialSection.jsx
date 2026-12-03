@@ -1,6 +1,6 @@
 import Icon from "../ui/Icon.jsx";
 import SectionEyebrow from "../ui/SectionEyebrow.jsx";
-import { TESTIMONIALS } from "../../lib/content/testimonials.js";
+import { TESTIMONIALS } from "../../constants/testimonials/TestimonialConstants.js";
 
 const TestimonialSection = () => (
   <section className="relative py-24 bg-chalk">
