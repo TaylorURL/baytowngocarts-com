@@ -19,7 +19,7 @@ const DAY_CODES = {
   Sunday: "Su",
 };
 
-/** "5:00 PM to 10:30 PM" as the 24-hour pair schema.org asks for. */
+/* "5:00 PM" as the 24-hour time schema.org asks for. */
 function toTwentyFourHour(label) {
   const match = label.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
   if (!match) return null;
@@ -29,7 +29,6 @@ function toTwentyFourHour(label) {
   return `${String(hour).padStart(2, "0")}:${minute}`;
 }
 
-/** "5:00 PM to 10:30 PM" as the two ends of the day it describes. */
 function hourEnds(hours) {
   return hours.split(" to ").map((part) => toTwentyFourHour(part.trim()));
 }
@@ -46,14 +45,8 @@ function openingHoursSpecification() {
   }).filter((spec) => spec.opens && spec.closes);
 }
 
-/**
- * The extra night a single month opens, as the exception it is.
- *
- * A dated `specialOpeningHoursSpecification` is the only way to tell a
- * crawler about one month's extra day without claiming it is part of the
- * standing week - and it carries the window with it, so a document left in
- * a cache after the month is out still says which month it meant.
- */
+/* A dated special-hours entry, so crawlers see the extra night without it joining the standing week.
+   It carries its own dates, so a stale cached page still names the right month. */
 function specialOpeningHoursSpecification() {
   const { extraDay, validFrom, validThrough } = NOVEMBER_PROMO;
   const [opens, closes] = hourEnds(extraDay.hours);
@@ -70,7 +63,6 @@ function specialOpeningHoursSpecification() {
   ];
 }
 
-/** The same hours in the short form, for readers that take only that. */
 function compactOpeningHours() {
   return BUSINESS_HOURS.map(({ day, hours }) => {
     const [opens, closes] = hourEnds(hours);
@@ -78,13 +70,7 @@ function compactOpeningHours() {
   }).filter(Boolean);
 }
 
-/**
- * The venue itself.
- *
- * One node with an @id every other graph node points at, so a crawler reads
- * the pricing page's offers and this business as the same organisation rather
- * than as two things that happen to share a name.
- */
+/* One node with an @id the others point at, so crawlers treat the offers and the venue as one business. */
 export function localBusinessSchema() {
   const special = specialOpeningHoursSpecification();
   return {
@@ -146,11 +132,7 @@ export function breadcrumbSchema(crumbs) {
   };
 }
 
-/**
- * A standing document - the privacy policy, the terms - as an Article.
- *
- * The date is the one the page shows a reader, so the two cannot disagree.
- */
+/* Uses the same date the page shows. */
 export function articleSchema({ title, description, path, updated }) {
   return {
     "@type": "Article",
@@ -163,13 +145,7 @@ export function articleSchema({ title, description, path, updated }) {
   };
 }
 
-/**
- * A bookable item, as an Offer under the venue.
- *
- * Prices are strings on the page ("$25"), so the numeric part is taken from
- * the same string the reader sees rather than kept as a second copy that can
- * disagree with it.
- */
+/* The number is taken from the price string the page shows, so the two can't disagree. */
 export function productSchema({ name, description, price, url }) {
   const amount = String(price).replace(/[^0-9.]/g, "");
   return {

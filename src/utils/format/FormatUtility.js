@@ -1,9 +1,9 @@
 import { ZONE } from "../dates/TimeZoneUtility.js";
 
-/** @example formatCents(1399) // "$13.99" */
+/* @example formatCents(1399) // "$13.99" */
 export const formatCents = (cents) => `$${(cents / 100).toFixed(2)}`;
 
-/** @example formatDollars(13.99) // "$13.99" */
+/* @example formatDollars(13.99) // "$13.99" */
 export const formatDollars = (dollars) => `$${dollars.toFixed(2)}`;
 
 const SHORT_DATETIME_OPTIONS = {
@@ -24,11 +24,11 @@ const LONG_DATETIME_OPTIONS = {
   minute: "2-digit",
 };
 
-/** "Jun 15, 2026, 02:30 PM" */
+/* "Jun 15, 2026, 02:30 PM" */
 export const formatShortDateTime = (dateString) =>
   new Date(dateString).toLocaleDateString("en-US", SHORT_DATETIME_OPTIONS);
 
-/** "June 15, 2026, 02:30 PM" */
+/* "June 15, 2026, 02:30 PM" */
 export const formatLongDateTime = (dateString) =>
   new Date(dateString).toLocaleDateString("en-US", LONG_DATETIME_OPTIONS);
 
@@ -37,16 +37,8 @@ const decimalPlaces = (value) => {
   return digits && parseInt(digits, 10) !== 0 ? digits.length : 0;
 };
 
-/**
- * The formatter a counted stat is written with, shared by the tile that renders
- * the number the count starts on and the animation that carries it to the end,
- * so the two never disagree about how many decimals a figure carries.
- *
- * @param {number} from - the value the count starts on
- * @param {number} to - the value it lands on
- * @param {string} separator - what stands in for the thousands comma
- * @returns {(value: number) => string}
- */
+/* Shared by the static figure and its count-up animation, so both use the same decimals.
+   Returns (value) => string; `separator` replaces the thousands comma. */
 export const countFormatter = (from, to, separator = "") => {
   const places = Math.max(decimalPlaces(from), decimalPlaces(to));
   const options = {

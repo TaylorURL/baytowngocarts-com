@@ -5,15 +5,12 @@ import {
   weekStartOn,
 } from "../../utils/dates/TimeZoneUtility.js";
 
-/**
- * @param {string} timeRange - "today" | "week" | "month" | "quarter" | "year"
- * @returns {Promise<Array>} traffic records, staff-only pages excluded
- */
+/* @param {string} timeRange - "today" | "week" | "month" | "quarter" | "year"
+   @returns {Promise<Array>} traffic records, staff-only pages excluded */
 export const getTrafficStats = async (timeRange = "today") => {
   try {
     let startDate;
-    // Every boundary is the track's, so a range reads the same from the office
-    // and from a phone in another state.
+    // Ranges use the track's time zone, so they read the same from anywhere.
     const { year, month, day } = partsAt(new Date());
     switch (timeRange) {
       case "week":

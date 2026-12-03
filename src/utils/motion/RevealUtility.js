@@ -1,31 +1,13 @@
-/*
- * Fades a section in as it is scrolled to.
- *
- * The markup asks for it with `data-aos="fade"`, optionally with
- * `data-aos-delay` in milliseconds for a stagger. The styles that hide an
- * element before it arrives are gated behind a class this file sets, so a page
- * whose scripts never run shows everything rather than nothing.
- *
- * The hidden state is borrowed against a promise to give it back, and every
- * way that promise breaks ends here with the class coming off. A tree replaced
- * underneath the observer, an observer that never delivers, a tab that was
- * never on screen to deliver to: each of them leaves a column of nothing under
- * the header, and a section that arrives without its fade is the smaller loss.
- */
+/* Fades in elements marked `data-aos="fade"` (optional `data-aos-delay` in ms). The hiding styles
+   need a class this file sets, so without script everything shows; every failure removes that class. */
 
 const SELECTOR = "[data-aos]";
 const REVEALED = "aos-animate";
-/* The mark for what the first screen already showed. It is an attribute rather
-   than a class because it is written while React is still attaching to the
-   prerendered markup, and hydration rewrites a `className` it did not render
-   while leaving an attribute it never named alone. */
+/* An attribute, not a class: it is written during hydration, which rewrites classes it didn't render. */
 const SHOWN = "data-aos-shown";
-/* Mirrors what the reveal reads as: a section is arriving once its top edge is
-   a hundred points inside the viewport, not the moment its first pixel is. */
+/* A section counts as arriving once its top is 100px inside the viewport. */
 const MARGIN = "0px 0px -100px 0px";
-/* How long the reveal is given to prove it is working. Long enough for an
-   observer to deliver its first batch on a slow phone, short enough that
-   nobody sits in front of a blank column waiting on it. */
+/* How long the observer has to deliver before everything is shown anyway. */
 const PATIENCE_MS = 1500;
 
 export function startReveals() {
@@ -53,28 +35,15 @@ export function startReveals() {
   const onScreen = (box) =>
     box.bottom > 0 && box.top < (window.innerHeight || root.clientHeight);
 
-  /* A section the browser has skipped is below the fold by definition:
-     `content-visibility: auto` skips what nobody has reached and nothing else.
-     Asking such an element for its box makes the browser lay the whole section
-     out to answer, which is the work the page bought the deferral to avoid, and
-     the answer is one this already knows. Where the question cannot be put -
-     an engine without `checkVisibility`, or without the flag that makes it
-     account for skipped content - the box is measured as before. */
+  /* A section skipped by `content-visibility: auto` is below the fold, so don't measure it
+     (that would force its layout). Engines without `checkVisibility` measure as before. */
   const skipped = (el) =>
     typeof el.checkVisibility === "function" &&
     el.checkVisibility() &&
     !el.checkVisibility({ contentVisibilityAuto: true });
 
-  /*
-   * Everything the first screen showed is held at full opacity rather than
-   * hidden and faded back in, which would blank the part of the page a reader
-   * is looking at and move the largest paint to the end of the fade.
-   *
-   * Which elements those are is read off the document rather than remembered
-   * per element, because the elements do not survive: a client render
-   * replacing the prerendered tree hands back different nodes at the same
-   * offsets, carrying none of the marks written on the ones it discarded.
-   */
+  /* What the first screen already shows stays visible, never faded in. Read from the document each time,
+     because a client render can replace the nodes. */
   const settle = () => {
     frame = 0;
     const pending = [];
@@ -87,9 +56,7 @@ export function startReveals() {
         pending.push(el);
       }
     }
-    /* Every box is measured before the first mark is written, because a mark
-       invalidates the styles the next measurement would otherwise have to stop
-       and settle. */
+    /* Measure every box before writing any mark, to avoid repeated layout. */
     const boxes = pending.map((el) => el.getBoundingClientRect());
     const scrolled = window.scrollY;
     pending.forEach((el, index) => {
@@ -114,15 +81,7 @@ export function startReveals() {
     timer = setTimeout(audit, PATIENCE_MS);
   };
 
-  /*
-   * Two questions, because one of them is not enough on its own.
-   *
-   * An observer handed elements and heard from about none of them is broken,
-   * and the sections it owes are hidden whether or not any of them happen to
-   * be on screen while this runs - the reader meets them further down instead,
-   * where nothing arrives to run this again. An observer that answered still
-   * leaves anything standing on screen and hidden to account for.
-   */
+  /* Shows everything if the observer reported nothing, and shows anything on screen that is still hidden. */
   const audit = () => {
     timer = 0;
     const dead = handed && !delivered;
@@ -160,25 +119,16 @@ export function startReveals() {
       { rootMargin: MARGIN },
     );
 
-    /* Marked before the class that hides them lands, so an element on screen
-       never spends a frame at zero. */
+    /* Marked before the hiding class lands, so nothing on screen flashes to zero. */
     settle();
     root.classList.add("js-reveal");
 
-    /* Routes mount their own sections, and a client render replaces the ones
-       already on the page. Both arrive here as mutations, coalesced into one
-       pass so a tree being rebuilt node by node is measured once rather than
-       once per node. */
+    /* New and replaced sections arrive as mutations, handled in one batched pass. */
     tree = new MutationObserver(schedule);
     tree.observe(document.body, { childList: true, subtree: true });
   };
 
-  /*
-   * Transitions do not run and observer callbacks are not delivered while the
-   * document is hidden, so a page opened in a background tab would be hidden
-   * by a system with no way to show it again. Nothing is hidden until there is
-   * somebody there to hide it from.
-   */
+  /* Hidden tabs run no transitions or observer callbacks, so nothing is hidden until the page is visible. */
   document.addEventListener("visibilitychange", () => {
     if (open || document.visibilityState === "hidden") {
       if (timer) clearTimeout(timer);

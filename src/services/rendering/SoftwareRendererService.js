@@ -1,19 +1,9 @@
-// A renderer with no GPU behind it names itself: Chrome's SwiftShader, Mesa's
-// llvmpipe, a platform's software fallback. Any of them rasterises a shader on
-// the same thread the page is laid out on.
+// Renderer names that mean no GPU (SwiftShader, llvmpipe, and similar).
+// They draw shaders on the page's main thread.
 export const SOFTWARE_RENDERER =
   /swiftshader|llvmpipe|softpipe|software|basic render/i;
 
-/**
- * Whether a WebGL context is being drawn in software.
- *
- * A decoration that animates on a GPU for nothing costs, on such a machine,
- * more per frame than the page paints in the same time, so what asks this
- * draws its one frame and holds it.
- *
- * @param {WebGLRenderingContext} gl
- * @returns {boolean}
- */
+/* True when WebGL draws in software; callers then draw one frame and stop animating. */
 export function drawsInSoftware(gl) {
   const info = gl.getExtension("WEBGL_debug_renderer_info");
   const renderer = info
