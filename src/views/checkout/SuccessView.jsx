@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import Button from "../components/ui/Button";
-import Icon from "../components/ui/Icon.jsx";
-import AuthShell from "../components/layout/AuthShell.jsx";
-import { useAuth } from "../hooks/auth/useAuth";
-import { supabaseClient } from "../services/supabase/SupabaseService";
-import { useCart } from "../hooks/carts/useCart";
-import { priceStringToCents } from "../utils/pricing/PricingUtility.js";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+import Button from "../../components/ui/Button";
+import Icon from "../../components/ui/Icon.jsx";
+import AuthShell from "../../components/layout/AuthShell.jsx";
+import { useAuth } from "../../hooks/auth/useAuth";
+import { supabaseClient } from "../../services/supabase/SupabaseService";
+import { useCart } from "../../hooks/carts/useCart";
+import { priceStringToCents } from "../../utils/pricing/PricingUtility.js";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Order Confirmed | Speedway 146 Baytown",
@@ -50,7 +50,7 @@ async function completeOnServer(sessionId) {
   }
 }
 
-const SuccessPage = () => {
+const SuccessView = () => {
   const [loading, setLoading] = useState(true);
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
@@ -219,4 +219,4 @@ const SuccessPage = () => {
   );
 };
 
-export default SuccessPage;
+export default SuccessView;
