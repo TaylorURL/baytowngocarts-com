@@ -4,7 +4,7 @@ import {
   isPaid,
   isSiteSession,
   type StripeSession,
-} from "../../OrderUtility.ts";
+} from "../../utils/orders/OrderUtility.ts";
 
 /* What checkout-complete does with a request. The session id is the only credential, which is safe:
    it can only record a sale Stripe already took. Unpaid sessions and other sites' sessions are refused. */

@@ -3,7 +3,7 @@ import {
   renderEmail,
   type MailKind,
 } from "./MailTemplateService.ts";
-import type { PurchaseItem } from "../../OrderUtility.ts";
+import type { PurchaseItem } from "../../utils/orders/OrderUtility.ts";
 
 /* Sends through Resend with email_log as the ledger. The log row is written first, and its unique
    (kind, ref) stops double sends; later sweeps retry a failed send up to three times. */
