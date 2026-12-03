@@ -68,7 +68,10 @@ export const ROUTES = [
     path: "staff",
     ...page(() => import("../../views/staff/StaffPanelView.jsx")),
   },
-  { path: "traffic", ...page(() => import("../../pages/TrafficPage.jsx")) },
+  {
+    path: "traffic",
+    ...page(() => import("../../views/staff/TrafficView.jsx")),
+  },
   { path: "*", ...page(() => import("../../views/errors/NotFoundView.jsx")) },
 ];
 

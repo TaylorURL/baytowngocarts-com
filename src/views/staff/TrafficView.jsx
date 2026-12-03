@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAdmin } from "../hooks/auth/useAdmin";
-import { getTrafficStats } from "../hooks/traffic/useTraffic";
-import Icon from "../components/ui/Icon.jsx";
-import StaffNav from "../components/layout/StaffNav.jsx";
+import { useAdmin } from "../../hooks/auth/useAdmin";
+import { getTrafficStats } from "../../hooks/traffic/useTraffic";
+import Icon from "../../components/ui/Icon.jsx";
+import StaffNav from "../../components/layout/StaffNav.jsx";
 import {
   ListPanelSkeleton,
   SkeletonRegion,
   StatCardSkeleton,
-} from "../components/ui/Skeleton.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
-import { formatShortDateTime } from "../utils/format/FormatUtility.js";
-import { hourAt } from "../utils/dates/TimeZoneUtility.js";
+} from "../../components/ui/Skeleton.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
+import { formatShortDateTime } from "../../utils/format/FormatUtility.js";
+import { hourAt } from "../../utils/dates/TimeZoneUtility.js";
 
 export const metadata = {
   title: "Site Traffic | Speedway 146 Staff Tools",
@@ -144,7 +144,7 @@ const StatCard = ({ icon, label, value, accent }) => {
   );
 };
 
-export default function TrafficPage() {
+export default function TrafficView() {
   const navigate = useNavigate();
   const { isStaff, loading: staffLoading } = useAdmin();
   const [traffic, setTraffic] = useState([]);
