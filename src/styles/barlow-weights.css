@@ -6,7 +6,7 @@
  * browser asks for the moment it lays out text that wants it. What wants
  * these is the utility rail, the footer and the cards below the fold, and
  * declaring them beside the rest put three files and 68 KB at the front of the
- * queue, on the same link the hero is still coming down. src/lib/fonts.js asks
+ * queue, on the same link the hero is still coming down. src/services/fonts/FontService.js asks
  * for this sheet once the page has arrived, which is the first moment the type
  * it sets is worth the bandwidth. Until then the family has one face declared,
  * weight 400, and every line here sets in it, darkened by the browser where it
