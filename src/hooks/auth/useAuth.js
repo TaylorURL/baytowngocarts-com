@@ -5,34 +5,15 @@ import {
   supabaseClient,
 } from "../../services/supabase/SupabaseService";
 
-/*
- * What a visitor is told when the request never got an answer.
- *
- * WebKit calls it "Load failed" and Chromium calls it "Failed to fetch", and
- * the auth library passes that string along untouched, so the form used to put
- * the browser's own two words in front of somebody who had just pressed
- * Create account. Neither says what happened or what to do about it.
- */
+/* Browsers report a dropped request as "Load failed" or "Failed to fetch"; show this instead. */
 const UNREACHABLE_MESSAGE =
   "We could not reach the server. Check your connection and try again.";
 
-/* How long to wait before the second attempt. Long enough to be on the other
-   side of what loses a single request on a phone - a handover between cells, a
-   captive portal answering for a moment, an in-app webview that suspended the
-   network while the page was backgrounded - and short enough to be inside the
-   press that asked for it. */
+/* Long enough to outlast a cell handover or a suspended webview, short enough to feel like one press. */
 const RETRY_DELAY_MS = 800;
 
-/*
- * Whether the request got no answer at all.
- *
- * The auth library reports a fetch that never completed as a retryable error
- * carrying status 0, and that is the one failure that cannot have reached the
- * server: no request was answered, so nothing was created and asking again
- * cannot duplicate anything. Anything the server did answer - every 4xx, every
- * 5xx, a rejected password, an address already registered - has a status on it
- * and is reported exactly as it stands.
- */
+/* Status 0 means no answer at all, so nothing was created and retrying is safe.
+   Any answered error is reported as it is. */
 const unreachable = (error) => Boolean(error) && error.status === 0;
 
 const asUnreachable = (error) => {
@@ -43,17 +24,8 @@ const asUnreachable = (error) => {
   return reported;
 };
 
-/*
- * Makes one auth call, gives a request that got no answer a second chance, and
- * never rejects.
- *
- * A rejection out of here is what left the submit handler stuck: it threw
- * inside the await, so the line that re-enabled the button never ran and the
- * form sat disabled on "Creating account…" with nothing said. The library
- * chunk failing to arrive and the environment variables being absent both
- * throw rather than return, so both arrive here as an error the form can
- * report.
- */
+/* Makes one auth call, retries once on no answer, and never rejects,
+   so the form can always re-enable its button and report the error. */
 const settle = async (call) => {
   try {
     let result = await call();
@@ -69,14 +41,12 @@ const settle = async (call) => {
     return { data: null, error: asUnreachable(error) };
   }
 };
-/** @returns {{ user: object|null, loading: boolean, signIn: Function, signUp: Function, signOut: Function }} */
+/* @returns {{ user: object|null, loading: boolean, signIn: Function, signUp: Function, signOut: Function }} */
 export function useAuth() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-    // The client arrives a tick later than the render that asked for it, so
-    // the effect can be torn down before it lands and the subscription has to
-    // be unsubscribed by whichever of the two happens second.
+    // The client arrives after the effect may be torn down, so whichever happens second unsubscribes.
     let cancelled = false;
     let subscription = null;
     let stopWaiting = null;
@@ -93,13 +63,8 @@ export function useAuth() {
       }).data.subscription;
       if (cancelled) subscription.unsubscribe();
     };
-    // Asking for a client is asking for the auth library, and the header asks
-    // on every route - so a front page with nobody signed in would pull a
-    // library the size of the rest of its first screen to establish exactly
-    // that. A browser with no session in storage cannot be signed in, and that
-    // answer is already on the machine. The library is still fetched the
-    // moment anybody signs in, here or anywhere else on the page, and this
-    // attaches to the client that call builds.
+    // No stored session means nobody is signed in, so the auth library isn't loaded for them.
+    // It loads as soon as anyone signs in, and this attaches to that client.
     if (hasStoredSession()) {
       supabaseClient()
         .then(attach)
@@ -123,8 +88,7 @@ export function useAuth() {
         password,
       }),
     );
-  // marketingOptIn lands in the user's metadata, where the trigger that makes
-  // their email_preferences row reads it.
+  // Saved in user metadata, where the trigger that creates email_preferences reads it.
   const signUp = async (email, password, { marketingOptIn = true } = {}) =>
     settle(async () =>
       (await supabaseClient()).auth.signUp({

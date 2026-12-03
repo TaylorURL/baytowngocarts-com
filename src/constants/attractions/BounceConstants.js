@@ -1,10 +1,5 @@
-/*
- * Bounce house rates, priced by the kind of day rather than by the weekday.
- *
- * `novemberDescription` is the extra night `NovemberPromoConstants.js` opens: the weekday
- * rate runs on the weekday evenings the gate is open, which is Friday alone
- * for most of the year and Thursday as well for that month.
- */
+/* Priced by kind of day. `novemberDescription` covers the extra Thursday that
+   NovemberPromoConstants.js opens. */
 export const BOUNCE_PRICING = [
   {
     title: "Weekday Unlimited",

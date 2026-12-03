@@ -1,36 +1,10 @@
 import { useEffect, useState } from "react";
 
-/**
- * Which section of a long document is being read right now.
- *
- * A horizontal rail over a document has to answer that question every frame a
- * reader scrolls, and an IntersectionObserver on its own answers a different
- * one: it says which sections are on screen, which is three of them at once on
- * a tall display and none of them inside a section taller than the viewport.
- * So the sections are observed to know when to look, and the answer is read
- * off their positions against a line near the top of the readable area -- the
- * same line a reader's eye is on, below the header and the rail.
- *
- * Two edges the position alone gets wrong, both of them at the ends:
- *
- *   - Before the first section reaches the line, nothing is being read yet.
- *     That returns null rather than the first id, so the rail marks nothing
- *     rather than marking something the reader has not arrived at.
- *   - The last section is usually shorter than the distance left to scroll,
- *     so it can never bring its own top to the line. Once the document is
- *     scrolled to the bottom, the last section present is the answer.
- *
- * @param {string[]} ids - section element ids, in document order
- * @param {{current: Element|null}} lineRef - the chrome stuck to the top of
- *   the viewport, whose lower edge is the read line. Measured rather than
- *   given as a number because the header is four tiers at one breakpoint and
- *   two at another, and a constant is wrong at one of them.
- * @returns {string|null} the id being read, or null above the first section
- */
+/* Returns the id of the section crossing the line under the sticky header (lineRef's bottom edge),
+   null above the first section, and the last section once scrolled to the bottom. */
 export default function useSectionSpy(ids, lineRef) {
   const [active, setActive] = useState(null);
-  /* The ids are rebuilt on every render by whatever filters the document, so
-     the effect keys off their identity rather than the array's. */
+  /* The ids array is rebuilt every render, so the effect keys on its contents. */
   const key = ids.join("|");
 
   useEffect(() => {
@@ -48,10 +22,8 @@ export default function useSectionSpy(ids, lineRef) {
       const atBottom =
         window.scrollY + window.innerHeight >= scroller.scrollHeight - 2;
       const offset = lineRef?.current?.getBoundingClientRect().bottom ?? 0;
-      /* An anchor lands its section where the page's scroll padding plus the
-         section's own scroll margin put it, which is a little under the line
-         rather than on it. A section counts as read from there, or following
-         its own link would leave the topic before it marked. */
+      /* An anchor lands its section a little under the line, so count it from there;
+         otherwise following a topic's link wouldn't mark it. */
       const padding =
         parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
 

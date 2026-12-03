@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { ToastContext } from "../../context/toasts/ToastContext.jsx";
 
-/** Raises a toast: notify(text, "success" | "error"). */
+/* Raises a toast: notify(text, "success" | "error"). */
 export function useToast() {
   const ctx = useContext(ToastContext);
   if (!ctx) {

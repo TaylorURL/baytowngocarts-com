@@ -1,8 +1,4 @@
-/*
- * The slideshow behind the headline. Intrinsic sizes travel with each frame so
- * the element can reserve its box and pick a width from the srcset before the
- * file lands.
- */
+/* Sizes travel with each frame so the element reserves its box before the file lands. */
 export const HERO_BACKGROUND_IMAGES = [
   { src: "/images/14.webp", width: 1800, height: 1200 },
   { src: "/images/15.webp", width: 1600, height: 2400 },

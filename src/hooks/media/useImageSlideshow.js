@@ -1,15 +1,7 @@
 import { useEffect, useState } from "react";
 import { whenStill } from "../../utils/timing/IdleUtility.js";
-/**
- * The rotation begins once the page has arrived. A frame swapped behind the
- * headline while the rest of the document is still landing repaints the
- * largest thing on screen in the middle of the arrival, and the reader who has
- * not finished the first frame is the one it is taken from.
- *
- * @param {Array} images - image sources to cycle through
- * @param {number} intervalMs - milliseconds between slides
- * @returns {[number, Function]} current index, plus a setter to override it
- */
+/* Starts rotating once the page has arrived, so it doesn't repaint the hero mid-load.
+   Returns [current index, setter]. */
 const useImageSlideshow = (images, intervalMs) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   useEffect(() => {

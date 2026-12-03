@@ -1,16 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-/**
- * Whether a frame loop has anything to draw for right now.
- *
- * A loop that keeps running behind the footer, or in a tab nobody is looking
- * at, competes with every interaction for the length of the visit. This is
- * false while the tab is hidden and while the element the loop draws into is
- * off screen. What a component does when it stops is its own decision, and so
- * is what it does for a reader who has asked for less motion.
- *
- * @param {{current: Element|null}} ref - the element the loop draws into
- */
+/* False while the tab is hidden or the element is off screen, so loops don't compete with interaction.
+   @param {{current: Element|null}} ref - the element the loop draws into */
 export default function useFrameLoop(ref) {
   const [onScreen, setOnScreen] = useState(true);
   const stateRef = useRef({ visible: true, intersecting: true });

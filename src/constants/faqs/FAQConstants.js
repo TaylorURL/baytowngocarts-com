@@ -1,16 +1,5 @@
-/*
- * The questions the track gets asked, as a document rather than a list.
- *
- * Order is the order they are read in, so a section runs from the thing every
- * visitor needs to the thing one visitor in fifty needs. FAQ_SECTIONS is the
- * whole of the page's structure: the topic rail, the headings and the anchors
- * are all derived from it, so a section added here reaches all three.
- *
- * A question is grouped by what the reader is doing when they ask it, not by
- * which department owns the answer. Hours and directions are a trip being
- * planned; a waiver and a rollover are a rule being checked. So the outside-food question sits under Visiting, and the
- * question about using tickets another day does not.
- */
+/* FAQ_SECTIONS drives the topic rail, the headings and the anchors. Questions are grouped by
+   what the reader is doing (planning a trip, checking a rule), not by who owns the answer. */
 
 export const FAQ_SECTIONS = [
   {

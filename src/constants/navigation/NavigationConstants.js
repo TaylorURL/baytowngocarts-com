@@ -1,15 +1,7 @@
 import { PARTY_PROMO } from "../promos/PartyPromoConstants.js";
 import { UNLIMITED_WRISTBAND_SPECIAL } from "../promos/SpecialConstants.js";
 
-/*
- * The bar's destinations.
- *
- * A destination with a `panel` opens a disclosure holding the sections
- * underneath it, so the tabbed and sectioned pages can be reached directly
- * rather than only through the page they live on. Each panel names the one
- * thing it wants clicked in `feature`; the rows beside it are the plain list
- * of where else that destination goes.
- */
+/* An item with a `panel` opens a disclosure listing its sections; `feature` is the one link the panel highlights. */
 export const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },

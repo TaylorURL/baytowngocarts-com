@@ -1,13 +1,5 @@
-/*
- * The standing week, which is the week the Google listing publishes.
- *
- * Every surface that prints hours reads this list rather than spelling the
- * days out in its own copy, so a change to the gate is one edit and the
- * footer, the contact panel, the FAQ and the JSON-LD cannot disagree about
- * which days a visitor can turn up on. A month that opens an extra night is
- * the exception stacked on top of this - see `NovemberPromoConstants.js` - not a second
- * copy of the week.
- */
+/* The standing week, as on the Google listing. Every hours list reads this, so they can't disagree;
+   November's extra night is added on top (NovemberPromoConstants.js). */
 export const BUSINESS_HOURS = [
   { day: "Friday", hours: "5:00 PM to 10:30 PM" },
   { day: "Saturday", hours: "10:30 AM to 10:30 PM" },

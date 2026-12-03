@@ -16,14 +16,11 @@ const CATALOG = new Map(
 
 const MAX_QUANTITY = 100;
 
-/** Today's product for an id, or null for one the site no longer sells. */
+/* Today's product for an id, or null if it's no longer sold. */
 export const productById = (id) => CATALOG.get(id) ?? null;
 
-/*
- * A cart line is saved as an id and a count, and rebuilt from today's catalog
- * when it is read back, so a cart saved before a price change goes to checkout
- * at the new price rather than being refused by create-checkout as tampered.
- */
+/* Saved as id and count and rebuilt from today's catalog, so an old cart checks out
+   at current prices instead of being refused as tampered. */
 const rebuild = (lines) =>
   (Array.isArray(lines) ? lines : []).flatMap((line) => {
     const product = productById(line?.id);
@@ -33,15 +30,8 @@ const rebuild = (lines) =>
     return [{ product, quantity }];
   });
 
-/*
- * The cart outlives the page. Checkout leaves for Stripe with a full
- * navigation, so a cart held only in memory was gone by the time a buyer who
- * backed out of Stripe landed back on /cart.
- *
- * `skipHydration` keeps the saved cart out of the render that attaches to a
- * prerendered page, whose header was built with an empty cart; App reads it
- * back once that render has committed.
- */
+/* Persisted, because checkout leaves for Stripe with a full page load. `skipHydration` keeps the
+   saved cart out of hydration (the prerendered header has an empty cart); App reads it back after. */
 export const useCart = create(
   persist(
     (set, get) => ({
@@ -64,11 +54,7 @@ export const useCart = create(
           set({ items: [...items, { product, quantity }] });
         }
       },
-      /*
-       * Adds a whole selection in one write. Calling addItem in a loop
-       * re-renders every subscriber once per line, so the paint that ends the
-       * click's measured delay waits for all of them.
-       */
+      /* One write for a whole selection, so subscribers re-render once, not once per line. */
       addItems: (entries) => {
         const items = [...get().items];
         entries.forEach(({ product, quantity }) => {
@@ -87,7 +73,7 @@ export const useCart = create(
         });
         set({ items });
       },
-      /** Replaces the cart with saved lines, as a reminder email's link does. */
+      /* Replaces the cart with saved lines, as a reminder email's link does. */
       restoreItems: (lines) => {
         const items = rebuild(lines);
         if (items.length) set({ items });
@@ -148,7 +134,7 @@ export const useCart = create(
 const subscribeToHydration = (onChange) =>
   useCart.persist.onFinishHydration(onChange);
 
-/** True once the saved cart has been read back into the store. */
+/* True once the saved cart has been read back into the store. */
 export const useCartHydrated = () =>
   useSyncExternalStore(
     subscribeToHydration,

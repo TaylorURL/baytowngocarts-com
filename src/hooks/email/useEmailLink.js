@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useCart, useCartHydrated } from "../carts/useCart";
 import { useToast } from "../toasts/useToast.js";
 
-/** `add=prod_single_kart_15:2,prod_party_bounce_upgrade:1`, as the emails write it. */
+/* `add=prod_single_kart_15:2,prod_party_bounce_upgrade:1`, as the emails write it. */
 const parseCartParam = (value) =>
   String(value || "")
     .split(",")
@@ -12,16 +12,8 @@ const parseCartParam = (value) =>
       return { id, quantity: Number(quantity) };
     });
 
-/*
- * What a Speedway 146 email's button carries, taken off the address on
- * whichever page it lands: `add` rebuilds the cart the reminder was about, and
- * `code` puts the offer's code on the cart, so tapping the button is the whole
- * of claiming it. The code is priced again at checkout either way.
- *
- * It waits for the saved cart to be read back, so the saved one cannot land on
- * top of what the link brought, and then takes both off the address so a
- * refresh does not undo whatever the visitor changes next.
- */
+/* Reads an email button's `add` (rebuild the cart) and `code` (apply the offer) after the saved cart loads,
+   then strips them from the URL so a refresh doesn't undo later changes. Checkout prices the code again. */
 export function useEmailLink() {
   const [searchParams, setSearchParams] = useSearchParams();
   const cartReady = useCartHydrated();

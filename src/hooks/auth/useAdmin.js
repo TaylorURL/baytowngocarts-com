@@ -3,20 +3,13 @@ import {
   hasStoredSession,
   supabaseClient,
 } from "../../services/supabase/SupabaseService";
-/** @returns {{ isStaff: boolean, loading: boolean, refetch: Function }} */
+/* @returns {{ isStaff: boolean, loading: boolean, refetch: Function }} */
 export function useAdmin() {
   const [isStaff, setIsStaff] = useState(false);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-    // The same gate the auth hook keeps, for the same reason: this runs beside
-    // it on every route through the header, and reaching for a client here
-    // fetches the auth library whether or not the reader has an account.
-    // Nobody is staff without being signed in first, so a browser holding no
-    // session answers the question on its own. The check is a mount effect
-    // either way, so signing in without leaving the page leaves the staff
-    // links out of the header until the next load - and the panels that guard
-    // on this hook mount their own copy of it, which reads the session the
-    // sign-in stored.
+    // No stored session means not staff, without loading the auth library. Checked on mount,
+    // so a sign-in on this page shows staff links after the next load.
     if (!hasStoredSession()) {
       setLoading(false);
       return;
@@ -33,8 +26,7 @@ export function useAdmin() {
         setLoading(false);
         return;
       }
-      // Unfiltered, because the staff table's select policy only ever returns
-      // the signed-in account's own row. A row coming back is the answer.
+      // Unfiltered: the staff table's policy only returns the signed-in account's own row.
       const { data, error } = await (
         await supabaseClient()
       )

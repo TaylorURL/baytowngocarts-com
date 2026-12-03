@@ -1,5 +1,5 @@
 // One Stripe product per tier. `buildKartTier` derives id, priceId and labels,
-// so adding a bundle is a single row here.
+// so a new bundle is one row here.
 const SINGLE_KART_TIERS = [
   { tickets: 1, price: "$13.99", perRace: "$13.99" },
   { tickets: 4, price: "$51.99", perRace: "$13.00" },

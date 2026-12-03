@@ -1,22 +1,14 @@
 import { lazy } from "react";
 import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 
-/*
- * One route table, read by three things: the client router, the build-time
- * render, and the prerender step that decides which documents to write. A
- * route added here reaches all three; a route added to only one of them is the
- * bug this table exists to prevent.
- *
- * `load` is kept beside the component because a build-time render has to be
- * able to resolve a lazy route before it can render past the fallback.
- */
+/* One route table for the client router, the build-time render and the prerender list,
+   so they can't drift. `load` lets the build resolve a lazy route before rendering. */
 const page = (loader) => {
   const load = withBuildRefresh(loader);
   return { load, Component: lazy(load) };
 };
 
-/* The home page ships with the shell: it is where most arrivals land, and a
-   split there costs a round trip before anything paints. */
+/* Home ships with the shell: most visits land there, and a split would add a round trip. */
 export { default as HomeView } from "../../views/home/HomeView.jsx";
 
 export const ROUTES = [
@@ -75,8 +67,7 @@ export const ROUTES = [
   { path: "*", ...page(() => import("../../views/errors/NotFoundView.jsx")) },
 ];
 
-/* These render outside the site chrome, so they sit beside the layout
-   rather than inside it. */
+/* Rendered outside the site chrome. */
 export const BARE_ROUTES = [
   { path: "/login", ...page(() => import("../../views/auth/LoginView.jsx")) },
   { path: "/signup", ...page(() => import("../../views/auth/SignupView.jsx")) },
@@ -92,7 +83,7 @@ export const BARE_ROUTES = [
 
 export const ALL_ROUTES = [...ROUTES, ...BARE_ROUTES];
 
-/** The routes the build writes a document for: everything a crawler indexes. */
+/* Every route a crawler indexes gets a prerendered document. */
 export const PRERENDER_PATHS = [
   "/",
   ...ROUTES.filter((r) => r.prerender).map((r) => r.prerender),
