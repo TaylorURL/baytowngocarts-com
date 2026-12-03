@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter as Router } from "react-router-dom";
-import Routes from "./Routes.jsx";
+import AppRoutes from "./components/routing/AppRoutes.jsx";
 import ScrollToTop from "./components/shell/ScrollToTop.jsx";
 import { ToastProvider } from "./components/shell/Toast.jsx";
 import { useCart } from "./hooks/useCart.js";
@@ -16,7 +16,7 @@ export default function App() {
     <Router>
       <ToastProvider>
         <ScrollToTop />
-        <Routes />
+        <AppRoutes />
       </ToastProvider>
     </Router>
   );

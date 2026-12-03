@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
-import Routes from "./Routes.jsx";
+import AppRoutes from "./components/routing/AppRoutes.jsx";
 import ErrorBoundary from "./components/shell/ErrorBoundary.jsx";
 import ScrollToTop from "./components/shell/ScrollToTop.jsx";
 import { ToastProvider } from "./components/shell/Toast.jsx";
@@ -34,7 +34,7 @@ export async function render(url) {
         <StaticRouter location={url}>
           <ToastProvider>
             <ScrollToTop />
-            <Routes />
+            <AppRoutes />
           </ToastProvider>
         </StaticRouter>
       </ErrorBoundary>
