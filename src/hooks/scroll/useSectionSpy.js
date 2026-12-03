@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
    null above the first section, and the last section once scrolled to the bottom. */
 export default function useSectionSpy(ids, lineRef) {
   const [active, setActive] = useState(null);
-  /* The ids array is rebuilt every render, so the effect keys on its contents. */
+  /* The ids array is rebuilt every render, so the effect keys on the joined ids. */
   const key = ids.join("|");
 
   useEffect(() => {
