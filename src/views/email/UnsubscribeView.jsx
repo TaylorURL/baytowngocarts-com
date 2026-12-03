@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import Button from "../components/ui/Button";
-import Icon from "../components/ui/Icon.jsx";
-import AuthShell from "../components/layout/AuthShell.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { supabaseClient } from "../services/supabase/SupabaseService";
-import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+import Button from "../../components/ui/Button";
+import Icon from "../../components/ui/Icon.jsx";
+import AuthShell from "../../components/layout/AuthShell.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { supabaseClient } from "../../services/supabase/SupabaseService";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Unsubscribe | Speedway 146",
@@ -34,7 +34,7 @@ const TOKEN_PATTERN =
  * who never asked to be; the one-click button in the mail client posts to the
  * function directly and never comes through this page.
  */
-const UnsubscribePage = () => {
+const UnsubscribeView = () => {
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token") || "";
   const [state, setState] = useState({ status: "ready" });
@@ -141,4 +141,4 @@ const UnsubscribePage = () => {
   );
 };
 
-export default UnsubscribePage;
+export default UnsubscribeView;

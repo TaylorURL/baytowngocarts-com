@@ -86,7 +86,7 @@ export const BARE_ROUTES = [
   },
   {
     path: "/unsubscribe",
-    ...page(() => import("../../pages/UnsubscribePage.jsx")),
+    ...page(() => import("../../views/email/UnsubscribeView.jsx")),
   },
 ];
 
