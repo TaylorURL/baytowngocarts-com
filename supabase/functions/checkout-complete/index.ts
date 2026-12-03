@@ -4,7 +4,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkouts } from "../_shared/CheckoutService.ts";
 import { completer } from "../_shared/CheckoutCompleteService.ts";
-import { mailer } from "../_shared/mail.ts";
+import { mailer } from "../_shared/MailService.ts";
 
 /*
  * The success page posts here the moment a buyer lands back from Stripe, and

@@ -8,7 +8,7 @@ import {
   renderEmail,
   type Offer,
 } from "../_shared/emails.ts";
-import { mailer } from "../_shared/mail.ts";
+import { mailer } from "../_shared/MailService.ts";
 
 /*
  * The site's sign-up offer. A visitor gives the form an email address and is

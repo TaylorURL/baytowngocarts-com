@@ -16,7 +16,7 @@ import {
   type Kind,
   type Offer,
 } from "../_shared/emails.ts";
-import { mailer, type OrderDue } from "../_shared/mail.ts";
+import { mailer, type OrderDue } from "../_shared/MailService.ts";
 
 /*
  * pg_cron posts here on two clocks. Every thirty seconds it asks for the order
