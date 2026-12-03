@@ -4,7 +4,7 @@ import TurfFringe from "../components/decor/TurfFringe.jsx";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { useAdmin } from "../hooks/useAdmin";
-import { supabaseClient } from "../lib/supabase";
+import { supabaseClient } from "../services/supabase/SupabaseService";
 import { formatLongDateTime, formatCents } from "../lib/format.js";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import Icon from "../components/ui/Icon.jsx";

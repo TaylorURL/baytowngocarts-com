@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import { hasStoredSession, supabaseClient } from "../lib/supabase";
+import {
+  hasStoredSession,
+  supabaseClient,
+} from "../services/supabase/SupabaseService";
 /** @returns {{ isStaff: boolean, loading: boolean, refetch: Function }} */
 export function useAdmin() {
   const [isStaff, setIsStaff] = useState(false);

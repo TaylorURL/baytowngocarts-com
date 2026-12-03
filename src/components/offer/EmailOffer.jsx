@@ -10,7 +10,7 @@ import { useLocation } from "react-router-dom";
 import ErrorBoundary from "../shell/ErrorBoundary.jsx";
 import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 import { whenSettled } from "../../lib/idle.js";
-import { hasStoredSession } from "../../lib/supabase.js";
+import { hasStoredSession } from "../../services/supabase/SupabaseService.js";
 import { useCart } from "../../hooks/useCart.js";
 
 const EmailOfferDialog = lazy(

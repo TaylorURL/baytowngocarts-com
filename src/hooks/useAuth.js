@@ -3,7 +3,7 @@ import {
   hasStoredSession,
   onSupabaseClient,
   supabaseClient,
-} from "../lib/supabase";
+} from "../services/supabase/SupabaseService";
 
 /*
  * What a visitor is told when the request never got an answer.

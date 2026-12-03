@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart, useCartHydrated } from "../hooks/useCart";
 import { useAuth } from "../hooks/useAuth";
-import { supabaseClient } from "../lib/supabase";
+import { supabaseClient } from "../services/supabase/SupabaseService";
 import { parsePriceString } from "../lib/pricing.js";
 import { formatDollars } from "../lib/format.js";
 import Icon from "../components/ui/Icon.jsx";

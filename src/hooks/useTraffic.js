@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { supabaseClient } from "../lib/supabase";
+import { supabaseClient } from "../services/supabase/SupabaseService";
 import { whenSettled } from "../lib/idle.js";
 import { midnightOn, partsAt, weekStartOn } from "../lib/timezone.js";
 /** How long a page view waits on geo enrichment before writing without it. */

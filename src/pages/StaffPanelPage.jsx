@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAdmin } from "../hooks/useAdmin";
-import { supabaseClient } from "../lib/supabase";
+import { supabaseClient } from "../services/supabase/SupabaseService";
 import {
   formatCents,
   formatDollars,

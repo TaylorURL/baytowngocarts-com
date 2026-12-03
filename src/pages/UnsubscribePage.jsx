@@ -4,7 +4,7 @@ import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon.jsx";
 import AuthShell from "../components/layout/AuthShell.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { supabaseClient } from "../lib/supabase";
+import { supabaseClient } from "../services/supabase/SupabaseService";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
 
