@@ -288,9 +288,6 @@ main {
   .animate-slide-up {
     animation: slideUp var(--dur-slow) var(--ease-snap) both;
   }
-  .animate-slide-up.delay-100 {
-    animation-delay: 100ms;
-  }
 
   /* Only with (hover: hover), so touch devices never stick in the lifted state. */
   .hover-lift {
