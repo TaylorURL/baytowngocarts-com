@@ -32,7 +32,10 @@ export default [
       // Fast Refresh has nothing to do on it.
       "react-refresh/only-export-components": [
         "warn",
-        { allowConstantExport: true, allowExportNames: ["metadata"] },
+        {
+          allowConstantExport: true,
+          allowExportNames: ["metadata", "ToastContext"],
+        },
       ],
       // Core no-unused-vars can't see identifiers referenced only in JSX
       // (no eslint-plugin-react installed), so exempt capitalized component

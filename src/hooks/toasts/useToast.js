@@ -1,10 +1,5 @@
-import { createContext, useContext } from "react";
-
-/*
- * The toast channel, kept apart from the components that render it so a file
- * of components stays a file of components and fast refresh keeps working.
- */
-export const ToastContext = createContext(null);
+import { useContext } from "react";
+import { ToastContext } from "../../context/toasts/ToastContext.jsx";
 
 /** Raises a toast: notify(text, "success" | "error"). */
 export function useToast() {

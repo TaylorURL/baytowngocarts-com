@@ -1,6 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ToastContext } from "../../hooks/toasts/useToast.js";
-import Icon from "../ui/Icon.jsx";
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import Icon from "../../components/ui/Icon.jsx";
 
 /*
  * Transient feedback, bottom right, gone on its own.
@@ -15,6 +21,8 @@ import Icon from "../ui/Icon.jsx";
  * different live regions: a failure is read out at once and given longer to be
  * read, a success is announced politely and clears sooner.
  */
+
+export const ToastContext = createContext(null);
 
 /* Long enough for the exit transition to finish before the row is removed. */
 const EXIT_MS = 220;

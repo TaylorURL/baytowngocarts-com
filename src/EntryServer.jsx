@@ -4,7 +4,7 @@ import { StaticRouter } from "react-router-dom";
 import AppRoutes from "./components/routes/AppRoutes.jsx";
 import ErrorBoundary from "./components/shell/ErrorBoundary.jsx";
 import ScrollToTop from "./components/shell/ScrollToTop.jsx";
-import { ToastProvider } from "./components/shell/Toast.jsx";
+import { ToastProvider } from "./context/toasts/ToastContext.jsx";
 import { ALL_ROUTES } from "./constants/routes/RouteConstants.js";
 import { takeHead } from "./utils/seo/HeadSinkUtility.js";
 
