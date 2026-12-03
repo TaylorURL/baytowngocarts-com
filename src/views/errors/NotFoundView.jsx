@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import Icon from "../components/ui/Icon.jsx";
-import Pill from "../components/ui/Pill.jsx";
-import ParticleField from "../components/reactbits/ParticleField.jsx";
-import CountUp from "../components/reactbits/CountUp.jsx";
-import BlurText from "../components/reactbits/BlurText.jsx";
-import Magnet from "../components/reactbits/Magnet.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+import Icon from "../../components/ui/Icon.jsx";
+import Pill from "../../components/ui/Pill.jsx";
+import ParticleField from "../../components/reactbits/ParticleField.jsx";
+import CountUp from "../../components/reactbits/CountUp.jsx";
+import BlurText from "../../components/reactbits/BlurText.jsx";
+import Magnet from "../../components/reactbits/Magnet.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Page Not Found | Speedway 146 Baytown",
@@ -25,7 +25,7 @@ export const metadata = {
   },
 };
 
-const NotFoundPage = () => (
+const NotFoundView = () => (
   <div className="w-full -mt-20">
     <RouteMeta metadata={metadata} />
     <section className="relative bg-asphalt-950 overflow-hidden min-h-dvh flex items-center">
@@ -102,4 +102,4 @@ const NotFoundPage = () => (
   </div>
 );
 
-export default NotFoundPage;
+export default NotFoundView;

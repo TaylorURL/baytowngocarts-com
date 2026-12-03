@@ -66,7 +66,7 @@ export const ROUTES = [
   },
   { path: "staff", ...page(() => import("../../pages/StaffPanelPage.jsx")) },
   { path: "traffic", ...page(() => import("../../pages/TrafficPage.jsx")) },
-  { path: "*", ...page(() => import("../../pages/NotFoundPage.jsx")) },
+  { path: "*", ...page(() => import("../../views/errors/NotFoundView.jsx")) },
 ];
 
 /* These render outside the site chrome, so they sit beside the layout
