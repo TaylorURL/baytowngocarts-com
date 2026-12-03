@@ -1,14 +1,14 @@
-import Button from "../components/ui/Button.jsx";
-import Icon from "../components/ui/Icon.jsx";
-import PageHero from "../components/layout/PageHero.jsx";
-import SectionEyebrow from "../components/ui/SectionEyebrow.jsx";
-import StatTile from "../components/ui/StatTile.jsx";
-import SpotlightCard from "../components/reactbits/SpotlightCard.jsx";
-import TiltedCard from "../components/reactbits/TiltedCard.jsx";
-import Magnet from "../components/reactbits/Magnet.jsx";
-import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+import Button from "../../components/ui/Button.jsx";
+import Icon from "../../components/ui/Icon.jsx";
+import PageHero from "../../components/layout/PageHero.jsx";
+import SectionEyebrow from "../../components/ui/SectionEyebrow.jsx";
+import StatTile from "../../components/ui/StatTile.jsx";
+import SpotlightCard from "../../components/reactbits/SpotlightCard.jsx";
+import TiltedCard from "../../components/reactbits/TiltedCard.jsx";
+import Magnet from "../../components/reactbits/Magnet.jsx";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "About Speedway 146 | Baytown Go-Kart Track",
@@ -89,7 +89,7 @@ const HOUSE_RULES = [
   },
 ];
 
-const AboutPage = () => (
+const AboutView = () => (
   <div className="w-full -mt-20">
     <RouteMeta metadata={metadata} />
     <PageHero
@@ -304,4 +304,4 @@ const AboutPage = () => (
   </div>
 );
 
-export default AboutPage;
+export default AboutView;

@@ -23,7 +23,7 @@ export const ROUTES = [
   {
     path: "about",
     prerender: "/about",
-    ...page(() => import("../../pages/AboutPage.jsx")),
+    ...page(() => import("../../views/company/AboutView.jsx")),
   },
   {
     path: "pricing",
