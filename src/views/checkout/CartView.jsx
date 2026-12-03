@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useCart, useCartHydrated } from "../hooks/carts/useCart";
-import { useAuth } from "../hooks/auth/useAuth";
-import { supabaseClient } from "../services/supabase/SupabaseService";
-import { parsePriceString } from "../utils/pricing/PricingUtility.js";
-import { formatDollars } from "../utils/format/FormatUtility.js";
-import Icon from "../components/ui/Icon.jsx";
-import PageHero from "../components/layout/PageHero.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+import { useCart, useCartHydrated } from "../../hooks/carts/useCart";
+import { useAuth } from "../../hooks/auth/useAuth";
+import { supabaseClient } from "../../services/supabase/SupabaseService";
+import { parsePriceString } from "../../utils/pricing/PricingUtility.js";
+import { formatDollars } from "../../utils/format/FormatUtility.js";
+import Icon from "../../components/ui/Icon.jsx";
+import PageHero from "../../components/layout/PageHero.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Your Cart | Speedway 146 Go-Karts Baytown",
@@ -353,7 +353,7 @@ function OrderSummary({
     </div>
   );
 }
-export default function CartPage() {
+export default function CartView() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const {
