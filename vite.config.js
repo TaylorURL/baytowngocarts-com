@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { SOFTWARE_RENDERER } from "./src/lib/software-renderer.js";
+import { SOFTWARE_RENDERER } from "./src/services/rendering/SoftwareRendererService.js";
 
 const { version } = JSON.parse(readFileSync("./package.json", "utf8"));
 /* Frozen at build so the copyright line is the same string on both the

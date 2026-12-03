@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Renderer, Camera, Geometry, Program, Mesh } from "ogl";
 import { sparkPalette } from "../../lib/tokens.js";
 import useFrameLoop from "../../hooks/useFrameLoop.js";
-import { drawsInSoftware } from "../../lib/software-renderer.js";
+import { drawsInSoftware } from "../../services/rendering/SoftwareRendererService.js";
 
 const STILL = "(prefers-reduced-motion: reduce)";
 
