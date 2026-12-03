@@ -17,7 +17,7 @@ const page = (loader) => {
 
 /* The home page ships with the shell: it is where most arrivals land, and a
    split there costs a round trip before anything paints. */
-export { default as HomePage } from "../../pages/HomePage.jsx";
+export { default as HomeView } from "../../views/home/HomeView.jsx";
 
 export const ROUTES = [
   {

@@ -1,13 +1,13 @@
-import HeroSection from "../components/sections/HeroSection.jsx";
-import NovemberSpecialSection from "../components/sections/NovemberSpecialSection.jsx";
-import PartySection from "../components/sections/PartySection.jsx";
-import GallerySection from "../components/sections/GallerySection.jsx";
-import FeatureSection from "../components/sections/FeatureSection.jsx";
-import AttractionsSection from "../components/sections/AttractionsSection.jsx";
-import TestimonialSection from "../components/sections/TestimonialSection.jsx";
-import ActionSection from "../components/sections/ActionSection.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+import HeroSection from "../../components/sections/HeroSection.jsx";
+import NovemberSpecialSection from "../../components/sections/NovemberSpecialSection.jsx";
+import PartySection from "../../components/sections/PartySection.jsx";
+import GallerySection from "../../components/sections/GallerySection.jsx";
+import FeatureSection from "../../components/sections/FeatureSection.jsx";
+import AttractionsSection from "../../components/sections/AttractionsSection.jsx";
+import TestimonialSection from "../../components/sections/TestimonialSection.jsx";
+import ActionSection from "../../components/sections/ActionSection.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Speedway 146 | Go-Kart Racing in Baytown, TX",
@@ -33,7 +33,7 @@ export const metadata = {
  * reached yet is style and layout work paid for at load by every arrival,
  * including the ones who read the hero and call.
  */
-const HomePage = () => (
+const HomeView = () => (
   <div className="w-full -mt-20">
     <RouteMeta metadata={metadata} />
     <HeroSection />
@@ -61,4 +61,4 @@ const HomePage = () => (
     </div>
   </div>
 );
-export default HomePage;
+export default HomeView;
