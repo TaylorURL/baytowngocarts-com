@@ -6,7 +6,7 @@ import AuthShell from "../components/layout/AuthShell.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
 import { supabaseClient } from "../services/supabase/SupabaseService";
 import { CONTACT_INFO } from "../lib/content/business.js";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Unsubscribe | Speedway 146",

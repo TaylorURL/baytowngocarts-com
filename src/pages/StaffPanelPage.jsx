@@ -12,7 +12,7 @@ import PageHero from "../components/layout/PageHero.jsx";
 import StatusBadge from "../components/ui/StatusBadge.jsx";
 import StaffNav from "../components/layout/StaffNav.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 import {
   midnightOn,
   partsAt,

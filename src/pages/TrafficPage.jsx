@@ -10,7 +10,7 @@ import {
   StatCardSkeleton,
 } from "../components/ui/Skeleton.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 import { formatShortDateTime } from "../utils/format/FormatUtility.js";
 import { hourAt } from "../utils/dates/TimeZoneUtility.js";
 

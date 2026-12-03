@@ -5,7 +5,11 @@ import Icon from "../components/ui/Icon.jsx";
 import Pill from "../components/ui/Pill.jsx";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL, articleSchema } from "../lib/seo/schema.js";
+import {
+  SHARE_IMAGE,
+  SITE_URL,
+  articleSchema,
+} from "../utils/seo/SchemaUtility.js";
 
 const UPDATED = "2026-03-15";
 const UPDATED_LABEL = "March 15, 2026";

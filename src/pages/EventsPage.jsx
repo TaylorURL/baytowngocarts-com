@@ -6,7 +6,7 @@ import SpotlightCard from "../components/reactbits/SpotlightCard.jsx";
 import Magnet from "../components/reactbits/Magnet.jsx";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 import { srcSet } from "../utils/images/ImageUtility.js";
 
 export const metadata = {

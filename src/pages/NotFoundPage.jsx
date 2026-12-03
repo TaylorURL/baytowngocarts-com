@@ -6,7 +6,7 @@ import CountUp from "../components/reactbits/CountUp.jsx";
 import BlurText from "../components/reactbits/BlurText.jsx";
 import Magnet from "../components/reactbits/Magnet.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Page Not Found | Speedway 146 Baytown",

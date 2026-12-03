@@ -21,7 +21,11 @@ import TabButton from "../components/pricing/TabButton.jsx";
 import QuantityStepper from "../components/pricing/QuantityStepper.jsx";
 import RacingProductCard from "../components/pricing/RacingProductCard.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL, productSchema } from "../lib/seo/schema.js";
+import {
+  SHARE_IMAGE,
+  SITE_URL,
+  productSchema,
+} from "../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Go-Kart Prices & Wristbands | Speedway 146 Baytown",

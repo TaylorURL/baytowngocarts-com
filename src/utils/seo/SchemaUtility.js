@@ -1,10 +1,10 @@
-import { BRAND } from "../content/brand.js";
+import { BRAND } from "../../lib/content/brand.js";
 import {
   BUSINESS_HOURS,
   CONTACT_INFO,
   SOCIAL_URLS,
-} from "../content/business.js";
-import { NOVEMBER_PROMO } from "../content/november.js";
+} from "../../lib/content/business.js";
+import { NOVEMBER_PROMO } from "../../lib/content/november.js";
 
 export const SITE_URL = "https://baytowngokarts.com";
 export const SHARE_IMAGE = `${SITE_URL}/images/share-card.jpg`;

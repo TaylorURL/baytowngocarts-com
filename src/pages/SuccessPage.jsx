@@ -8,7 +8,7 @@ import { supabaseClient } from "../services/supabase/SupabaseService";
 import { useCart } from "../hooks/useCart";
 import { priceStringToCents } from "../utils/pricing/PricingUtility.js";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Order Confirmed | Speedway 146 Baytown",

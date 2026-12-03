@@ -8,7 +8,7 @@ import { formatDollars } from "../utils/format/FormatUtility.js";
 import Icon from "../components/ui/Icon.jsx";
 import PageHero from "../components/layout/PageHero.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Your Cart | Speedway 146 Go-Karts Baytown",

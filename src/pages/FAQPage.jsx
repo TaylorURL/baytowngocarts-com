@@ -8,7 +8,7 @@ import useHydrated from "../hooks/useHydrated.js";
 import useSectionSpy from "../hooks/useSectionSpy.js";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import { FAQ_SECTIONS, FAQS } from "../lib/content/faqs.js";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 import { Link, useSearchParams } from "react-router-dom";
 
 export const metadata = {

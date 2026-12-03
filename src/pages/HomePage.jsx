@@ -7,7 +7,7 @@ import AttractionsSection from "../components/sections/AttractionsSection.jsx";
 import TestimonialSection from "../components/sections/TestimonialSection.jsx";
 import ActionSection from "../components/sections/ActionSection.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Speedway 146 | Go-Kart Racing in Baytown, TX",

@@ -8,7 +8,7 @@ import TiltedCard from "../components/reactbits/TiltedCard.jsx";
 import Magnet from "../components/reactbits/Magnet.jsx";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "About Speedway 146 | Baytown Go-Kart Track",

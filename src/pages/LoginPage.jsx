@@ -6,7 +6,7 @@ import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon.jsx";
 import AuthShell from "../components/layout/AuthShell.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
+import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Sign In to Your Speedway 146 Account",

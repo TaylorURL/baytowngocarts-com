@@ -6,7 +6,7 @@ import {
   breadcrumbSchema,
   localBusinessSchema,
   websiteSchema,
-} from "../../lib/seo/schema.js";
+} from "./SchemaUtility.js";
 
 /** The width both heroes ask for, each painting its photograph full bleed. */
 const HERO_SIZES = "100vw";
