@@ -167,7 +167,7 @@ const PRODUCTS: Record<
 
 const PROMO_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
-/** A code nobody can guess or misread: no characters that look alike (0 and O, 1, I and L). */
+/** A code that is hard to guess and hard to misread: the alphabet leaves out look-alike characters. */
 export function newPromoCode(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(6));
   let suffix = "";
