@@ -1,12 +1,12 @@
-import { BRAND } from "../content/brand.js";
-import { photoSize, srcSet } from "../../utils/images/ImageUtility.js";
+import { BRAND } from "../../lib/content/brand.js";
+import { photoSize, srcSet } from "../images/ImageUtility.js";
 import {
   SHARE_IMAGE,
   SITE_URL,
   breadcrumbSchema,
   localBusinessSchema,
   websiteSchema,
-} from "./schema.js";
+} from "../../lib/seo/schema.js";
 
 /** The width both heroes ask for, each painting its photograph full bleed. */
 const HERO_SIZES = "100vw";
