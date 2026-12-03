@@ -7,7 +7,7 @@ import {
   newPromoCode,
   renderEmail,
   type Offer,
-} from "../_shared/MailTemplateService.ts";
+} from "../_shared/services/email/MailTemplateService.ts";
 import { mailer } from "../_shared/services/email/MailService.ts";
 
 /* Mails a one-time 10% code (mailing proves the address). One code per inbox ever, claimed in email_log first;

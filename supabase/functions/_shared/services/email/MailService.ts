@@ -2,7 +2,7 @@ import {
   ORDER_KIND,
   renderEmail,
   type MailKind,
-} from "../../MailTemplateService.ts";
+} from "./MailTemplateService.ts";
 import type { PurchaseItem } from "../../OrderUtility.ts";
 
 /* Sends through Resend with email_log as the ledger. The log row is written first, and its unique

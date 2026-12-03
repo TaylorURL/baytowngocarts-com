@@ -19,7 +19,7 @@ The edge functions live in `supabase/functions/<name>/index.ts`, with shared cod
 - Each send writes `email_log` first, and its unique `(kind, ref)` stops the next sweep from sending it twice. Failed sends are retried by later sweeps, three times at most.
 - Every order gets one confirmation, usually from `checkout-complete`. The sweep confirms any order from the last day that has none, at any hour and even if the buyer unsubscribed, because it is a receipt, not marketing.
 - Confirmations stay off until the function's `ORDER_CONFIRMATIONS` secret is `on`. A test that names an account and an inbox (`onlyUserId` with `deliverTo`) runs either way, and so does `orderId`, which confirms one order at any age. `dryRun` reports what a sweep would save and send, and writes nothing.
-- Templates are in `_shared/MailTemplateService.ts`, sending in `_shared/services/email/MailService.ts`, order rows in `_shared/OrderUtility.ts`.
+- Templates are in `_shared/services/email/MailTemplateService.ts`, sending in `_shared/services/email/MailService.ts`, order rows in `_shared/OrderUtility.ts`.
 
 ## Sign-up offer
 
