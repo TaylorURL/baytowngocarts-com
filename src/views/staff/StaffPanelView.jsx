@@ -1,23 +1,23 @@
 import { Fragment, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAdmin } from "../hooks/auth/useAdmin";
-import { supabaseClient } from "../services/supabase/SupabaseService";
+import { useAdmin } from "../../hooks/auth/useAdmin";
+import { supabaseClient } from "../../services/supabase/SupabaseService";
 import {
   formatCents,
   formatDollars,
   formatShortDateTime,
-} from "../utils/format/FormatUtility.js";
-import Icon from "../components/ui/Icon.jsx";
-import PageHero from "../components/layout/PageHero.jsx";
-import StatusBadge from "../components/ui/StatusBadge.jsx";
-import StaffNav from "../components/layout/StaffNav.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+} from "../../utils/format/FormatUtility.js";
+import Icon from "../../components/ui/Icon.jsx";
+import PageHero from "../../components/layout/PageHero.jsx";
+import StatusBadge from "../../components/ui/StatusBadge.jsx";
+import StaffNav from "../../components/layout/StaffNav.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 import {
   midnightOn,
   partsAt,
   weekStartOn,
-} from "../utils/dates/TimeZoneUtility.js";
+} from "../../utils/dates/TimeZoneUtility.js";
 
 export const metadata = {
   title: "Staff Panel | Speedway 146 Operations",
@@ -174,7 +174,7 @@ function OrderDetail({ order, onOpen }) {
     </div>
   );
 }
-export default function StaffPanelPage() {
+export default function StaffPanelView() {
   const navigate = useNavigate();
   const { isStaff, loading: staffLoading } = useAdmin();
   const [activeTab, setActiveTab] = useState("overview");
