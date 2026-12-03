@@ -43,7 +43,7 @@ export const ROUTES = [
   {
     path: "faq",
     prerender: "/faq",
-    ...page(() => import("../../pages/FAQPage.jsx")),
+    ...page(() => import("../../views/company/FAQView.jsx")),
   },
   {
     path: "privacy",

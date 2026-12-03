@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import Button from "../components/ui/Button";
-import Icon from "../components/ui/Icon.jsx";
-import PageHero from "../components/layout/PageHero.jsx";
-import TopicRail from "../components/faqs/TopicRail.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import useHydrated from "../hooks/rendering/useHydrated.js";
-import useSectionSpy from "../hooks/scroll/useSectionSpy.js";
-import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
-import { FAQ_SECTIONS, FAQS } from "../constants/faqs/FAQConstants.js";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+import Button from "../../components/ui/Button";
+import Icon from "../../components/ui/Icon.jsx";
+import PageHero from "../../components/layout/PageHero.jsx";
+import TopicRail from "../../components/faqs/TopicRail.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import useHydrated from "../../hooks/rendering/useHydrated.js";
+import useSectionSpy from "../../hooks/scroll/useSectionSpy.js";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import { FAQ_SECTIONS, FAQS } from "../../constants/faqs/FAQConstants.js";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 import { Link, useSearchParams } from "react-router-dom";
 
 export const metadata = {
@@ -238,7 +238,7 @@ const StillAsking = () => (
   </section>
 );
 
-const FAQPage = () => {
+const FAQView = () => {
   /* Links elsewhere on the site can land here with the search pre-filled via
      /faq?search=…. The document the host serves for that URL is the one the
      build rendered, which carries every question, so the filter is only
@@ -300,4 +300,4 @@ const FAQPage = () => {
   );
 };
 
-export default FAQPage;
+export default FAQView;
