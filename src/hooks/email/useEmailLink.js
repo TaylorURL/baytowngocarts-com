@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useCart, useCartHydrated } from "./carts/useCart";
-import { useToast } from "./useToast.js";
+import { useCart, useCartHydrated } from "../carts/useCart";
+import { useToast } from "../useToast.js";
 
 /** `add=prod_single_kart_15:2,prod_party_bounce_upgrade:1`, as the emails write it. */
 const parseCartParam = (value) =>
