@@ -6,7 +6,7 @@ import SplitRail from "@taylorurl/split-rail";
 import ClickSpark from "../reactbits/ClickSpark.jsx";
 import RouteFallback from "../shell/RouteFallback.jsx";
 import EmailOffer from "../offers/EmailOffer.jsx";
-import { useTrafficLogger } from "../../hooks/traffic/useTraffic";
+import { useTrafficLogger } from "../../hooks/traffic/useTrafficLogger";
 import { useEmailLink } from "../../hooks/email/useEmailLink.js";
 const MainLayout = () => {
   const location = useLocation();
