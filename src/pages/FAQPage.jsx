@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon.jsx";
 import PageHero from "../components/layout/PageHero.jsx";
-import TopicRail from "../components/faq/TopicRail.jsx";
+import TopicRail from "../components/faqs/TopicRail.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
 import useHydrated from "../hooks/rendering/useHydrated.js";
 import useSectionSpy from "../hooks/scroll/useSectionSpy.js";
