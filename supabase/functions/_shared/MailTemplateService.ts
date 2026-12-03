@@ -1,20 +1,5 @@
-/*
- * What each email says and how it looks. Pure: given a kind and what it is
- * about, it returns the subject, the HTML and the plain text, so the cases can
- * render every email without a database or a mail server.
- *
- * The look is the site's: the asphalt header with the shield, a checkered
- * strip, Bebas Neue headings in race red and asphalt, Barlow for the words. Web
- * fonts only load in some mail clients, so every font names the closest
- * system face behind it, and the layout is tables with inline styles because
- * that is all Outlook and Gmail both draw.
- *
- * The business details are written out here rather than imported from
- * src/constants, because an edge function is bundled from supabase/functions
- * alone.
- * They are the same values as src/constants/business/BusinessConstants.js, NovemberPromoConstants.js,
- * SpecialConstants.js and src/constants/checkout/StripeConstants.js.
- */
+/* Pure: returns each email's subject, HTML and text. Tables and inline styles, with system font fallbacks, for Outlook and Gmail.
+   Business details are copied here (keep in step with src/constants) because functions can't import from src. */
 
 export const SITE_URL = "https://baytowngokarts.com";
 const ASSETS = `${SITE_URL}/images/email`;
@@ -83,29 +68,22 @@ export const OFFER_KINDS: readonly Kind[] = [
   "come_back_offer",
 ];
 
-/**
- * The receipt for an order, kept apart from the marketing kinds: it goes to
- * everybody who bought, unsubscribed or not, at any hour, with no unsubscribe.
- */
+/* Receipts go to every buyer, unsubscribed or not, at any hour, with no unsubscribe link. */
 export const ORDER_KIND = "order_confirmation" as const;
 
-/**
- * The code a visitor asks for by giving the site their address. It is sent by
- * email-offer the moment they ask, at any hour, once per inbox ever, and never
- * by the sweep, so it stays out of KINDS.
- */
+/* Sent by email-offer right away, once per inbox ever, never by the sweep, so it stays out of KINDS. */
 export const SIGNUP_KIND = "site_offer" as const;
 
 export type EmailKind = Kind | typeof ORDER_KIND;
 
-/** Every kind renderEmail and the mailer know, the sign-up's included. */
+/* Every kind renderEmail and the mailer know, the sign-up's included. */
 export type MailKind = EmailKind | typeof SIGNUP_KIND;
 
 export type CartLine = { id: string; quantity: number };
 
 export type Offer = { code: string; percentOff: number; expiresAt: Date };
 
-/** An order as purchases holds it: amounts in cents. */
+/* Amounts in cents, as in the purchases table. */
 export type OrderSummary = {
   number: string;
   items: { product_name: string; price: number; quantity: number }[];
@@ -119,13 +97,13 @@ export type EmailInput = {
   offer?: Offer | null;
   order?: OrderSummary | null;
   unsubscribeUrl?: string | null;
-  // Which week's hours to print. Defaults to the moment it renders.
+  // Which week's hours to print. Defaults to now.
   now?: Date;
 };
 
 export type Email = { subject: string; html: string; text: string };
 
-/** What the pricing page shows for each id the cart carries. */
+/* What the pricing page shows for each id the cart carries. */
 const PRODUCTS: Record<
   string,
   { name: string; detail: string; price: number }
@@ -204,11 +182,7 @@ const knownLines = (items: CartLine[] | null | undefined) =>
       PRODUCTS[line.id] && Number.isInteger(line.quantity) && line.quantity > 0,
   );
 
-/**
- * A link into the site that rebuilds the cart from `add` and puts the code on
- * it from `code`, on whatever page it lands. Tapping it is the whole of
- * claiming an offer; the code printed beside it is the fallback.
- */
+/* A site link that rebuilds the cart from `add` and applies `code`. The printed code is the fallback. */
 export function siteUrl(
   path: "/cart" | "/pricing",
   items?: CartLine[] | null,
@@ -231,7 +205,7 @@ export function siteUrl(
 export const cartUrl = (items: CartLine[] | null | undefined, code?: string) =>
   siteUrl("/cart", items, code);
 
-/** "Friday, October 30", on the track's own clock. */
+/* "Friday, October 30", on the track's clock. */
 export function formatDay(date: Date): string {
   return new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Chicago",
@@ -241,7 +215,7 @@ export function formatDay(date: Date): string {
   }).format(date);
 }
 
-/** The hour on the track's clock, 0 to 23. */
+/* The hour on the track's clock, 0 to 23. */
 export function centralHour(now: Date = new Date()): number {
   return Number(
     new Intl.DateTimeFormat("en-US", {
@@ -252,7 +226,7 @@ export function centralHour(now: Date = new Date()): number {
   );
 }
 
-/** The day on the track's clock as 20261130, so days compare as numbers. */
+/* The day on the track's clock as 20261130, so days compare as numbers. */
 function centralDay(date: Date): number {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Chicago",
@@ -265,7 +239,7 @@ function centralDay(date: Date): number {
   return Number(`${part("year")}${part("month")}${part("day")}`);
 }
 
-/** Whether the week printed for `now` includes November's Thursday. */
+/* Whether the week printed for `now` includes November's Thursday. */
 export function novemberOpen(now: Date): boolean {
   const day = centralDay(now);
   return day >= BUSINESS.november.from && day <= BUSINESS.november.through;
@@ -297,7 +271,6 @@ type Block =
   | { type: "hours"; rows: string[][]; note: string }
   | { type: "button"; label: string; url: string };
 
-/** The week as it stands on `now`, November's Thursday included. */
 function hoursBlock(now: Date): Block {
   const november = novemberOpen(now);
   return {
@@ -322,7 +295,6 @@ type Content = {
   reason: string;
 };
 
-/** Who an offer's code works for, under the code. */
 const ACCOUNT_FINE = "One use, on the account this was sent to.";
 const ADDRESS_FINE =
   "One use, on an account with this email address. It doesn't stack with the group discount.";
@@ -570,10 +542,8 @@ function button(
 </td></tr></table>`;
 }
 
-/** Two rows of black and white squares, the strip under the site's header. */
 function checkerStrip(): string {
-  // Percent widths rather than pixels, so the strip narrows with a phone
-  // screen instead of holding the email at 600px wide.
+  // Percent widths, so the strip narrows on a phone instead of holding the email at 600px.
   const cell = (dark: boolean) => {
     const color = dark ? COLORS.asphalt950 : "#ffffff";
     return `<td height="10" bgcolor="${color}" style="width:2.5%;height:10px;font-size:0;line-height:0;background:${color};">&nbsp;</td>`;

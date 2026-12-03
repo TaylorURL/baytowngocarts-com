@@ -18,28 +18,8 @@ import {
 } from "../_shared/MailTemplateService.ts";
 import { mailer, type OrderDue } from "../_shared/MailService.ts";
 
-/*
- * pg_cron posts here on two clocks. Every thirty seconds it asks for the order
- * kind alone: open checkouts are looked up on Stripe, a paid one gets the
- * order the success page never wrote, and new orders are confirmed. Every
- * fifteen minutes it asks for everything, which adds whatever cart reminders,
- * cart offers and come-back emails are due.
- *
- * Settling comes first. Each open attempt is looked up on Stripe: a paid one
- * is completed through the same code checkout-complete runs when the buyer
- * lands back, and an expired or missing one is closed as that. Stripe's own
- * notice never reaches this project - its webhook listens to connected
- * accounts, and these checkouts belong to the platform - so asking is the
- * only way a buyer who paid and never came back gets an order at all.
- *
- * Then, kind by kind, it asks the database who is due and sends through the
- * shared mailer, which writes email_log before each send so no email goes out
- * twice. Order confirmations come from order_confirmations_due() and go out
- * at any hour; the rest come from email_candidates() inside their hours.
- *
- * The caller proves itself with x-sweep-secret, which pg_cron reads out of the
- * database vault.
- */
+/* pg_cron posts every 30 s (orders only: settle open checkouts with Stripe, confirm new orders) and every 15 min (all kinds).
+   The caller proves itself with x-sweep-secret from the database vault. */
 
 // @ts-ignore
 const env = (name: string) => Deno.env.get(name) ?? "";
@@ -48,8 +28,7 @@ const SUPABASE_URL = env("SUPABASE_URL");
 const STRIPE_SECRET_KEY = env("STRIPE_SECRET_KEY");
 const RESEND_API_KEY = env("RESEND_API_KEY");
 const SWEEP_SECRET = env("EMAIL_SWEEP_SECRET");
-// A test that names its own inbox, or a call that names one order, confirms
-// whether or not this is on.
+// A test naming its own inbox, or a call naming one order, confirms either way.
 const CONFIRMATIONS_ON = env("ORDER_CONFIRMATIONS") === "on";
 
 const db = createClient(SUPABASE_URL, env("SUPABASE_SERVICE_ROLE_KEY"), {
@@ -59,8 +38,7 @@ const db = createClient(SUPABASE_URL, env("SUPABASE_SERVICE_ROLE_KEY"), {
 const { claim, deliver, sendConfirmation } = mailer(db, {
   resendKey: RESEND_API_KEY,
   from: env("EMAIL_FROM") || "Speedway 146 <hello@baytowngokarts.com>",
-  // Replies come back to the domain, and email-inbound passes them on to the
-  // track's Gmail.
+  // Replies go to the domain, and email-inbound forwards them to the track's Gmail.
   replyTo: env("EMAIL_REPLY_TO") || "hello@baytowngokarts.com",
   confirmationsOn: CONFIRMATIONS_ON,
 });
@@ -74,15 +52,13 @@ const OFFER_LIFETIME_MS: Partial<Record<Kind, number>> = {
   come_back_offer: 14 * 24 * HOUR_MS,
 };
 
-// Hours on the track's clock an email may go out in, end exclusive. A cart
-// left at 11 PM is reminded at 8 the next morning rather than at midnight.
+// Hours on the track's clock an email may go out in, end exclusive.
 const SEND_WINDOW: Record<"checkout" | "lifecycle", [number, number]> = {
   checkout: [8, 21],
   lifecycle: [10, 18],
 };
 
-// Resend takes two requests a second across the whole account, which the
-// studio's own mail shares, so sends are spaced and each sweep is capped.
+// Resend allows two requests a second across the whole account, so sends are spaced and capped.
 const SEND_SPACING_MS = 600;
 const PER_SWEEP: Record<"checkout" | "lifecycle", number> = {
   checkout: 40,
@@ -139,8 +115,7 @@ async function mintOffer(
   const expiresAt = new Date(
     Date.now() + (OFFER_LIFETIME_MS[kind] ?? 72 * HOUR_MS),
   );
-  // A collision on the unique code is a one-in-a-billion draw; one more try
-  // covers it.
+  // A clash on the unique code is a one-in-a-billion draw; one more try covers it.
   for (let tries = 0; tries < 2; tries += 1) {
     const code = newPromoCode();
     const { data, error } = await db
@@ -161,14 +136,12 @@ async function mintOffer(
   throw new Error("could not mint a unique promo code");
 }
 
-/** One email, from its claim to its stamp. */
 async function sendOne(
   kind: Kind,
   candidate: Candidate,
   deliverTo: string | null,
 ): Promise<"sent" | "held" | "failed"> {
-  // A test names the account whose rows it runs on and the inbox it lands in,
-  // so the whole pipeline runs for real without mailing the account itself.
+  // A test names the account's rows and a separate inbox, so the real pipeline runs without mailing the customer.
   const to = deliverTo ?? candidate.email;
   const held = await claim(kind, candidate, to);
   if (!held) return "held";
@@ -219,8 +192,7 @@ async function sendOne(
       candidate.ref,
       message,
     );
-    // A code nobody was told about is withdrawn, so the retry mints a fresh one
-    // and the 90-day limit is not spent on an email that never arrived.
+    // A code nobody received is withdrawn, so the retry mints a fresh one and the 90-day limit isn't spent.
     if (offer) await db.from("promo_codes").delete().eq("id", offer.id);
     await db
       .from("email_log")
@@ -230,10 +202,7 @@ async function sendOne(
   }
 }
 
-/**
- * Confirms the orders placed in the last day that have not been yet, which
- * is every order checkout-complete could not confirm the moment it was made.
- */
+/* Confirms orders from the last day that checkout-complete didn't confirm. */
 async function confirmOrders(options: Options) {
   const named = options.deliverTo !== null || options.orderId !== null;
   if (!CONFIRMATIONS_ON && !named && !options.dryRun) {
@@ -300,13 +269,12 @@ function readOptions(body: Record<string, unknown>): Options | string {
     deliverTo,
     // Confirms that one order at any age, and nothing else this run.
     orderId,
-    // Only with one named account, so a test can run outside the hours and a
-    // mistyped body cannot send the whole list at midnight.
+    // Only with one named account, so a mistyped body can't mail the whole list at midnight.
     ignoreWindow: body.ignoreWindow === true && onlyUserId !== null,
   };
 }
 
-/** Renders every kind with sample content and sends it to one address. */
+/* Renders every kind with sample content and sends it to one address. */
 async function preview(to: string, kinds: EmailKind[]) {
   const sent: Record<string, string> = {};
   for (const kind of kinds) {
@@ -404,7 +372,6 @@ serve(async (req: Request) => {
         report[kind] = await confirmOrders(options);
         continue;
       }
-      // A call that names one order confirms it and sends nothing else.
       if (options.orderId) continue;
       const group = groupOf(kind);
       if (!options.ignoreWindow && !inWindow(kind, now) && !options.dryRun) {

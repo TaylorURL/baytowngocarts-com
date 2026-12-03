@@ -1,23 +1,10 @@
-/*
- * The order row for a paid checkout, built from what Stripe says was bought.
- * Pure, like emails.ts: given the session and its line items it returns the
- * purchases row, so the cases can check it without Stripe or a database.
- *
- * The success page writes the same row from the buyer's browser and usually
- * gets there first. This is the copy for the buyer whose browser never came
- * back to it: Stripe's notice never reaches this project, so the sweep asks
- * Stripe about each open checkout itself and writes the order a paid one is
- * missing. Both writers are keyed on the session, so whichever comes second
- * is refused and the order is recorded once.
- */
+/* Builds the purchases row for a paid checkout from what Stripe says was bought.
+   The success page writes the same row; both are keyed on the session, so the order is recorded once. */
 
-// The two lines create-checkout adds after the products. They are part of
-// what the buyer paid, and of total_amount, but not something they bought.
+// Tax and fee lines create-checkout adds: part of total_amount, but not items bought.
 const CHARGE_LINES = new Set(["sales tax", "transaction fee"]);
 
-// Every host the site's checkouts have returned to. The Stripe account also
-// carries other sites' checkouts, and a session that returns anywhere else
-// is not one of this site's orders.
+// Every host this site's checkouts return to. The Stripe account also carries other sites' checkouts.
 const SITE_HOSTS = new Set([
   "baytowngokarts.com",
   "www.baytowngokarts.com",
@@ -65,13 +52,13 @@ export type PurchaseRow = {
   created_at: string;
 };
 
-/** Finished and paid. A bank debit can finish a session before it pays. */
+/* Finished and paid. A bank debit can finish a session before it pays. */
 export const isPaid = (session: StripeSession) =>
   session.status === "complete" &&
   (session.payment_status === "paid" ||
     session.payment_status === "no_payment_required");
 
-/** Whether this site opened the session, read off where it sends the buyer. */
+/* Whether this site opened the session, judged by where it sends the buyer. */
 export function isSiteSession(session: StripeSession): boolean {
   try {
     return SITE_HOSTS.has(new URL(session.success_url ?? "").hostname);
@@ -80,10 +67,7 @@ export function isSiteSession(session: StripeSession): boolean {
   }
 }
 
-/**
- * When the money moved. The payment intent is made as the buyer confirms, so
- * its time is the sale's; the session's own is when they reached Stripe.
- */
+/* When the money moved: the payment intent's time, not when the buyer reached Stripe. */
 export function paidAt(session: StripeSession): Date {
   const intent = session.payment_intent;
   const seconds =
@@ -91,7 +75,7 @@ export function paidAt(session: StripeSession): Date {
   return new Date(seconds * 1000);
 }
 
-/** "SPW146-2026-482913", the shape the success page writes. */
+/* "SPW146-2026-482913", the shape the success page writes. */
 export function orderNumber(at: Date, digits?: string): string {
   const year = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Chicago",
@@ -106,7 +90,7 @@ export function orderNumber(at: Date, digits?: string): string {
   return `SPW146-${year}-${draw}`;
 }
 
-/** The products bought, with each one's own price rather than the line's. */
+/* The products bought, each with its own unit price. */
 export function purchaseItems(lines: StripeLineItem[]): PurchaseItem[] {
   return lines
     .filter(

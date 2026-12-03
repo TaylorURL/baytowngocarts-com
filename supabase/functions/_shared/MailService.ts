@@ -5,15 +5,8 @@ import {
 } from "./MailTemplateService.ts";
 import type { PurchaseItem } from "./OrderUtility.ts";
 
-/*
- * Sending through Resend with email_log as the ledger, for email-sweep and
- * checkout-complete alike.
- *
- * Every send writes its log row first and is stamped once Resend has the
- * message. The unique (kind, ref) on email_log is what stops a second caller,
- * or a retry, sending the same email again; a failed send is retaken by a
- * later sweep, three times at most.
- */
+/* Sends through Resend with email_log as the ledger. The log row is written first, and its unique
+   (kind, ref) stops double sends; later sweeps retry a failed send up to three times. */
 
 // deno-lint-ignore no-explicit-any
 type Db = any;
@@ -34,21 +27,17 @@ export type MailConfig = {
   resendKey: string;
   from: string;
   replyTo: string;
-  // Confirmations stay off until ORDER_CONFIRMATIONS is "on", so the order
-  // saving can ship and be watched before anything emails a customer.
+  // Confirmations stay off until ORDER_CONFIRMATIONS is "on".
   confirmationsOn: boolean;
 };
 
 export const MAX_ATTEMPTS = 3;
 
 export function mailer(db: Db, config: MailConfig) {
-  /**
-   * Writes the log row this send will be stamped on, or retakes one an earlier
-   * send failed. Null when somebody else already holds it.
-   */
+  /* Writes the log row for this send, or retakes one a failed send left. Null if someone else holds it. */
   async function claim(
     kind: MailKind,
-    // A sign-up from an address with no account has no user to name.
+    // A sign-up with no account has no user id.
     candidate: { user_id: string | null; ref: string },
     to: string,
   ): Promise<Claim | null> {
@@ -92,10 +81,8 @@ export function mailer(db: Db, config: MailConfig) {
     return retaken.data ?? null;
   }
 
-  /**
-   * Hands one message to Resend and returns its id. A confirmation has no
-   * one-click link: it is about an order, and there is no list to leave.
-   */
+  /* Hands one message to Resend and returns its id. Confirmations get no one-click unsubscribe:
+     they are receipts, not a list. */
   async function deliver(
     to: string,
     kind: MailKind,
@@ -138,7 +125,6 @@ export function mailer(db: Db, config: MailConfig) {
     return answer.id;
   }
 
-  /** One confirmation, from its claim to its stamp. */
   async function sendConfirmation(
     order: OrderDue,
     deliverTo: string | null,
@@ -193,10 +179,8 @@ export function mailer(db: Db, config: MailConfig) {
     }
   }
 
-  /**
-   * Confirms one order now, if confirmations are on and it hasn't been.
-   * "done" is an order already confirmed, by this or by the sweep.
-   */
+  /* Confirms one order now, if confirmations are on and it hasn't been.
+     "done" means it was already confirmed, here or by the sweep. */
   async function confirmPurchase(
     purchaseId: string,
   ): Promise<"sent" | "held" | "failed" | "done" | "off"> {

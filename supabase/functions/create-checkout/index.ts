@@ -11,8 +11,7 @@ const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
   httpClient: Stripe.createFetchHttpClient(),
 });
 
-// The service role reads promo codes and records the attempt. Neither table is
-// writable from the browser, so a buyer cannot mint a code or mark one unused.
+// Service role: neither promo codes nor checkout attempts are writable from the browser.
 const supabaseClient = createClient(
   // @ts-ignore
   Deno.env.get("SUPABASE_URL") ?? "",
@@ -39,17 +38,14 @@ const TRANSACTION_FEE_PERCENT = 0.04;
 const TEXAS_SALES_TAX_PERCENT = 0.0825;
 const GROUP_DISCOUNT_THRESHOLD = 15;
 const GROUP_DISCOUNT_PERCENT = 0.1;
-// How long Stripe holds a checkout open. Stripe's floor is 30 minutes and its
-// default a day; an hour is what lets the cart reminder go out the same
-// afternoon the buyer walked away, rather than the next one.
+// An hour (Stripe's default is a day), so the cart reminder can go out the same afternoon.
 const SESSION_LIFETIME_SECONDS = 60 * 60;
 const PROMO_CODE_PATTERN = /^[A-Z0-9-]{6,32}$/;
 // @ts-ignore
 const CONNECTED_ACCOUNT_ID = Deno.env.get("STRIPE_CONNECTED_ACCOUNT_ID") || "";
 
-/** Server-side canonical product price map, the source of truth for checkout pricing (in dollars). */
+/* The server's own price map, the source of truth for checkout prices (in dollars). */
 const PRODUCT_PRICES: Record<string, number> = {
-  // Single-kart ticket tiers
   prod_single_kart_1: 13.99,
   prod_single_kart_4: 51.99,
   prod_single_kart_8: 87.99,
@@ -57,23 +53,19 @@ const PRODUCT_PRICES: Record<string, number> = {
   prod_single_kart_25: 224.99,
   prod_single_kart_35: 297.99,
   prod_single_kart_50: 399.99,
-  // Party packages and upgrades
   prod_party_all_access: 699.0,
   prod_party_bounce_upgrade: 150.0,
   prod_party_race_together: 150.0,
   prod_party_private_track: 700.0,
 };
 
-/** Convert a dollar price to cents with proper rounding (avoids floating-point errors). */
+/* Rounded, to avoid floating-point errors. */
 function toCents(dollars: number): number {
   return Math.round(dollars * 100);
 }
 
-/**
- * True when `value` is an absolute URL whose origin is exactly ALLOWED_ORIGIN.
- * Compares the parsed origin rather than a string prefix, so a lookalike host
- * such as https://baytowngokarts.com.example.com is rejected.
- */
+/* Compares the parsed origin, not a prefix, so a lookalike host like
+   https://baytowngokarts.com.example.com is rejected. */
 function isAllowedRedirect(value: unknown): boolean {
   if (typeof value !== "string") return false;
   try {
@@ -83,18 +75,15 @@ function isAllowedRedirect(value: unknown): boolean {
   }
 }
 
-/**
- * The signed-in user's id and email, taken from the bearer token the gateway
- * has already verified. Reading them here rather than from the body is what
- * stops a caller attaching a purchase to somebody else's account.
- */
+/* The caller's id and email from the already-verified token, never from the body,
+   so nobody can attach a purchase to another account. */
 function callerFromToken(req: Request): { id: string; email: string } | null {
   const header = req.headers.get("authorization") || "";
   const token = header.replace(/^Bearer\s+/i, "");
   const payload = token.split(".")[1];
   if (!payload) return null;
   try {
-    // A JWT payload is base64url with the padding stripped, which atob rejects.
+    // A JWT payload is base64url without padding, which atob rejects.
     const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
     const json = JSON.parse(
       atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, "=")),
@@ -108,11 +97,8 @@ function callerFromToken(req: Request): { id: string; email: string } | null {
 
 type PromoCode = { id: string; code: string; percent_off: number };
 
-/**
- * The caller's own unspent, unexpired code, or why it cannot be used. A code
- * belongs to the account it was emailed to, so one forwarded to a friend is
- * refused here rather than discovered on the statement.
- */
+/* The caller's own unspent, unexpired code, or why it can't be used.
+   A code only works for the account it was emailed to. */
 async function promoFor(
   value: unknown,
   userId: string,
@@ -259,9 +245,7 @@ serve(async (req) => {
       });
     }
 
-    // The group discount and a promo code do not stack: the larger one is the
-    // discount, and it comes off the races and packages before tax and fees,
-    // the same as the group discount always has.
+    // The group discount and a promo code don't stack: the larger one comes off before tax and fees.
     const qualifiesForGroupDiscount = totalQuantity >= GROUP_DISCOUNT_THRESHOLD;
     const groupPercent = qualifiesForGroupDiscount ? GROUP_DISCOUNT_PERCENT : 0;
     const promoPercent = promo ? promo.percent_off / 100 : 0;
@@ -358,9 +342,7 @@ serve(async (req) => {
 
     const session = await stripe.checkout.sessions.create(sessionConfig);
 
-    // What the cart reminder is built from if this session expires unpaid. A
-    // failure here costs one reminder, never the sale, so it is logged and the
-    // buyer goes on to Stripe regardless.
+    // Feeds the cart reminder if the session expires unpaid. A failure only costs a reminder, so it is logged.
     const { error: attemptError } = await supabaseClient
       .from("checkout_attempts")
       .insert({

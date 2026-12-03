@@ -9,17 +9,8 @@ import {
   type StripeSession,
 } from "./OrderUtility.ts";
 
-/*
- * Turning a paid Stripe checkout into an order, for the two callers that do
- * it. checkout-complete does it the moment the buyer lands back on the
- * success page; email-sweep does it within thirty seconds for the buyer who
- * never does. Stripe's own notice would be the third, but it never reaches
- * this project: its webhook listens to connected accounts, and these
- * checkouts belong to the platform.
- *
- * Everything here is safe to run twice. The order is keyed on the session,
- * the checkout attempt only closes once, and the code only spends once.
- */
+/* Turns a paid Stripe checkout into an order, for checkout-complete and email-sweep (Stripe's webhook
+   never fires for these checkouts). Safe to run twice: everything is keyed on the session. */
 
 // deno-lint-ignore no-explicit-any
 type Db = any;
@@ -35,16 +26,13 @@ export function checkouts(db: Db, stripeKey: string) {
       headers: { Authorization: `Bearer ${stripeKey}` },
     });
 
-  /** A session with the payment intent beside it, which dates the sale. */
+  /* A session with its payment intent, which dates the sale. */
   const fetchSession = (id: string) =>
     stripeGet(
       `checkout/sessions/${encodeURIComponent(id)}?expand[]=payment_intent`,
     );
 
-  /**
-   * Writes the order a paid session is missing. "exists" is the other caller
-   * having written it first.
-   */
+  /* Writes the order a paid session is missing. "exists" means the other caller wrote it first. */
   async function recordPurchase(
     session: StripeSession,
     userId: string,
@@ -68,8 +56,7 @@ export function checkouts(db: Db, stripeKey: string) {
     }
     const lines = ((await response.json()).data ?? []) as StripeLineItem[];
 
-    // The order number is six random digits, so a clash with an existing one
-    // is a one-in-a-million draw; one more try covers it.
+    // Order numbers are six random digits, so one retry covers a clash.
     for (let tries = 0; tries < 2; tries += 1) {
       const row = purchaseRow(
         session,
@@ -81,7 +68,7 @@ export function checkouts(db: Db, stripeKey: string) {
       const { error } = await db.from("purchases").insert(row);
       if (!error) return { outcome: "recorded", row };
       if (error.code !== "23505") throw error;
-      // The session's own index: the other caller wrote it in the meantime.
+      // A clash on the session's own index: the other caller wrote it meanwhile.
       if (!String(error.message).includes("order_number")) {
         return { outcome: "exists" };
       }
@@ -89,11 +76,8 @@ export function checkouts(db: Db, stripeKey: string) {
     throw new Error("could not draw an unused order number");
   }
 
-  /**
-   * Records the order, closes the checkout attempt and spends the code it was
-   * paid with. The last two are written whether or not this call wrote the
-   * order, and a failure there is logged rather than undoing the sale.
-   */
+  /* Records the order, closes the checkout attempt and spends its code. The last two run even if
+     this call didn't write the order; a failure there is logged, never undoing the sale. */
   async function completeCheckout(
     session: StripeSession,
     userId: string,
@@ -134,11 +118,8 @@ export function checkouts(db: Db, stripeKey: string) {
     return recorded;
   }
 
-  /**
-   * Looks every open checkout up on Stripe: a paid one is completed, an
-   * expired or missing one is closed as that, and one still open is left for
-   * the next run. A dry run asks Stripe the same questions and writes nothing.
-   */
+  /* Checks every open checkout on Stripe: paid ones are completed, expired or missing ones closed,
+     still-open ones left for the next run. A dry run writes nothing. */
   async function settleOpen(dryRun: boolean) {
     const settled = {
       recorded: 0,
@@ -213,11 +194,8 @@ export function checkouts(db: Db, stripeKey: string) {
     return dryRun ? { ...settled, wouldRecord } : settled;
   }
 
-  /**
-   * Writes the orders for paid sessions named one by one, for the sales made
-   * before checkouts were tracked and so never seen by settleOpen. Each must
-   * be this site's and carry the account it was bought on.
-   */
+  /* Writes orders for paid sessions named by id, for sales from before checkouts were tracked.
+     Each must be this site's and carry the account it was bought on. */
   async function recover(ids: string[], dryRun: boolean) {
     const results: Record<string, unknown> = {};
     for (const id of ids) {
@@ -251,7 +229,7 @@ export function checkouts(db: Db, stripeKey: string) {
   };
 }
 
-/** What a dry run shows of an order it would have written. */
+/* What a dry run shows of an order it would have written. */
 export const summarize = (row: PurchaseRow) => ({
   session: row.stripe_session_id,
   paidAt: row.created_at,

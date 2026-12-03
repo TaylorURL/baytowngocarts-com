@@ -2,17 +2,8 @@ import type { checkouts } from "./CheckoutService.ts";
 import type { mailer } from "./MailService.ts";
 import { isPaid, isSiteSession, type StripeSession } from "./OrderUtility.ts";
 
-/*
- * What checkout-complete does with a request, kept apart from the function
- * that serves it so the cases can run it against a stand-in database and
- * Stripe.
- *
- * The session id in the body is the whole of the credential, and it is
- * enough. All this can do is record a sale Stripe already took and confirm it
- * once, so somebody holding another buyer's id can only make happen what that
- * buyer's payment already earned. A session another site opened on the same
- * Stripe account, or one that has not paid yet, is refused.
- */
+/* What checkout-complete does with a request. The session id is the only credential, which is safe:
+   it can only record a sale Stripe already took. Unpaid sessions and other sites' sessions are refused. */
 
 const SITE_URL = "https://baytowngokarts.com";
 const SESSION_ID = /^cs_(live|test)_[A-Za-z0-9]+$/;
@@ -67,8 +58,7 @@ export function completer(
       if (!isSiteSession(session)) {
         return json({ error: "That checkout doesn't exist." }, 404);
       }
-      // A bank debit can finish the checkout before the money arrives; the
-      // sweep records it once it does.
+      // A bank debit can finish checkout before the money arrives; the sweep records it once it does.
       if (!isPaid(session)) {
         return json(
           {
@@ -91,8 +81,7 @@ export function completer(
         .single();
       if (error) throw error;
 
-      // The order is saved whatever happens to the email. A send that fails
-      // here is retaken by the sweep.
+      // The order is saved even if the email fails; the sweep retries the send.
       let confirmation: string;
       try {
         confirmation = await mail.confirmPurchase(data.id);

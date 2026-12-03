@@ -5,8 +5,7 @@ import Stripe from "https://esm.sh/stripe@13.10.0?target=deno";
 // @ts-ignore
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// Stripe webhooks are server-to-server, so no browser CORS origin header is
-// needed. Allow-Headers stays so Stripe's signature header is forwarded.
+// Server-to-server, so no CORS origin; Allow-Headers stays so Stripe's signature header gets through.
 const corsHeaders = {
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type, stripe-signature",
@@ -99,9 +98,7 @@ serve(async (req) => {
         .insert(purchaseData)
         .select();
 
-      // 23505 is the success page having written this order first, which is
-      // the order recorded rather than a failure. Answering 500 to it had Stripe
-      // retrying a delivery that could only ever be refused again.
+      // 23505 means the success page saved this order first. That's not a failure, and a 500 would make Stripe retry forever.
       if (error && error.code !== "23505") {
         console.error("Error saving purchase:", error);
         return new Response(
@@ -115,9 +112,7 @@ serve(async (req) => {
         );
       }
 
-      // A paid checkout is no longer one to remind anybody about, and the code
-      // it was paid with is spent. Both are written whether or not the order
-      // row above was this delivery's to write.
+      // Close the checkout attempt and spend the code even if this delivery didn't write the order.
       const closedAt = new Date().toISOString();
       const { error: attemptError } = await supabaseClient
         .from("checkout_attempts")
