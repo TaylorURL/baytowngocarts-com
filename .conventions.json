@@ -1,10 +1,43 @@
 {
-  "src": ["src", "supabase/functions", "api"],
-  "entry": ["src/main.jsx", "src/EntryServer.jsx", "src/App.jsx"],
-  "acronyms": ["SEO", "FAQ"],
-  "names": ["Trenton", "Trent", "Taylor"],
-  "keep": ["api"],
+  "src": [
+    "src",
+    "supabase/functions",
+    "api"
+  ],
+  "entry": [
+    "src/main.jsx",
+    "src/EntryServer.jsx",
+    "src/App.jsx"
+  ],
+  "acronyms": [
+    "SEO",
+    "FAQ"
+  ],
+  "names": [
+    "Trenton",
+    "Trent",
+    "Taylor"
+  ],
+  "keep": [
+    "api",
+    "supabase/functions/_shared",
+    "supabase/functions/checkout-complete",
+    "supabase/functions/create-checkout",
+    "supabase/functions/email-inbound",
+    "supabase/functions/email-offer",
+    "supabase/functions/email-sweep",
+    "supabase/functions/email-unsubscribe",
+    "supabase/functions/stripe-webhook"
+  ],
   "keepWhy": {
-    "api": "Vercel serves each file under api/ at the URL its path spells; /api/version is a public URL the host routes by that path, so the folder and file names are set by Vercel, not by this repo."
+    "api": "Vercel serves each file under api/ at the URL its path spells; /api/version is a public URL the host routes by that path, so the folder and file names are set by Vercel, not by this repo.",
+    "supabase/functions/_shared": "The standard names `_shared/` as the one place for code shared by backend functions; it has no index.ts, so it is not a deployed function, and the function imports reach it by this path.",
+    "supabase/functions/checkout-complete": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. src/agents/Checkout.md says they go out by hand with `supabase functions deploy`, so a rename would leave callers on a name that does not exist until someone redeploys.",
+    "supabase/functions/create-checkout": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. src/agents/Checkout.md says they go out by hand with `supabase functions deploy`, so a rename would leave callers on a name that does not exist until someone redeploys.",
+    "supabase/functions/email-inbound": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. src/agents/Checkout.md says they go out by hand with `supabase functions deploy`, so a rename would leave callers on a name that does not exist until someone redeploys. Resend posts inbound mail to this URL, outside this repo.",
+    "supabase/functions/email-offer": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. src/agents/Checkout.md says they go out by hand with `supabase functions deploy`, so a rename would leave callers on a name that does not exist until someone redeploys.",
+    "supabase/functions/email-sweep": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. src/agents/Checkout.md says they go out by hand with `supabase functions deploy`, so a rename would leave callers on a name that does not exist until someone redeploys. pg_cron in the database posts to this URL (Checkout.md), outside this repo.",
+    "supabase/functions/email-unsubscribe": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. src/agents/Checkout.md says they go out by hand with `supabase functions deploy`, so a rename would leave callers on a name that does not exist until someone redeploys. Unsubscribe links in mail already sent point at this URL.",
+    "supabase/functions/stripe-webhook": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. src/agents/Checkout.md says they go out by hand with `supabase functions deploy`, so a rename would leave callers on a name that does not exist until someone redeploys. Stripe's dashboard holds this URL, outside this repo."
   }
 }
