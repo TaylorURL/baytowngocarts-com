@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/auth/useAuth";
-import { useToast } from "../hooks/useToast.js";
+import { useToast } from "../hooks/toasts/useToast.js";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon.jsx";
 import AuthShell from "../components/layout/AuthShell.jsx";

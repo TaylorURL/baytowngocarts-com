@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { useToast } from "../hooks/useToast.js";
+import { useToast } from "../hooks/toasts/useToast.js";
 import { BOUNCE_PRICING } from "../constants/attractions/BounceConstants.js";
 import {
   STRIPE_PRODUCTS,

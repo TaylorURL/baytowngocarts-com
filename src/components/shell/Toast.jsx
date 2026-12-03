@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ToastContext } from "../../hooks/useToast.js";
+import { ToastContext } from "../../hooks/toasts/useToast.js";
 import Icon from "../ui/Icon.jsx";
 
 /*
