@@ -22,7 +22,7 @@ import {
   HERO_BACKGROUND_IMAGES,
   HERO_STATS,
   SLIDESHOW_INTERVAL_MS,
-} from "../../lib/content/hero.js";
+} from "../../constants/home/HeroConstants.js";
 import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
 /* The retry and the recovery announcement are the same two pieces every
    photograph on the site needs, so they live beside the component the rest of
