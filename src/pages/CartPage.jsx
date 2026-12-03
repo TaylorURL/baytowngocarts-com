@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useCart, useCartHydrated } from "../hooks/useCart";
 import { useAuth } from "../hooks/useAuth";
 import { supabaseClient } from "../services/supabase/SupabaseService";
-import { parsePriceString } from "../lib/pricing.js";
+import { parsePriceString } from "../utils/pricing/PricingUtility.js";
 import { formatDollars } from "../utils/format/FormatUtility.js";
 import Icon from "../components/ui/Icon.jsx";
 import PageHero from "../components/layout/PageHero.jsx";

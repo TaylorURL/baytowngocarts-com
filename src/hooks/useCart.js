@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { parsePriceString } from "../lib/pricing.js";
+import { parsePriceString } from "../utils/pricing/PricingUtility.js";
 import {
   STRIPE_PARTY_PACKAGES,
   STRIPE_PRODUCTS,

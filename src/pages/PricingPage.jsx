@@ -10,7 +10,7 @@ import { CONTACT_INFO } from "../lib/content/business.js";
 import SectionEyebrow from "../components/ui/SectionEyebrow.jsx";
 import { UNLIMITED_WRISTBAND_SPECIAL } from "../lib/content/specials.js";
 import useNovemberPromo from "../hooks/useNovemberPromo.js";
-import { parsePriceString } from "../lib/pricing.js";
+import { parsePriceString } from "../utils/pricing/PricingUtility.js";
 import { formatDollars } from "../utils/format/FormatUtility.js";
 import { useCart } from "../hooks/useCart";
 import useHydrated from "../hooks/useHydrated.js";

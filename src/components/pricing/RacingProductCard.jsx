@@ -1,4 +1,4 @@
-import { parsePriceString } from "../../lib/pricing.js";
+import { parsePriceString } from "../../utils/pricing/PricingUtility.js";
 import { formatDollars } from "../../utils/format/FormatUtility.js";
 import Icon from "../ui/Icon.jsx";
 import StarBorder from "../reactbits/StarBorder.jsx";
