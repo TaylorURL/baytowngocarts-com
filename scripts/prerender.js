@@ -1,7 +1,5 @@
-/*
- * Writes each indexed route's markup and head into its own document, so first paint
- * and crawlers don't wait on the bundle. Run by `npm run build` after both bundles exist.
- */
+/* Writes each indexed route's markup and head into its own document, so first paint
+   and crawlers don't wait on the bundle. Run by `npm run build` after both bundles exist. */
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,10 +9,8 @@ const DIST = "dist";
 const MANAGED = "data-route-meta";
 const CONTAINER_STAMP = " data-beasties-container";
 
-/*
- * Inlines the rules each page's markup needs, and loads the full sheet without blocking paint.
- * Rules keyed on data- and aria- attributes and the font faces always ride along: those states only appear after load.
- */
+/* Inlines the rules each page's markup needs, and loads the full sheet without blocking paint.
+   Rules keyed on data- and aria- attributes and the font faces always ride along: those states only appear after load. */
 const inline = new Beasties({
   path: DIST,
   publicPath: "/",
@@ -48,10 +44,8 @@ const ENTITIES = {
   "&#x27;": "'",
 };
 
-/*
- * `<style>` text is never entity-decoded, so an escaped apostrophe would mismatch the
- * hydrating render and throw the whole prerender away. Unescape it here.
- */
+/* `<style>` text is never entity-decoded, so an escaped apostrophe would mismatch the
+   hydrating render and throw the whole prerender away. Unescape it here. */
 const rawText = (markup) =>
   markup.replace(
     /(<style\b[^>]*>)([\s\S]*?)(<\/style>)/g,
@@ -61,15 +55,11 @@ const rawText = (markup) =>
       close,
   );
 
-/*
- * Starts the bundle one frame after first paint: a deferred module script can run
- * before a slow phone paints, holding the finished page blank.
- */
+/* Starts the bundle one frame after first paint: a deferred module script can run
+   before a slow phone paints, holding the finished page blank. */
 
-/*
- * Recovers a failed entry import with one reload per boot. Retrying the import can't work:
- * the failure is cached per URL. The mark lives in sessionStorage and in history state, for when storage is blocked.
- */
+/* Recovers a failed entry import with one reload per boot. Retrying the import can't work:
+   the failure is cached per URL. The mark lives in sessionStorage and in history state, for when storage is blocked. */
 const bootScript = (src) =>
   [
     `const boot=${JSON.stringify(src)},MARK="speedway146:boot-refresh",NOTICE=${JSON.stringify(NOTICE_ID)};`,
@@ -86,10 +76,8 @@ const bootScript = (src) =>
     `requestAnimationFrame(()=>requestAnimationFrame(()=>{import(boot).then(release,(error)=>{if(spent()||(!spend()&&reloaded())){stall();throw error}location.reload()})}));`,
   ].join("");
 
-/*
- * Notice shown when the reload is already spent: the page looks finished but has no script.
- * Its button reloads only on a press, so nothing loops; the rejection is still reported.
- */
+/* Notice shown when the reload is already spent: the page looks finished but has no script.
+   Its button reloads only on a press, so nothing loops; the rejection is still reported. */
 const NOTICE_ID = "boot-incomplete";
 
 const NOTICE_STYLE = [
@@ -183,10 +171,8 @@ function applyHead(html, head) {
     `    <script type="application/ld+json" ${MANAGED}>${graph}</script>`,
   ].join("\n");
   out = out.replace("</head>", `${block}\n  </head>`);
-  /*
-   * Placed right under the viewport tag: a preload higher up measures 100vw against the
-   * 980px fallback, and one lower waits on render-blocking files.
-   */
+  /* Placed right under the viewport tag: a preload higher up measures 100vw against the
+     980px fallback, and one lower waits on render-blocking files. */
   if (!head.hero) return out;
   if (!out.includes(VIEWPORT))
     throw new Error(
