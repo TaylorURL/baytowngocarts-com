@@ -1,7 +1,7 @@
 /*
  * Bounce house rates, priced by the kind of day rather than by the weekday.
  *
- * `novemberDescription` is the extra night `november.js` opens: the weekday
+ * `novemberDescription` is the extra night `NovemberPromoConstants.js` opens: the weekday
  * rate runs on the weekday evenings the gate is open, which is Friday alone
  * for most of the year and Thursday as well for that month.
  */

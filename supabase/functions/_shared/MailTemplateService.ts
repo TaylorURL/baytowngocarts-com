@@ -10,10 +10,10 @@
  * that is all Outlook and Gmail both draw.
  *
  * The business details are written out here rather than imported from
- * src/lib/content, because an edge function is bundled from supabase/functions
+ * src/constants, because an edge function is bundled from supabase/functions
  * alone.
- * They are the same values as src/constants/business/BusinessConstants.js, november.js,
- * specials.js and src/constants/checkout/StripeConstants.js.
+ * They are the same values as src/constants/business/BusinessConstants.js, NovemberPromoConstants.js,
+ * SpecialConstants.js and src/constants/checkout/StripeConstants.js.
  */
 
 export const SITE_URL = "https://baytowngokarts.com";

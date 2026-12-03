@@ -5,7 +5,7 @@
  * days out in its own copy, so a change to the gate is one edit and the
  * footer, the contact panel, the FAQ and the JSON-LD cannot disagree about
  * which days a visitor can turn up on. A month that opens an extra night is
- * the exception stacked on top of this - see `november.js` - not a second
+ * the exception stacked on top of this - see `NovemberPromoConstants.js` - not a second
  * copy of the week.
  */
 export const BUSINESS_HOURS = [

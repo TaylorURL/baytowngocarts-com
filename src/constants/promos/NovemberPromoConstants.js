@@ -4,7 +4,7 @@ import { BUSINESS_HOURS } from "../business/BusinessConstants.js";
 /*
  * November, the one month the gate also opens on Thursday.
  *
- * The standing week is Friday to Sunday and lives in `business.js`. This is
+ * The standing week is Friday to Sunday and lives in `BusinessConstants.js`. This is
  * the exception on top of it: the extra night, the price that runs on it, and
  * the date it stops. Everything a visitor reads about the promotion comes
  * from this one object, so the band on the home page, the two hours lists,

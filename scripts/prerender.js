@@ -134,7 +134,7 @@ const rawText = (markup) =>
  * filename, so each of them still resolves to the specifier the failure is
  * recorded under and each of them fails on a file the host served perfectly.
  * Measured here: the bundle recovers, the hero particles, the rotating text
- * and the counters all reject, and chunk-recovery spends the reload the boot
+ * and the counters all reject, and ChunkRecoveryService spends the reload the boot
  * had just avoided. A retry can move a route chunk. It cannot move the entry.
  *
  * So the recovery is a fresh document, which pins the current build and
