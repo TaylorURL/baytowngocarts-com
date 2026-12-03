@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
-import TrackDivider from "../components/decor/TrackDivider.jsx";
-import TurfFringe from "../components/decor/TurfFringe.jsx";
+import TrackDivider from "../../components/decor/TrackDivider.jsx";
+import TurfFringe from "../../components/decor/TurfFringe.jsx";
 import { useNavigate, useParams } from "react-router-dom";
-import { useAuth } from "../hooks/auth/useAuth";
-import { useAdmin } from "../hooks/auth/useAdmin";
-import { supabaseClient } from "../services/supabase/SupabaseService";
+import { useAuth } from "../../hooks/auth/useAuth";
+import { useAdmin } from "../../hooks/auth/useAdmin";
+import { supabaseClient } from "../../services/supabase/SupabaseService";
 import {
   formatLongDateTime,
   formatCents,
-} from "../utils/format/FormatUtility.js";
-import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
-import Icon from "../components/ui/Icon.jsx";
-import StatusBadge from "../components/ui/StatusBadge.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+} from "../../utils/format/FormatUtility.js";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import Icon from "../../components/ui/Icon.jsx";
+import StatusBadge from "../../components/ui/StatusBadge.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Order Details | Speedway 146 Baytown",
@@ -57,7 +57,7 @@ const MetaTile = ({ icon, label, value }) => (
   </div>
 );
 
-export default function PurchaseDetailsPage() {
+export default function PurchaseDetailsView() {
   const { orderId } = useParams();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();

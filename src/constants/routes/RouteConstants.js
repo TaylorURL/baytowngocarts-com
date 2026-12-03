@@ -62,7 +62,7 @@ export const ROUTES = [
   { path: "cart", ...page(() => import("../../views/checkout/CartView.jsx")) },
   {
     path: "purchase/:orderId",
-    ...page(() => import("../../pages/PurchaseDetailsPage.jsx")),
+    ...page(() => import("../../views/accounts/PurchaseDetailsView.jsx")),
   },
   { path: "staff", ...page(() => import("../../pages/StaffPanelPage.jsx")) },
   { path: "traffic", ...page(() => import("../../pages/TrafficPage.jsx")) },
