@@ -1,23 +1,8 @@
 {
-  "src": [
-    "src",
-    "supabase/functions",
-    "api"
-  ],
-  "entry": [
-    "src/main.jsx",
-    "src/EntryServer.jsx",
-    "src/App.jsx"
-  ],
-  "acronyms": [
-    "SEO",
-    "FAQ"
-  ],
-  "names": [
-    "Trenton",
-    "Trent",
-    "Taylor"
-  ],
+  "src": ["src", "supabase/functions", "api"],
+  "entry": ["src/main.jsx", "src/EntryServer.jsx", "src/App.jsx"],
+  "acronyms": ["SEO", "FAQ"],
+  "names": ["Trenton", "Trent", "Taylor"],
   "keep": [
     "api",
     "supabase/functions/_shared",
