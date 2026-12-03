@@ -5,7 +5,10 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { useAdmin } from "../hooks/useAdmin";
 import { supabaseClient } from "../services/supabase/SupabaseService";
-import { formatLongDateTime, formatCents } from "../lib/format.js";
+import {
+  formatLongDateTime,
+  formatCents,
+} from "../utils/format/FormatUtility.js";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import Icon from "../components/ui/Icon.jsx";
 import StatusBadge from "../components/ui/StatusBadge.jsx";

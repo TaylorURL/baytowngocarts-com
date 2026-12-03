@@ -4,7 +4,7 @@ import { useCart, useCartHydrated } from "../hooks/useCart";
 import { useAuth } from "../hooks/useAuth";
 import { supabaseClient } from "../services/supabase/SupabaseService";
 import { parsePriceString } from "../lib/pricing.js";
-import { formatDollars } from "../lib/format.js";
+import { formatDollars } from "../utils/format/FormatUtility.js";
 import Icon from "../components/ui/Icon.jsx";
 import PageHero from "../components/layout/PageHero.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";

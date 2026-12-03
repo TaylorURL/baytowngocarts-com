@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import ErrorBoundary from "../shell/ErrorBoundary.jsx";
 import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 import { whenStill } from "../../lib/idle.js";
-import { countFormatter } from "../../lib/format.js";
+import { countFormatter } from "../../utils/format/FormatUtility.js";
 
 const Counter = lazy(withBuildRefresh(() => import("./CountUpMotion.jsx")));
 

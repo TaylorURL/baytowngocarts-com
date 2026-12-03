@@ -11,7 +11,7 @@ import {
 } from "../components/ui/Skeleton.jsx";
 import RouteMeta from "../components/shell/RouteMeta.jsx";
 import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
-import { formatShortDateTime } from "../lib/format.js";
+import { formatShortDateTime } from "../utils/format/FormatUtility.js";
 import { hourAt } from "../lib/timezone.js";
 
 export const metadata = {

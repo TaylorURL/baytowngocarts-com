@@ -6,7 +6,7 @@ import {
   formatCents,
   formatDollars,
   formatShortDateTime,
-} from "../lib/format.js";
+} from "../utils/format/FormatUtility.js";
 import Icon from "../components/ui/Icon.jsx";
 import PageHero from "../components/layout/PageHero.jsx";
 import StatusBadge from "../components/ui/StatusBadge.jsx";

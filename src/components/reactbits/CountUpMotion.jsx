@@ -1,6 +1,6 @@
 import { useMotionValue, useSpring, useInView } from "motion/react";
 import { useEffect, useMemo, useRef } from "react";
-import { countFormatter } from "../../lib/format.js";
+import { countFormatter } from "../../utils/format/FormatUtility.js";
 
 export default function CountUpMotion({
   to,

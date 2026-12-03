@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { supabaseClient } from "../services/supabase/SupabaseService";
-import { formatShortDateTime, formatCents } from "../lib/format.js";
+import {
+  formatShortDateTime,
+  formatCents,
+} from "../utils/format/FormatUtility.js";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import Icon from "../components/ui/Icon.jsx";
 import PageHero from "../components/layout/PageHero.jsx";

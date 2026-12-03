@@ -11,7 +11,7 @@ import SectionEyebrow from "../components/ui/SectionEyebrow.jsx";
 import { UNLIMITED_WRISTBAND_SPECIAL } from "../lib/content/specials.js";
 import useNovemberPromo from "../hooks/useNovemberPromo.js";
 import { parsePriceString } from "../lib/pricing.js";
-import { formatDollars } from "../lib/format.js";
+import { formatDollars } from "../utils/format/FormatUtility.js";
 import { useCart } from "../hooks/useCart";
 import useHydrated from "../hooks/useHydrated.js";
 import Icon from "../components/ui/Icon.jsx";

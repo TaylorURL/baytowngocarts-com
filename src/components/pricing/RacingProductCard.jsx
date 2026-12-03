@@ -1,5 +1,5 @@
 import { parsePriceString } from "../../lib/pricing.js";
-import { formatDollars } from "../../lib/format.js";
+import { formatDollars } from "../../utils/format/FormatUtility.js";
 import Icon from "../ui/Icon.jsx";
 import StarBorder from "../reactbits/StarBorder.jsx";
 import QuantityStepper from "./QuantityStepper.jsx";

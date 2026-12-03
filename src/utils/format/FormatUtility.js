@@ -1,4 +1,4 @@
-import { ZONE } from "./timezone.js";
+import { ZONE } from "../../lib/timezone.js";
 
 /** @example formatCents(1399) // "$13.99" */
 export const formatCents = (cents) => `$${(cents / 100).toFixed(2)}`;
