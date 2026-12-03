@@ -5,7 +5,7 @@ import AppRoutes from "./components/routing/AppRoutes.jsx";
 import ErrorBoundary from "./components/shell/ErrorBoundary.jsx";
 import ScrollToTop from "./components/shell/ScrollToTop.jsx";
 import { ToastProvider } from "./components/shell/Toast.jsx";
-import { ALL_ROUTES } from "./routes.js";
+import { ALL_ROUTES } from "./constants/routes/RouteConstants.js";
 import { takeHead } from "./lib/seo/head-sink.js";
 
 /**
@@ -49,4 +49,4 @@ export async function render(url) {
   return { html, head: takeHead() };
 }
 
-export { PRERENDER_PATHS } from "./routes.js";
+export { PRERENDER_PATHS } from "./constants/routes/RouteConstants.js";

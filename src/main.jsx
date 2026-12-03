@@ -7,7 +7,7 @@ import "./styles/index.css";
 import ErrorBoundary from "./components/shell/ErrorBoundary.jsx";
 import { startFontWeights } from "./lib/fonts.js";
 import { startReveals } from "./lib/reveal.js";
-import { PRERENDER_PATHS } from "./routes.js";
+import { PRERENDER_PATHS } from "./constants/routes/RouteConstants.js";
 const root = document.getElementById("root");
 
 /*

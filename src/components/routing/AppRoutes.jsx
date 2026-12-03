@@ -2,7 +2,11 @@ import { Suspense } from "react";
 import { Route, Routes as RouterRoutes } from "react-router-dom";
 import MainLayout from "../layout/MainLayout.jsx";
 import RouteFallback from "../shell/RouteFallback.jsx";
-import { BARE_ROUTES, HomePage, ROUTES } from "../../routes.js";
+import {
+  BARE_ROUTES,
+  HomePage,
+  ROUTES,
+} from "../../constants/routes/RouteConstants.js";
 
 const AppRoutes = () => (
   <Suspense fallback={<RouteFallback />}>
