@@ -201,10 +201,6 @@ export function siteUrl(
   return `${SITE_URL}${path}${query ? `?${query}` : ""}`;
 }
 
-/** The cart page's own link, kept as the name the cases read. */
-export const cartUrl = (items: CartLine[] | null | undefined, code?: string) =>
-  siteUrl("/cart", items, code);
-
 /* "Friday, October 30", on the track's clock. */
 export function formatDay(date: Date): string {
   return new Intl.DateTimeFormat("en-US", {
