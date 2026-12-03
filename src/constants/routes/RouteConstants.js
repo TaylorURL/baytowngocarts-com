@@ -72,7 +72,7 @@ export const ROUTES = [
 /* These render outside the site chrome, so they sit beside the layout
    rather than inside it. */
 export const BARE_ROUTES = [
-  { path: "/login", ...page(() => import("../../pages/LoginPage.jsx")) },
+  { path: "/login", ...page(() => import("../../views/auth/LoginView.jsx")) },
   { path: "/signup", ...page(() => import("../../pages/SignupPage.jsx")) },
   {
     path: "/success",
