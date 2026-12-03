@@ -57,7 +57,7 @@ function spendReload(chunk) {
   try {
     sessionStorage.setItem(RELOAD_MARK, chunk);
   } catch {
-    // Nothing to spend when the store is closed to us.
+    // sessionStorage can be blocked; then there is no mark to spend.
   }
 }
 
@@ -66,7 +66,7 @@ function releaseReload(chunk) {
     if (sessionStorage.getItem(RELOAD_MARK) === chunk)
       sessionStorage.removeItem(RELOAD_MARK);
   } catch {
-    // Nothing to release when the store is closed to us.
+    // sessionStorage can be blocked; then there is no mark to release.
   }
 }
 
