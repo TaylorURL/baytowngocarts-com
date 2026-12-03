@@ -15,7 +15,7 @@ import {
   type EmailKind,
   type Kind,
   type Offer,
-} from "../_shared/emails.ts";
+} from "../_shared/MailTemplateService.ts";
 import { mailer, type OrderDue } from "../_shared/MailService.ts";
 
 /*

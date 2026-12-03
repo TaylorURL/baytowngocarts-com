@@ -1,4 +1,8 @@
-import { ORDER_KIND, renderEmail, type MailKind } from "./emails.ts";
+import {
+  ORDER_KIND,
+  renderEmail,
+  type MailKind,
+} from "./MailTemplateService.ts";
 import type { PurchaseItem } from "./orders.ts";
 
 /*
