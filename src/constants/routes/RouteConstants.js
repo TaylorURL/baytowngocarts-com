@@ -73,7 +73,7 @@ export const ROUTES = [
    rather than inside it. */
 export const BARE_ROUTES = [
   { path: "/login", ...page(() => import("../../views/auth/LoginView.jsx")) },
-  { path: "/signup", ...page(() => import("../../pages/SignupPage.jsx")) },
+  { path: "/signup", ...page(() => import("../../views/auth/SignupView.jsx")) },
   {
     path: "/success",
     ...page(() => import("../../views/checkout/SuccessView.jsx")),

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../hooks/auth/useAuth";
-import { useToast } from "../hooks/toasts/useToast.js";
-import Button from "../components/ui/Button";
-import Icon from "../components/ui/Icon.jsx";
-import AuthShell from "../components/layout/AuthShell.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+import { useAuth } from "../../hooks/auth/useAuth";
+import { useToast } from "../../hooks/toasts/useToast.js";
+import Button from "../../components/ui/Button";
+import Icon from "../../components/ui/Icon.jsx";
+import AuthShell from "../../components/layout/AuthShell.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Create a Speedway 146 Account | Baytown",
@@ -28,7 +28,7 @@ export const metadata = {
 const INPUT_CLASS =
   "w-full px-4 py-3 rounded-md bg-asphalt-50 text-asphalt-900 border-2 border-asphalt-200 transition-colors duration-base ease-snap focus:outline-none focus:border-race-500 focus:bg-white";
 
-const SignupPage = () => {
+const SignupView = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -214,4 +214,4 @@ const SignupPage = () => {
   );
 };
 
-export default SignupPage;
+export default SignupView;
