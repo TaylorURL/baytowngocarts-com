@@ -12,7 +12,7 @@ import {
 import RouteMeta from "../components/shell/RouteMeta.jsx";
 import { SHARE_IMAGE, SITE_URL } from "../lib/seo/schema.js";
 import { formatShortDateTime } from "../utils/format/FormatUtility.js";
-import { hourAt } from "../lib/timezone.js";
+import { hourAt } from "../utils/dates/TimeZoneUtility.js";
 
 export const metadata = {
   title: "Site Traffic | Speedway 146 Staff Tools",
