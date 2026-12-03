@@ -53,7 +53,7 @@ export const ROUTES = [
   {
     path: "terms",
     prerender: "/terms",
-    ...page(() => import("../../pages/TermsPage.jsx")),
+    ...page(() => import("../../views/legal/TermsView.jsx")),
   },
   {
     path: "dashboard",

@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
-import TrackDivider from "../components/decor/TrackDivider.jsx";
-import TurfFringe from "../components/decor/TurfFringe.jsx";
-import Icon from "../components/ui/Icon.jsx";
-import Pill from "../components/ui/Pill.jsx";
-import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
+import TrackDivider from "../../components/decor/TrackDivider.jsx";
+import TurfFringe from "../../components/decor/TurfFringe.jsx";
+import Icon from "../../components/ui/Icon.jsx";
+import Pill from "../../components/ui/Pill.jsx";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import {
   SHARE_IMAGE,
   SITE_URL,
   articleSchema,
-} from "../utils/seo/SchemaUtility.js";
+} from "../../utils/seo/SchemaUtility.js";
 
 const UPDATED = "2026-03-15";
 const UPDATED_LABEL = "March 15, 2026";
@@ -287,7 +287,7 @@ const SECTIONS = [
   },
 ];
 
-const TermsPage = () => (
+const TermsView = () => (
   <div className="w-full -mt-20">
     <RouteMeta metadata={metadata} schema={SCHEMA} />
     <section className="relative overflow-hidden pt-32 pb-44 md:pb-56 min-h-[var(--hero-height)] flex items-center bg-asphalt-900">
@@ -341,4 +341,4 @@ const TermsPage = () => (
   </div>
 );
 
-export default TermsPage;
+export default TermsView;
