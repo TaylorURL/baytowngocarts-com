@@ -325,9 +325,7 @@ export default function TrafficView() {
                       key={hour}
                       className="flex-1 flex flex-col items-center"
                     >
-                      {/* The bar is focusable and names its own value, so the
-                          figure is reachable by keyboard and by touch rather
-                          than only under a pointer. */}
+                      {/* Focusable and labelled, so keyboard and touch can read the value. */}
                       <div
                         tabIndex={0}
                         role="img"
@@ -347,8 +345,7 @@ export default function TrafficView() {
                     </div>
                   ))}
                 </div>
-                {/* The same twenty-four figures as a table, for a reader who
-                    cannot see the bars. */}
+                {/* The same figures as a table for screen readers. */}
                 <table className="sr-only">
                   <caption>Page views by hour of day</caption>
                   <thead>

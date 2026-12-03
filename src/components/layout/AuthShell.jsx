@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { logoSrcSet } from "../../utils/images/ImageUtility.js";
 import SplitRail from "@taylorurl/split-rail";
 
-// The chrome Login, Signup and post-checkout Success share, so the three stay
-// visually identical. The pages carry only what differs between them.
+// Shared by Login, Signup and Success so the three stay identical.
 const AuthShell = ({ children }) => (
   <div className="min-h-dvh flex flex-col bg-asphalt-950 relative overflow-hidden">
     <div

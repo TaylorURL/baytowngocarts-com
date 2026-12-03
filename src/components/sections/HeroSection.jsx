@@ -7,10 +7,7 @@ import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js
 import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Pill from "../ui/Pill.jsx";
 import ParticleField from "../reactbits/ParticleField.jsx";
-/* A headline that decorates itself is never worth the whole page. Anything
-   thrown while the rotating line is mounted stops here and leaves the phrase
-   the document was written with standing, rather than reaching the boundary
-   around the app and putting an error screen over a page that had loaded. */
+/* Errors in the rotating line stop here and leave the written phrase, not the app-wide error screen. */
 import ErrorBoundary from "../shell/ErrorBoundary.jsx";
 import RotatingText from "../reactbits/RotatingText.jsx";
 import BlurText from "../reactbits/BlurText.jsx";
@@ -24,9 +21,6 @@ import {
   SLIDESHOW_INTERVAL_MS,
 } from "../../constants/home/HeroConstants.js";
 import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
-/* The retry and the recovery announcement are the same two pieces every
-   photograph on the site needs, so they live beside the component the rest of
-   them are mounted through rather than here. */
 import {
   PHOTO_ATTEMPTS as FRAME_ATTEMPTS,
   announceRecovered,
@@ -34,23 +28,15 @@ import {
 } from "../../services/images/PhotoRecoveryService.js";
 
 const HeroSection = () => {
-  /* The pill is the first hours claim on the page, so it reads the exception
-     rather than the standing week alone. */
+  /* The first hours claim on the page, so it shows the November exception. */
   const novemberOn = useNovemberPromo();
   const [currentImageIndex, setCurrentImageIndex] = useImageSlideshow(
     HERO_BACKGROUND_IMAGES,
     SLIDESHOW_INTERVAL_MS,
   );
   const [readAhead, setReadAhead] = useState(false);
-  /* Frames whose file did not arrive, counted by how many times it did not.
-     A phone loses a request for reasons that have nothing to do with the file
-     - an in-app browser suspending the page behind its host, a handover
-     between cells - and this is the largest thing on the first screen, so a
-     fetch nobody asks for twice leaves a reader looking at bare asphalt for
-     the length of a slide. The second request goes past the first answer,
-     because a browser that recorded a broken response for a file served
-     immutable replays it from disk for a year otherwise. A frame that misses
-     twice leaves the rotation rather than coming round empty again. */
+  /* Misses per frame. A failed photo is asked for once more past the cache (immutable files replay failures);
+     a frame that misses twice leaves the rotation. */
   const [misses, setMisses] = useState({});
 
   const missed = (index) =>
@@ -69,19 +55,14 @@ const HeroSection = () => {
     return from;
   };
 
-  /* The rotation counts through indexes of its own, so a frame dropped while
-     it is the one on screen is stepped past here rather than waited out. */
+  /* A dropped frame on screen is skipped, not waited out. */
   useEffect(() => {
     if (usable(currentImageIndex)) return;
     const next = nextUsable(currentImageIndex);
     if (next !== currentImageIndex) setCurrentImageIndex(next);
   });
 
-  /* The frame after this one is worth having in hand before it is wanted, and
-     worth nothing while the first one is still being painted. It rides the
-     same wait the rotation does, so the file is asked for once the page is no
-     longer competing with it and still lands with an interval left to arrive
-     in. */
+  /* Preload the next frame once the page is idle, still in time for the next slide. */
   useEffect(
     () => whenStill(() => setReadAhead(true), SLIDESHOW_INTERVAL_MS / 2),
     [],
@@ -92,11 +73,8 @@ const HeroSection = () => {
       data-hero
       className="relative flex min-h-[var(--hero-height)] flex-col overflow-hidden bg-asphalt-900"
     >
-      {/* Only the slide on screen and the one after it are mounted. Giving all
-          five a file at once fetches every photograph before the first one has
-          painted. The frames are elements rather than backgrounds so the
-          preload scanner finds the first one in the markup and can be told it
-          outranks everything else the parser is queueing. */}
+      {/* Only the current and next slides mount, so all five photos don't load before the first paints.
+         Img elements, not backgrounds, so the preload scanner finds the first one. */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
         {HERO_BACKGROUND_IMAGES.map((image, index) => {
           const isCurrent = index === currentImageIndex;
@@ -106,9 +84,7 @@ const HeroSection = () => {
           const attempt = misses[index] || 0;
           const set = srcSet(image.src, image.width);
           return (
-            /* The attempt is part of the key, so a retry is a new element with
-               a new request rather than the same one being asked to try
-               again. */
+            /* The attempt is in the key, so a retry is a new element with a new request. */
             <img
               key={`${index}:${attempt}`}
               src={attempt ? `${image.src}?attempt=${attempt}` : image.src}
@@ -157,7 +133,7 @@ const HeroSection = () => {
         className="hero-overlay absolute inset-0 z-[3] bg-gradient-to-b from-asphalt-950/55 via-transparent to-asphalt-950/85"
         aria-hidden="true"
       />
-      {/* Corners only — darkening the centre would dull the photography. */}
+      {/* Corners only: darkening the centre would dull the photo. */}
       <div
         className="hero-overlay absolute inset-0 z-[3] pointer-events-none"
         aria-hidden="true"
@@ -188,17 +164,8 @@ const HeroSection = () => {
                 data-aos="fade"
                 data-aos-delay="100"
               >
-                {/* The first line is an element rather than the bare text it
-                    reads as. A browser's own page translation rewrites the
-                    text it finds in a heading and reparents the inline
-                    elements standing beside it, and the second line here is
-                    swapped for the animated one once the page has settled -
-                    an insertion React positions against the node it recorded.
-                    A loose text node alongside it is the thing translation
-                    moves, and the heading it was recorded in is then no
-                    longer that node's parent. Wrapped, each line is
-                    translated inside itself and the heading keeps the
-                    children React wrote. */}
+                {/* Wrapped in an element: page translation moves loose text nodes, and React then
+                   loses the parent it inserts the animated line into. */}
                 <span className="block">Real Karts.</span>
                 <ErrorBoundary
                   fallback={

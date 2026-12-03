@@ -40,10 +40,7 @@ const PENDING_PURCHASE_KEY = "pendingPurchase";
 const GROUP_DISCOUNT_DISPLAY = `${GROUP_DISCOUNT_PERCENT * 100}%`;
 const SALES_TAX_DISPLAY = `${TEXAS_SALES_TAX_PERCENT * 100}%`;
 
-/*
- * Mirrors create-checkout: a promo code and the group discount do not stack,
- * the larger of the two comes off before tax and fees.
- */
+/* Mirrors create-checkout: a promo code and the group discount don't stack; the larger comes off before tax and fees. */
 function calculateFees(rawSubtotal, totalPeople, promoPercent = 0) {
   const qualifiesForGroupDiscount = totalPeople >= GROUP_DISCOUNT_THRESHOLD;
   const groupPercent = qualifiesForGroupDiscount ? GROUP_DISCOUNT_PERCENT : 0;
@@ -67,15 +64,8 @@ function calculateFees(rawSubtotal, totalPeople, promoPercent = 0) {
   };
 }
 
-/**
- * Whether the signed-in buyer's code is good, read through their own row. This
- * only shows the discount before checkout; create-checkout checks it again.
- *
- * A code from the site's email sign-up is mailed to an address that may have
- * no account yet. When the buyer's own rows don't have it, the first account
- * with that address to bring it here claims it, and from then on it is that
- * account's row like any other.
- */
+/* Checks the buyer's code for display only; create-checkout checks it again. A sign-up code
+   mailed before the account existed is claimed by the first account with that address. */
 async function lookUpPromo(code) {
   const client = await supabaseClient();
   const { data: own, error } = await client
@@ -107,10 +97,7 @@ async function lookUpPromo(code) {
   }
   return { status: "valid", percentOff: data.percent_off };
 }
-/**
- * `invoke` carries the signed-in session's own token, and the function reads the
- * buyer's identity out of it, so nothing about who is buying travels in the body.
- */
+/* The buyer's identity comes from the session token, never from the body. */
 async function createCheckoutSession(checkoutItems, promoCode) {
   const { data, error } = await (
     await supabaseClient()

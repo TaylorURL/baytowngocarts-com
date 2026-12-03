@@ -1,9 +1,7 @@
 import CountUp from "../reactbits/CountUp.jsx";
 
-// Split a stat string into a leading symbol, a countable number, and a trailing
-// symbol — e.g. "$13.99" -> ["$", 13.99, ""], `40"` -> ["", 40, '"'].
-// Values without a clean single number (like "5:00") return null and render
-// static.
+// Splits "$13.99" into ["$", 13.99, ""]. Returns null for values without one clean number
+// (like "5:00"), which then render static.
 const parseStat = (value) => {
   if (typeof value !== "string") return null;
   const match = value.match(/^(\D*)(\d[\d,]*(?:\.\d+)?)(\D*)$/);
@@ -44,17 +42,8 @@ const StatTile = ({
       >
         {parsed ? (
           <>
-            {/* The symbols either side of the figure are elements rather than
-                the bare text they read as. The count is picked up once the
-                page has settled, and that swap inserts the figure's element
-                at the position React recorded - the node standing after it,
-                which is the trailing symbol. A browser's own page translation
-                rewrites the text runs it finds in a block by moving each one
-                inside an element of its own, so a loose symbol stops being a
-                child of the tile the moment the page is translated and the
-                insertion then names a node this block no longer parents.
-                Wrapped, each symbol is translated inside itself and the tile
-                keeps the children React wrote. */}
+            {/* Symbols are wrapped in elements: page translation moves loose text, and React then
+               loses the node it inserts the counted figure before. */}
             {parsed.prefix ? <span>{parsed.prefix}</span> : null}
             <CountUp
               to={parsed.numeric}

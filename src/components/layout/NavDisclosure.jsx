@@ -2,21 +2,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
 
-/*
- * A top-level destination that opens the sections beneath it.
- *
- * Destinations run plainly down the left. The right column is a different
- * kind of content rather than more links - the one thing the bar wants
- * clicked from this destination, with its own figure and its own call - which
- * is what keeps the panel from reading as a longer menu.
- *
- * The word itself stays a link, so the destination is still one click away;
- * the chevron beside it is the trigger, so a pointer heading for the page is
- * never intercepted by a panel. It opens on the trigger rather than on hover,
- * which is the only behaviour a keyboard and a touch screen can both reach.
- * The panel closes on Escape, on a click outside, when focus leaves the
- * group, and when a link in it is taken.
- */
+/* The word stays a link; only the chevron opens the panel, on click, not hover, so keyboard and touch can use it.
+   Closes on Escape, outside click, focus leaving, or a link being taken. */
 const NavDisclosure = ({ item, isActive, onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
   const holderRef = useRef(null);
@@ -129,8 +116,6 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
               </ul>
             </div>
 
-            {/* Two groups, one step apart: what it is, then what it costs
-                and where to go for it. */}
             <div className="w-60 flex-none border-l border-white/10 bg-asphalt-950 p-5">
               <div className="space-y-2">
                 <p className="font-display text-[10px] tracking-speedway uppercase text-race-500">

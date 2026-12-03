@@ -8,19 +8,8 @@ import {
 } from "react";
 import Icon from "../../components/ui/Icon.jsx";
 
-/*
- * Transient feedback, bottom right, gone on its own.
- *
- * Anything that reports the outcome of an action the visitor just took goes
- * through here rather than into the page. A banner pushed into a form moves
- * every field below it the moment it appears, stays until something else
- * clears it, and reads as part of the page rather than as an answer to the
- * click. A toast sits over the corner, says one thing, and leaves.
- *
- * The tones carry different urgency and therefore different lifetimes and
- * different live regions: a failure is read out at once and given longer to be
- * read, a success is announced politely and clears sooner.
- */
+/* Toasts report the result of an action without shifting the page.
+   Errors are announced at once and stay longer; successes are polite and clear sooner. */
 
 export const ToastContext = createContext(null);
 
@@ -51,16 +40,11 @@ const TONES = {
 const ToastRow = ({ toast, onDone }) => {
   const tone = TONES[toast.tone] || TONES.success;
   const [leaving, setLeaving] = useState(false);
-  // The row is on two clocks - when it starts leaving, and when it goes - so
-  // a dismiss can reset either one without disturbing the other.
+  // Two timers, so a dismiss can reset either one alone.
   const exitTimer = useRef(0);
   const removeTimer = useRef(0);
 
   useEffect(() => {
-    // The entrance is a keyframe rather than a transition off a state flip,
-    // so it runs on the frame the row is inserted instead of the one after
-    // it, and the reduced-motion block collapses it with every other
-    // animation on the page.
     exitTimer.current = setTimeout(() => setLeaving(true), tone.life);
     removeTimer.current = setTimeout(
       () => onDone(toast.id),
@@ -72,9 +56,6 @@ const ToastRow = ({ toast, onDone }) => {
     };
   }, [toast.id, tone.life, onDone]);
 
-  // Dismissing takes the same exit the row would have taken on its own: the
-  // press paints the fade, and the stack is rebuilt after it rather than
-  // inside the click.
   const leave = () => {
     clearTimeout(exitTimer.current);
     clearTimeout(removeTimer.current);
@@ -119,7 +100,7 @@ export const ToastProvider = ({ children }) => {
 
   const notify = useCallback((text, tone = "success") => {
     const id = (next.current += 1);
-    // Three is where a corner stack stops being readable, so the oldest goes.
+    // More than three in the corner stops being readable, so the oldest goes.
     setToasts((rows) => [...rows, { id, text, tone }].slice(-3));
     return id;
   }, []);

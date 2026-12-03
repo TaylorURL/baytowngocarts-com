@@ -4,8 +4,7 @@ import useFrameLoop from "../../hooks/motion/useFrameLoop.js";
 
 const NO_SPARKS = "(prefers-reduced-motion: reduce)";
 
-// The canvas is a fixed, top-most viewport overlay and clicks are captured on
-// `window`, so a spark lands above opaque page content wherever the click was.
+// A fixed top-most overlay listening on window, so sparks show above any content.
 const ClickSpark = ({
   sparkColor,
   sparkSize = 10,
@@ -19,9 +18,7 @@ const ClickSpark = ({
   const canvasRef = useRef(null);
   const sparksRef = useRef([]);
   const startTimeRef = useRef(null);
-  // A frame loop that runs whether or not there is a spark to draw competes
-  // with every interaction for the length of the visit, so the loop lives only
-  // as long as the sparks do and `spawnSparks` starts it again.
+  // The frame loop runs only while sparks exist; `spawnSparks` restarts it.
   const frameRef = useRef(null);
   const drawRef = useRef(null);
   const onScreen = useFrameLoop(canvasRef);
@@ -143,10 +140,8 @@ const ClickSpark = ({
       if (!onScreen || window.matchMedia(NO_SPARKS).matches) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
-      // The canvas is pinned to the viewport at the origin, so the click's own
-      // viewport coordinates are already canvas coordinates. Measuring it here
-      // would force a layout inside the click handler, and the delay a
-      // visitor feels ends at the paint that layout is holding up.
+      // The canvas sits at the viewport origin, so client coordinates are canvas coordinates.
+      // Measuring here would force a layout inside the click handler.
       const x = clientX;
       const y = clientY;
 

@@ -11,7 +11,7 @@ const ActionSection = () => (
       className="absolute inset-0 pointer-events-none asphalt-grain opacity-60"
       aria-hidden="true"
     />
-    {/* Vignette pulls the eye to the centred CTA stack. */}
+
     <div
       className="absolute inset-0 pointer-events-none"
       aria-hidden="true"

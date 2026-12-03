@@ -1,23 +1,9 @@
-/*
- * The edge that carries TrackDivider's verge onto whatever the hero above it
- * hands over to. A band ending on a ruled horizontal line reads as two
- * pictures stacked; the same band ending in a shadow and a run of blades
- * hanging over the lip reads as one picture with grass in front of it, which
- * is the whole job of this file. The divider's verge goes into shadow at the
- * value this picks it up on, so the two meet inside a gradient.
- *
- * The blades are generated rather than listed, from a fixed seed, so the run
- * is irregular without hundreds of hand-written coordinates and is identical
- * on the server and in the browser that hydrates it. They are then collapsed
- * into three paths, one per tone, because a hundred and sixty elements is a
- * hundred and fifty-seven more than the drawing needs.
- */
+/* Carries TrackDivider's verge onto the section above it, starting at the shadow value the divider ends on.
+   Blades come from a fixed seed so server and browser match, then merge into one path per tone. */
 
 const HEIGHT = 22;
 const WIDTH = 1440;
 
-/* Bases along the top edge, tips hanging down: this is the near lip of the
-   verge seen from just above it, not grass growing out of the section. */
 const TONES = [
   { tone: 700, width: 2.1, opacity: 1 },
   { tone: 600, width: 1.7, opacity: 0.9 },
@@ -45,9 +31,7 @@ const BLADES = (() => {
 })();
 
 const TurfFringe = ({ className = "" }) => (
-  /* Grass in front of a section is scenery, and the shadow it hangs over the
-     top of that section is scenery too. Neither takes a click off whatever the
-     section puts under them. */
+  /* Scenery: takes no clicks from the section under it. */
   <div className={`pointer-events-none ${className}`} aria-hidden="true">
     <div className="h-28 bg-gradient-to-b from-asphalt-950/50 to-transparent" />
     <svg

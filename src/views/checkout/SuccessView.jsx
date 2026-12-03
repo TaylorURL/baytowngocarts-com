@@ -35,10 +35,8 @@ const NEXT_STEPS = [
   "Each race ticket = one 5-minute race on the track",
 ];
 
-/**
- * Has the server save this order and send its confirmation, from what Stripe
- * says was paid. True once the order is saved.
- */
+/* Asks the server to save the order and send its confirmation from what Stripe says was paid.
+   Returns true once saved. */
 async function completeOnServer(sessionId) {
   try {
     const { data, error } = await (
@@ -58,14 +56,8 @@ const SuccessView = () => {
   const serverCall = useRef(null);
   const purchaseAttempted = useRef(false);
 
-  /*
-   * The server saves the order and confirms it the moment the buyer lands
-   * here, signed in or not, and every run of this effect waits on that one
-   * call. Only if it fails does the page write the row itself from the cart
-   * it kept, as it always has. email-sweep catches a buyer who never gets
-   * here within thirty seconds. stripe_session_id is unique, so whichever
-   * writer comes second is refused and the order is recorded once.
-   */
+  /* The server saves and confirms the order; only if that fails does the page write it from the cart.
+     stripe_session_id is unique, so the order is recorded once whoever writes first. */
   useEffect(() => {
     const createPurchase = async () => {
       const sessionId = searchParams.get("session_id");

@@ -4,21 +4,8 @@ import Button from "../ui/Button.jsx";
 import Icon from "../ui/Icon.jsx";
 import Pill from "../ui/Pill.jsx";
 
-/*
- * The sign-up offer itself: an address in, a code for 10% off out, mailed
- * rather than shown, because mailing it is what proves the address is real.
- *
- * It is a modal in the full sense. It is drawn outside the page's root, the
- * root is made inert while it is up so nothing behind it can be reached by
- * keyboard, pointer or screen reader, Tab cycles inside it, and Escape, the
- * close button, "No thanks" and a press on the dimmed page all close it.
- * Focus goes back where it was. On a phone it rises from the bottom as a
- * sheet, the reach a thumb has, and on anything wider it sits in the middle.
- *
- * The address field is focused on open only where there is a mouse. On a
- * phone that focus would raise the keyboard over a dialog the visitor has not
- * read yet, so the dialog itself takes focus there instead.
- */
+/* The code is mailed, not shown, because mailing it proves the address is real.
+   On touch devices the dialog takes focus, not the field, so the keyboard doesn't cover it before it's read. */
 
 const ENDPOINT = import.meta.env.VITE_SUPABASE_URL
   ? `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/email-offer`
@@ -93,7 +80,7 @@ const EmailOfferDialog = ({ page, onClose, onClaimed }) => {
     try {
       mouse = window.matchMedia("(pointer: fine)").matches;
     } catch {
-      // Without the query, the safe guess is a phone.
+      // Without the media query, assume a phone.
     }
     (mouse ? inputRef.current : panelRef.current)?.focus({
       preventScroll: true,
@@ -318,12 +305,9 @@ const EmailOfferDialog = ({ page, onClose, onClaimed }) => {
                   aria-invalid={failed || undefined}
                   aria-describedby={failed ? errorId : undefined}
                   placeholder="you@example.com"
-                  // The site's own field styles colour the border, and mark
-                  // it from aria-invalid, as on every other form here.
                   className="w-full rounded-md border-2 px-4 py-3 text-base transition-colors duration-base ease-snap"
                 />
-                {/* Left empty by people, filled in by form-filling bots. The
-                    name is one no browser's autofill has a value for. */}
+                {/* Honeypot: people leave it empty, bots fill it. No browser autofills this name. */}
                 <div className="sr-only" aria-hidden="true">
                   <label>
                     Leave this field empty

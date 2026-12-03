@@ -1,36 +1,18 @@
 import { useEffect, useRef } from "react";
 
-/*
- * The topic rail over the FAQ document.
- *
- * The links are anchors and nothing else: they move the reader down one
- * document rather than swapping which questions exist, so the page works with
- * no script running, the browser's own find-in-page reaches every answer, and
- * a link to one topic is a URL somebody can send.
- *
- * The active mark is the site's own: a colour change on the label and a 3px
- * race rule that scales out from the centre, the same as the header's primary
- * navigation. Reaching for that rather than the filter bar's solid red pill is
- * the point of the rail -- one navigation idiom on the site, used twice.
- */
+/* Plain anchors, so the page works without script, find-in-page reaches every answer,
+   and a topic link can be shared. */
 
 const TopicRail = ({ sections, activeId, emptyIds = [], railRef }) => {
   const listRef = useRef(null);
 
-  /* Below lg the rail scrolls sideways, so the topic being read has to be
-     brought into its own view as well as marked. `nearest` keeps the rail
-     still while the active item is already visible, which is most of the
-     time; without it every section boundary yanks the rail sideways. */
+  /* Below lg the rail scrolls sideways. `nearest` keeps it still while the active item is already in view. */
   useEffect(() => {
     if (!activeId || !listRef.current) return;
     const link = listRef.current.querySelector(`[data-topic="${activeId}"]`);
     link?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [activeId]);
 
-  /* The rail is opaque, because the header it sticks under is opaque. A
-     translucent strip between a solid bar and the page is a third material on
-     a site that has two, and a blur buys nothing behind a document that is
-     already chalk. */
   return (
     <div
       ref={railRef}
@@ -46,11 +28,7 @@ const TopicRail = ({ sections, activeId, emptyIds = [], railRef }) => {
             {sections.map(({ id, label }) => {
               const isActive = activeId === id;
               const isEmpty = emptyIds.includes(id);
-              /* A search can leave a topic with nothing under it, and there is
-                 then no section on the page for its anchor to reach. It stays
-                 on the rail so the set of topics does not shuffle under the
-                 reader's eye, but it stops being a link rather than becoming
-                 a link that goes nowhere. */
+              /* A topic a search emptied stays on the rail, so topics don't shuffle, but stops being a link. */
               const As = isEmpty ? "span" : "a";
               return (
                 <li key={id} className="shrink-0">

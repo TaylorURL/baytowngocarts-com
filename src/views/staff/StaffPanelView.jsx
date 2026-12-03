@@ -92,9 +92,7 @@ const DEFAULT_STATS = {
   todayOrders: 0,
   todayRevenue: 0,
 };
-// Every boundary is the track's. Taken off the browser, an order placed on a
-// Sunday evening counts against Monday for a staffer checking from a later
-// zone, and the day's takings on the tiles disagree with the rows beneath them.
+// Day boundaries are in the track's time zone, so totals match the rows wherever staff are.
 function getDateFilterStart(filterKey) {
   if (filterKey === "all") return null;
   const { year, month, day } = partsAt(new Date());
@@ -113,10 +111,6 @@ function getDateFilterStart(filterKey) {
       return null;
   }
 }
-// The line items behind one order. The table and the stacked cards are two
-// presentations of the same row and both open onto this, so what a staffer
-// reads after expanding does not depend on the width of the screen it opened
-// on.
 function OrderDetail({ order, onOpen }) {
   return (
     <div className="border-t border-asphalt-200 bg-asphalt-50 p-4 space-y-4">

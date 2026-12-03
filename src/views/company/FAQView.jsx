@@ -29,8 +29,6 @@ export const metadata = {
   },
 };
 
-/* The document is one column at the reading measure, centred, on every band of
-   the page that carries prose. */
 const Measure = ({ children, className = "" }) => (
   <div className={`container mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>
     <div className="mx-auto max-w-measure">{children}</div>
@@ -85,9 +83,6 @@ const FAQHero = ({ searchTerm, onSearchChange }) => (
 
 const Entry = ({ faq }) => (
   <article>
-    {/* The question is a heading in the text face, not the display face. The
-        answer is set at the same size and a lighter weight, so the pair reads
-        as one passage rather than as a label above a paragraph. */}
     <h3 className="heading-prose mt-10 text-[1.0625rem] font-semibold text-asphalt-900">
       {faq.question}
     </h3>
@@ -153,8 +148,6 @@ const Document = ({
 }) => (
   <div data-theme="light" className="pb-24 pt-14">
     <Measure>
-      {/* The count and the empty state are the same sentence at different
-          numbers, so only one of them is ever on the page. */}
       {searchTerm && matchCount > 0 && (
         <p className="mb-2 text-sm text-asphalt-500" role="status">
           {matchCount === 1 ? "1 answer" : `${matchCount} answers`} matching “
@@ -176,10 +169,6 @@ const Document = ({
   </div>
 );
 
-/* One closer, because the page had two saying the same thing from opposite
-   ends: a panel offering the phone and a band offering the phone again under
-   a heading about racing. What a reader who got to the bottom of the answers
-   still needs is the number. */
 const StillAsking = () => (
   <section className="relative overflow-hidden bg-asphalt-950 py-20 text-chalk">
     <div
@@ -239,10 +228,8 @@ const StillAsking = () => (
 );
 
 const FAQView = () => {
-  /* Links elsewhere on the site can land here with the search pre-filled via
-     /faq?search=…. The document the host serves for that URL is the one the
-     build rendered, which carries every question, so the filter is only
-     applied once the tree has attached to it. */
+  /* /faq?search=… prefills the search. The served page has every question,
+     so the filter applies only after hydration. */
   const [searchParams] = useSearchParams();
   const hydrated = useHydrated();
   const urlSearchTerm = searchParams.get("search") ?? "";
@@ -265,8 +252,6 @@ const FAQView = () => {
 
   const entriesOf = (id) => matches.filter((faq) => faq.section === id);
 
-  /* A section with nothing left in it comes out of the document and greys out
-     in the rail, rather than staying as a heading over an empty column. */
   const presentSections = FAQ_SECTIONS.filter((s) => entriesOf(s.id).length);
   const emptyIds = FAQ_SECTIONS.filter((s) => !entriesOf(s.id).length).map(
     (s) => s.id,

@@ -42,9 +42,7 @@ const LoginView = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    // The same guarantee the signup form makes: the button is given back and
-    // the outcome is reported on every path out of here, including the ones
-    // that throw.
+    // The button is re-enabled and the outcome reported on every path, including throws.
     try {
       const { error } = await signIn(email, password);
       if (error) {

@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 
-/* The three lamps of a starting gantry, in the order they light. Each stage
-   names its own lit and unlit custom property, so the housing renders from
-   the palette in Theme.css rather than from colours copied into JS. */
+/* Lamp colours come from Theme.css custom properties, not from JS. */
 const STAGES = [
   { key: "stop", on: "var(--lamp-stop-on)", off: "var(--lamp-stop-off)" },
   { key: "set", on: "var(--lamp-set-on)", off: "var(--lamp-set-off)" },
@@ -11,14 +9,7 @@ const STAGES = [
 
 const CYCLE_MS = 1000;
 
-/**
- * The starting gantry in the header's navigation tier.
- *
- * The lit stage advances on a timer and carries no application meaning, so the
- * housing is hidden from assistive technology. Under a reduced-motion
- * preference the sequence holds on go instead of cycling: the lamps still read
- * as a gantry, and the one moving element in the bar stops moving.
- */
+/* Decorative, so hidden from assistive technology. With reduced motion it holds on go. */
 const StartingLights = ({ size = 10, gap = 6 }) => {
   const [stage, setStage] = useState(0);
 

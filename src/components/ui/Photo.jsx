@@ -6,25 +6,13 @@ import {
   retrySrcSet,
 } from "../../services/images/PhotoRecoveryService.js";
 
-/*
- * A photograph with somewhere to go when its file does not arrive.
- *
- * Every photograph outside the hero was a plain element: one request, and a
- * tile left on its placeholder for the rest of the visit if that request was
- * lost. The hero grew a retry; nothing else did, and the hero holds five of
- * the site's photographs while the gallery, the party panel and the
- * attractions cards hold the rest.
- *
- * A photograph that misses twice is taken out rather than left showing a
- * broken element, and the box it sat in keeps its placeholder.
- */
+/* A photo that fails is asked for once more; after two misses it is removed and its placeholder stays. */
 const Photo = ({ src, width, height, ...rest }) => {
   const [misses, setMisses] = useState(0);
   if (misses >= PHOTO_ATTEMPTS) return null;
   const set = srcSet(src, width);
   return (
-    /* The attempt is part of the key, so a retry is a new element with a new
-       request rather than the same one being asked to try again. */
+    /* The attempt is in the key, so a retry is a new element with a new request. */
     <img
       {...rest}
       key={misses}

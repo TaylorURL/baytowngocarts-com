@@ -1,14 +1,7 @@
 import { Link } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
 
-/**
- * The trail from the front page to here.
- *
- * Google renders it in place of the raw URL in a result, and it gives a reader
- * arriving from search one click back up rather than a guess at the nav.
- * The matching BreadcrumbList markup is emitted by RouteMeta from the same
- * crumbs, so the trail on the page and the trail in the result agree.
- */
+/* RouteMeta emits the BreadcrumbList markup from the same crumbs, so page and search result agree. */
 const Breadcrumbs = ({ crumbs, tone = "dark", className = "" }) => {
   if (!crumbs || crumbs.length === 0) return null;
   const muted = tone === "dark" ? "text-asphalt-300" : "text-asphalt-500";

@@ -53,12 +53,8 @@ const SignupView = () => {
       setLoading(false);
       return;
     }
-    // However the attempt ends, the button comes back to the visitor and
-    // something is said about it. Released only on the paths that were thought
-    // of, a failure nobody expected - the request that got no answer, the auth
-    // chunk that never arrived - left the form disabled on "Creating account…"
-    // for the rest of the visit, with the typed values still in it and no way
-    // to send them.
+    // The button is re-enabled and the outcome reported on every path, including throws,
+    // or an unexpected failure leaves the form stuck disabled.
     try {
       const { error } = await signUp(email, password, { marketingOptIn });
       if (error) {

@@ -1,17 +1,6 @@
 import { logoSrcSet } from "../../utils/images/ImageUtility.js";
 
-/*
- * The trackside board that stands in the verge of TrackDivider, planted under
- * the long straight on each layout because that is the one stretch with turf
- * deep enough to take it. It stands nearer than the track does, so it crosses
- * in front of the road on its way up into the photograph above.
- */
-
-/* Grass grows around a post, not in front of it, so each foot gets two
-   clumps with the post between them in paint order: the back set is what the
-   post stands behind, the front set is what closes over it. One wide
-   symmetrical band across both posts reads as a sticker; two clumps that each
-   swallow a foot read as ground. */
+/* Each post gets a clump behind it and one in front, in paint order, so it looks planted. */
 const BEHIND = [
   { d: "M4 31 C 5 21 4 14 1 9", t: 700, w: 1.9 },
   { d: "M11 28 C 11 20 13 13 17 7", t: 700, w: 2.1 },
@@ -44,8 +33,7 @@ const INFRONT = [
   { d: "M58 29 C 59 22 60 17 60 14", t: 600, w: 1.5 },
 ];
 
-/* This drawing keeps its proportions: blades that lean are the point of it,
-   and the stretched box the track uses to go full-bleed would flatten them. */
+/* Not stretched like the track: that would flatten the blades. */
 const Clump = ({ blades, className, flip = false }) => (
   <svg
     className={`${className}${flip ? " -scale-x-100" : ""}`}
@@ -62,9 +50,6 @@ const Clump = ({ blades, className, flip = false }) => (
   </svg>
 );
 
-/* Tight and dark where a post meets the ground. A single soft blob under the
-   whole sign says the board is hovering; a small hard one under each foot is
-   what says it is standing. */
 const Foot = ({ className }) => (
   <span
     className={className}
@@ -76,8 +61,6 @@ const Foot = ({ className }) => (
   />
 );
 
-/* A pole is round, and the one cue that says so on a bar two pixels wide is
-   the light running down one side of it and not the other. */
 const POST =
   "block w-1 bg-[linear-gradient(90deg,var(--color-asphalt-700),var(--color-asphalt-400)_38%,var(--color-asphalt-600)_70%,var(--color-asphalt-800))] md:w-1.5";
 
@@ -105,9 +88,7 @@ const TrackSign = () => (
       />
     </div>
 
-    {/* The posts are flex items; everything around them is out of flow, so
-        paint order alone decides what is in front of a foot and what is
-        behind it. */}
+    {/* Only the posts are in flow, so paint order alone decides what covers each foot. */}
     <div className="relative mx-auto flex w-2/3 justify-between">
       <Foot className="absolute -bottom-1.5 left-1/2 h-4 w-[190%] -translate-x-1/2 rounded-[50%] opacity-60 md:h-6" />
       <Foot className="absolute -bottom-1 left-[-23%] h-2 w-[46%] rounded-[50%] md:h-3" />

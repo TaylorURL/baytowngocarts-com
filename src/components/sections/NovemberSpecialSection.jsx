@@ -5,22 +5,8 @@ import TurfFringe from "../decor/TurfFringe.jsx";
 import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js";
 import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 
-/*
- * The one band on the home page that is not about the park in general.
- *
- * It stands directly under the hero, ahead of every other section and
- * outside the deferred block, because a month-long price is only worth
- * printing while there is still a month to spend it in: a visitor who has to
- * scroll to find it mostly does not find it.
- *
- * Caution yellow rather than the race red the rest of the page is built on.
- * Red is the house colour and reads as decoration here; the tape and the
- * yellow plate read as a notice, which is what this is. The month is said
- * three times - the badge, the headline rule and the list - because the one
- * thing a reader must not take away from it is that the price is permanent.
- *
- * The band removes itself once the month is out. See `useNovemberPromo`.
- */
+/* Sits right under the hero, outside the deferred block, because a month-long price must be seen early.
+   Caution yellow so it reads as a notice; it removes itself after the month (see `useNovemberPromo`). */
 const NovemberSpecialSection = () => {
   if (!useNovemberPromo()) return null;
 
@@ -33,9 +19,7 @@ const NovemberSpecialSection = () => {
         className="absolute inset-0 pointer-events-none asphalt-grain opacity-40"
         aria-hidden="true"
       />
-      {/* The glow sits behind the plate, off to the side the plate is on, so
-          the yellow has somewhere to come from rather than floating on flat
-          asphalt. */}
+
       <div
         className="absolute -right-24 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full pointer-events-none"
         aria-hidden="true"
@@ -47,8 +31,6 @@ const NovemberSpecialSection = () => {
 
       <TurfFringe className="absolute inset-x-0 top-0" />
 
-      {/* Tape on both edges. The band is an interruption in the page and the
-          two tapes are what say so. */}
       <div className="absolute inset-x-0 top-0 z-20" aria-hidden="true">
         <div className="h-2 caution-tape" />
       </div>
@@ -142,8 +124,6 @@ const NovemberSpecialSection = () => {
               </div>
             </div>
 
-            {/* The plate carries the number, the unit, the two nights and the
-                window they run in, and stops there. */}
             <div className="lg:col-span-2" data-aos="fade" data-aos-delay="120">
               <div className="rounded-lg border-2 border-caution-500/60 bg-asphalt-900/80 px-7 py-8 shadow-lift backdrop-blur-sm">
                 <div className="font-display text-7xl leading-none tracking-wide tabular-nums text-caution-500">

@@ -1,12 +1,5 @@
-/*
- * Hand-drawn icon set — no icon library. New paths have to match the existing
- * geometry (24x24 box, no fill, 1.75 stroke, round caps) or they read as a
- * foreign glyph next to the others. One weight only; never mix outline and
- * solid on the same surface.
- *
- * Everything inherits currentColor and sizes off the text box, so Tailwind
- * height and width classes work as they would for any inline SVG.
- */
+/* Hand-drawn icons, no library. New paths must match: 24x24 box, no fill, 1.75 stroke, round caps.
+   They use currentColor and size like any inline SVG. */
 
 const SVG_PROPS = {
   viewBox: "0 0 24 24",
@@ -18,7 +11,6 @@ const SVG_PROPS = {
 };
 
 const PATHS = {
-  // Arrows and chevrons
   "arrow-right": "M4 12h15M13 5l7 7-7 7",
   "arrow-left": "M20 12H5M11 19l-7-7 7-7",
   "arrow-up": "M12 19V4M5 11l7-7 7 7",
@@ -28,7 +20,6 @@ const PATHS = {
   "chevron-left": "M15 6l-7 6 7 6",
   "chevron-right": "M9 6l7 6-7 6",
 
-  // Window controls
   close: "M6 6l12 12M18 6L6 18",
   menu: "M4 7h16M4 12h16M4 17h16",
   plus: "M12 5v14M5 12h14",
@@ -38,7 +29,6 @@ const PATHS = {
   "eye-off":
     "M3 3l18 18 M10.6 6.2A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17.7 17.7 0 0 1-3 3.5 M6.3 7.5A18 18 0 0 0 2 12s3.5 6 10 6c1 0 2-.1 2.9-.4 M9.9 9.9a3 3 0 0 0 4.2 4.2",
 
-  // Status and validation
   check: "M5 12l4.5 4.5L20 6",
   "check-circle": "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M8 12l3 3 5-5.5",
   "alert-circle": "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M12 8v5 M12 16h.01",
@@ -50,12 +40,10 @@ const PATHS = {
   trash:
     "M4 7h16 M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2 M6 7l1 12.5A2 2 0 0 0 9 21h6a2 2 0 0 0 2-1.5L18 7 M10 11v6 M14 11v6",
 
-  // Calendar and time
   clock: "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M12 7v5l3.5 2",
   calendar:
     "M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M4 10h16 M9 3v4 M15 3v4",
 
-  // Place and contact
   "map-pin":
     "M12 22s-7-6.4-7-12.5A7 7 0 0 1 12 2.5a7 7 0 0 1 7 7C19 15.6 12 22 12 22z M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
   phone:
@@ -66,7 +54,6 @@ const PATHS = {
   globe:
     "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M3 12h18 M12 3a13.5 13.5 0 0 1 0 18 M12 3a13.5 13.5 0 0 0 0 18",
 
-  // Commerce
   "shopping-cart":
     "M3 4h2.5L7 16h11.5L21 7H7 M9 21a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z M17 21a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z",
   "shopping-bag":
@@ -82,7 +69,6 @@ const PATHS = {
   "file-text":
     "M6 3h9l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v5h5 M8 13h8 M8 17h6 M8 9h3",
 
-  // Account
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7",
   users:
     "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 21c0-3.6 3.1-6 7-6s7 2.4 7 6 M17 4a3 3 0 1 1 0 6 M22 19c0-2.6-1.5-4.5-4-5.5",
@@ -97,8 +83,7 @@ const PATHS = {
   heart:
     "M12 20.5S3.5 14 3.5 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8.5 2.5C20.5 14 12 20.5 12 20.5z",
 
-  // Kart venue
-  // Two checker tiles, not a 2x2 grid — the grid version reads as a cliché.
+  // Two checker tiles, not a 2x2 grid: the grid looks like a cliché.
   flag: "M5 21V3 M5 5c4-3 8 3 13 0v9c-5 3-9-3-13 0 M8 6.5h3v3h-3z M11 9.5h3v3h-3z M8 9.5h3v3 M11 6.5h3v3",
 
   helmet:
@@ -122,7 +107,7 @@ const PATHS = {
   "traffic-light":
     "M9 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M12 8v.01 M12 12v.01 M12 16v.01",
 
-  // Angular on purpose; the rounded lightning shape reads as toy-like.
+  // Angular on purpose; a rounded bolt looks toy-like.
   bolt: "M13 2L4 14h6l-1 8 9-12h-6l1-8z",
 
   "bouncy-castle":
@@ -130,14 +115,13 @@ const PATHS = {
 
   cake: "M4 21h16 M5 14h14v7H5z M8 14v-3 M12 14v-3 M16 14v-3 M7.5 9.5C7.5 8.5 8 8 8 7s.5-1.5.5-1.5S8 6 8 7 7.5 8.5 7.5 9.5z M11.5 9.5c0-1 .5-1.5.5-2.5s.5-1.5.5-1.5 0 .5 0 1.5-.5 1.5-.5 2.5z M15.5 9.5c0-1 .5-1.5.5-2.5s.5-1.5.5-1.5 0 .5 0 1.5-.5 1.5-.5 2.5z M5 17h14",
 
-  // Analytics
   "bar-chart": "M4 21V10 M10 21V4 M16 21v-8 M22 21v-5",
   "trending-up": "M3 17l6-6 4 4 8-9 M14 6h7v7",
   activity: "M3 12h4l3-9 4 18 3-9h4",
   monitor: "M3 5h18v11H3z M3 5h18v11H3z M9 20h6 M12 16v4",
   pointer: "M5 3l3.5 18 4-7 7-3.5L5 3z",
 
-  // Social — redrawn rather than imported, so the family stays consistent
+  // Social icons are redrawn, not imported, so the set stays consistent.
   facebook:
     "M14 7h2V4h-3a3 3 0 0 0-3 3v2H8v3h2v8h3v-8h2.5l.5-3H13V7.5A.5.5 0 0 1 13.5 7H14z",
   instagram: "M5 5h14v14H5z M16 8.01v.01 M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z",

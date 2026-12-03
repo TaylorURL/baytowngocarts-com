@@ -27,19 +27,12 @@ export const metadata = {
   },
 };
 
-/*
- * Everything under the hero is skipped until it is scrolled towards. The page
- * is eight full-bleed bands, and laying out the seven a visitor has not
- * reached yet is style and layout work paid for at load by every arrival,
- * including the ones who read the hero and call.
- */
+/* Sections under the hero skip layout until scrolled toward, so load doesn't pay for seven unseen bands. */
 const HomeView = () => (
   <div className="w-full -mt-20">
     <RouteMeta metadata={metadata} />
     <HeroSection />
-    {/* Not deferred. The November band is the one section on this page with a
-        date on it, and content-visibility would hold it back until a visitor
-        scrolled towards the thing they are meant to see on arrival. */}
+    {/* Not deferred: the dated November band must be seen on arrival. */}
     <NovemberSpecialSection />
     <div className="section-defer">
       <PartySection />

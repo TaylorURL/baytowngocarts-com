@@ -28,12 +28,8 @@ export const metadata = {
 const TOKEN_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/*
- * The email's link lands here and the reader presses the button. Unsubscribing
- * on arrival would let any mail scanner that follows links unsubscribe people
- * who never asked to be; the one-click button in the mail client posts to the
- * function directly and never comes through this page.
- */
+/* Unsubscribes only on a button press: mail scanners follow links. The one-click
+   mail-client button posts to the function directly. */
 const UnsubscribeView = () => {
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token") || "";

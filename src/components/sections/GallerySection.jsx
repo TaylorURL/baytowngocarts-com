@@ -9,9 +9,7 @@ import Photo from "../ui/Photo.jsx";
 
 const GallerySection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  /* A slide sits at the same document offset as the one on screen, so the
-     browser fetches its photographs the moment it exists whatever the loading
-     attribute says. Only a slide that has been on screen is in the document. */
+  /* Only slides already shown are mounted: a mounted slide fetches its photos whatever `loading` says. */
   const [visited, setVisited] = useState(() => new Set([0]));
   const totalSlides = Math.ceil(
     GALLERY_IMAGES.length / GALLERY_IMAGES_PER_SLIDE,
@@ -145,8 +143,7 @@ const GallerySection = () => {
                 role="tablist"
                 aria-label="Gallery Slides"
               >
-                {/* The mark is a 2px rule; the box around it is what a thumb
-                    aims at, so the two are separate elements. */}
+                {/* The 2px mark and its larger tap target are separate elements. */}
                 {Array.from({ length: totalSlides }).map((_, index) => (
                   <button
                     key={index}

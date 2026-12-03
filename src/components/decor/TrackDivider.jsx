@@ -2,47 +2,14 @@ import { useId } from "react";
 import { useLocation } from "react-router-dom";
 import TrackSign from "./TrackSign.jsx";
 
-/*
- * The seam between two sections, drawn as a length of track rather than as a
- * rule. Every layer strokes the same centre line, so the gravel, the kerbs,
- * the two edge markings and the dashes between them are exact parallel offsets
- * of one curve: they take the same turns together, hold the same gaps, and
- * cannot converge however wide the viewport gets.
- *
- * The box is stretched to the viewport rather than scaled to it, which keeps
- * the curve full-bleed at any width. Stroke widths and dash lengths are held
- * out of that with non-scaling-stroke, so the markings stay the same weight on
- * a phone and on a 27-inch display, and every texture is built from marks that
- * still read when squeezed or pulled: horizontal for asphalt, upright for
- * turf. What stretching cannot fix is the number of turns, so the narrow
- * layout gets a shorter run of track with one bend in it instead of three
- * switchbacks.
- *
- * The verge is turf rather than a continuation of the section below it, which
- * is what puts the join out of reach of that section's own gradient and washes
- * instead of forever chasing them. TurfFringe carries it the rest of the way.
- */
+/* Every layer strokes the same centre line, so kerbs, markings and gravel stay parallel at any width.
+   The box stretches to the viewport; non-scaling-stroke keeps line weights fixed. Narrow screens get a shorter stretch with one bend. */
 
-/* The track is held as nodes with a gradient through each one, not as flat
-   straights bolted to symmetrical corners. Every segment is a cubic whose
-   handles run along those gradients, so the curve is continuous everywhere,
-   and because a node's gradient is set independently of the chord it sits on,
-   a straight carries a little bow and no two corners share a radius. `hIn`
-   and `hOut` are the handle lengths: unequal ones tighten a corner's entry
-   against its exit, which is what stops three turns reading as one turn drawn
-   three times.
+/* Each node carries its own gradient, so the curve is smooth and no two corners match.
+   `hIn`/`hOut` are handle lengths; `turn` earns kerbing, `patch` a resurfaced strip, `line` the racing line. */
 
-   `turn` marks a segment as a corner, which is what earns it kerbing, and
-   `patch` marks one as resurfaced. `line` is the racing line: not the middle
-   of the road but the way round it, wide on the approach, tight at the apex,
-   drifting out again after. It is why the dark strip crosses the dashes
-   instead of lying under them. */
-
-/* Every page draws a different stretch of the same lap, and every stretch
-   enters and leaves on the same height and the same gradient. That is what
-   makes them join: whichever page a visitor came from, the track carries on
-   from where it left the last one rather than jumping. Only the middle is
-   the page's own. */
+/* Every page's stretch enters and leaves at the same height and gradient, so the track
+   joins up from page to page. Only the middle is the page's own. */
 const JOIN = {
   wide: { y: 104, g: 0.012 },
   narrow: { y: 90, g: 0.016 },
@@ -256,10 +223,7 @@ const PATTERNS = {
   },
 };
 
-/* Routes the site actually has. Anything else - a query string, a trailing
-   segment, a page added later - falls through to a stretch chosen from the
-   path itself, so an unknown route still gets a stable shape rather than the
-   same one every time. */
+/* Unknown paths get a stretch chosen from the path itself, so the shape stays stable. */
 const ROUTE_STRETCH = {
   "/": "home",
   "/about": "about",
@@ -311,12 +275,7 @@ const nodesOf = (shape, stretch) => {
   ];
 };
 
-/* The racing line is derived rather than drawn: it leans to the outside of
-   the road on the way into a corner and to the inside through it, which is
-   the shape a driver makes and the shape an offset of the centre never is.
-   A node's own gradient says which way the road is about to bend, so the
-   lean falls out of the geometry instead of being a second hand-drawn path
-   per page. */
+/* The racing line is derived from each node's gradient, not drawn per page. */
 const SWING = 560;
 const MAX_SWING = 7;
 
@@ -329,13 +288,13 @@ const lineOf = (nodes) =>
     return { ...n, y: n.y + lean, turn: false, patch: false };
   });
 
-/* Everything outward of the road surface, as widths added to it. */
+/* Widths added to the road surface. */
 const GRAVEL = 15;
 const EDGE = 6;
 const KERB = 16;
 const RIM = 19;
 
-/* The strip the karts actually polish, as a fraction of the road. */
+/* Racing line width, as a fraction of the road. */
 const LINE = 0.52;
 
 const round = (n) => Math.round(n * 100) / 100;
@@ -350,8 +309,6 @@ const pathOf = (nodes) =>
     "",
   );
 
-/* The segments carrying a flag, each drawn on its own so a kerb or a patch
-   starts and stops where the thing it belongs to does. */
 const segmentsOf = (nodes, flag) =>
   nodes.flatMap((n, i) =>
     i && n[flag]
@@ -359,8 +316,6 @@ const segmentsOf = (nodes, flag) =>
       : [],
   );
 
-/* Two tones and three sizes, so the aggregate does not read as one repeated
-   stamp at the width the pattern tiles. */
 const GRAIN = [
   { x: 4, y: 6, w: 7, o: 0.5, t: 500 },
   { x: 26, y: 2, w: 5, o: 0.3, t: 400 },
@@ -395,9 +350,7 @@ const BLADES = [
   { x: 61, y: 6, h: 6, o: 0.32, t: 700 },
 ];
 
-/* A second, coarser pass on a tile size that shares no factor with the first.
-   Two patterns that never line up read as a field; one on its own reads as
-   wallpaper by about the third repeat. */
+/* Tile sizes share no factor, so the patterns never line up and the verge doesn't visibly repeat. */
 const CLUMPS = [
   { x: 11, y: 26, h: 15, o: 0.26, t: 400 },
   { x: 15, y: 30, h: 11, o: 0.2, t: 500 },
@@ -413,9 +366,6 @@ const CLUMPS = [
   { x: 95, y: 22, h: 12, o: 0.2, t: 400 },
 ];
 
-/* Sparse and taller, on a third tile size again coprime with the other two.
-   Three patterns whose periods only coincide every few thousand pixels is
-   what keeps a verge from repeating inside one screen. */
 const SPRIGS = [
   { x: 17, y: 9, h: 19, o: 0.18, t: 300 },
   { x: 21, y: 14, h: 13, o: 0.14, t: 400 },
@@ -429,7 +379,6 @@ const SPRIGS = [
   { x: 104, y: 57, h: 13, o: 0.12, t: 400 },
 ];
 
-/* Ground that is all one green is a fill, not a field. */
 const MOTTLE = [
   { cx: 34, cy: 26, rx: 46, ry: 21, light: true },
   { cx: 128, cy: 71, rx: 58, ry: 26, light: false },
@@ -460,8 +409,6 @@ const Track = ({ shape, stretch, className }) => {
   const corners = segmentsOf(nodes, "turn");
   const patches = segmentsOf(nodes, "patch");
 
-  /* The same curve closed against the bottom corners. Everything under the
-     track is verge, edge to edge, and the ribbon covers the join. */
   const verge = `${run} L ${shape.width} ${shape.height} L 0 ${shape.height} Z`;
 
   const upright = (marks, tone) =>
@@ -488,7 +435,6 @@ const Track = ({ shape, stretch, className }) => {
       focusable="false"
     >
       <defs>
-        {/* Light falls down the band, on the verge and on the surface alike. */}
         <linearGradient
           id={turfId}
           gradientUnits="userSpaceOnUse"
@@ -514,9 +460,7 @@ const Track = ({ shape, stretch, className }) => {
           <stop offset="1" stopColor="var(--color-asphalt-900)" />
         </linearGradient>
 
-        {/* The last of the verge goes into shadow, and the section arriving
-            underneath picks that shadow up at the value it ends on, so the two
-            meet inside a gradient instead of on a ruled line. */}
+        {/* The verge ends in shadow at the value TurfFringe picks up, so the join is a gradient, not a line. */}
         <linearGradient
           id={footId}
           gradientUnits="userSpaceOnUse"
@@ -537,10 +481,7 @@ const Track = ({ shape, stretch, className }) => {
           />
         </linearGradient>
 
-        {/* Kerbing runs across the road, and the road is never steeper than
-            its corners, so upright bars stay square to it at every point the
-            kerb exists. Upright is also the one angle a stretched viewBox
-            cannot skew. */}
+        {/* Upright bars: the one angle a stretched viewBox cannot skew. */}
         <pattern
           id={kerbId}
           width="26"
@@ -551,8 +492,6 @@ const Track = ({ shape, stretch, className }) => {
           <rect width="13" height="8" fill="var(--color-race-600)" />
         </pattern>
 
-        {/* A mown verge is banded, and the bands are the one grass cue that
-            survives being stretched sideways because they run that way. */}
         <pattern id={mowId} width="8" height="47" patternUnits="userSpaceOnUse">
           <rect
             width="8"
@@ -653,8 +592,6 @@ const Track = ({ shape, stretch, className }) => {
       <path d={verge} fill={`url(#${sprigsId})`} />
       <path d={verge} fill={`url(#${footId})`} />
 
-      {/* Gravel between the markings and the grass, which is what a track has
-          everywhere it has not got a kerb. */}
       <path
         d={run}
         fill="none"
@@ -671,9 +608,6 @@ const Track = ({ shape, stretch, className }) => {
         vectorEffect="non-scaling-stroke"
       />
 
-      {/* Kerbs belong to the turns and stop where the turn does, which is what
-          the straights are for. The rim under them keeps the kerbing off the
-          gravel it would otherwise sit flush against. */}
       {corners.map((d) => (
         <path
           key={`rim-${d}`}
@@ -695,8 +629,6 @@ const Track = ({ shape, stretch, className }) => {
         />
       ))}
 
-      {/* Edge markings, then the road laid over their middle. What is left of
-          the wide stroke is one marking down each side. */}
       <path
         d={run}
         fill="none"
@@ -712,8 +644,6 @@ const Track = ({ shape, stretch, className }) => {
         vectorEffect="non-scaling-stroke"
       />
 
-      {/* Resurfaced stretches, which start and stop on a butt cap because
-          that is what a resurfacing joint looks like. */}
       {patches.map((d) => (
         <path
           key={`patch-${d}`}
@@ -726,8 +656,6 @@ const Track = ({ shape, stretch, className }) => {
         />
       ))}
 
-      {/* The racing line: wide on the approach, tight at the apex, drifting
-          out again after, darker because it is the part that gets driven. */}
       <path
         d={line}
         fill="none"
@@ -745,8 +673,6 @@ const Track = ({ shape, stretch, className }) => {
         vectorEffect="non-scaling-stroke"
       />
 
-      {/* The centre line rides the same curve as everything else, so it stays
-          equidistant from both edges through every turn. */}
       <path
         d={run}
         fill="none"
@@ -764,15 +690,8 @@ const TrackDivider = ({ className = "", sign = false }) => {
   const stretch = stretchFor(pathname);
 
   return (
-    /* The band is scenery and nothing in it is a target, so it takes no
-       clicks. Its shading reaches 11rem above the drawing, over ground the
-       hero puts its own controls on, and an element that paints there without
-       saying this swallows every one of them. */
+    /* Takes no clicks: its shading reaches 11rem up over the hero's controls. */
     <div className={`pointer-events-none ${className}`} aria-hidden="true">
-      {/* The photograph above settles into the scene rather than being cut off
-          by it: the ground darkens on the way down to the track, so the band is
-          the floor of the hero and not a strip parked under it. It sits behind
-          the drawing, so only the photograph is shaded. */}
       <span className="absolute inset-x-0 bottom-0 h-[calc(100%+11rem)] bg-gradient-to-b from-transparent via-asphalt-950/25 to-asphalt-950/60" />
       <Track
         shape={NARROW}

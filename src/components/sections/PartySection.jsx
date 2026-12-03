@@ -129,7 +129,7 @@ const PartySection = () => (
                 <div className="absolute top-4 right-4 bg-race-600 text-chalk px-2.5 py-2 rounded-md shadow-lift ring-1 ring-inset ring-race-300/60">
                   <Icon name="cake" className="h-5 w-5" />
                 </div>
-                {/* Scrim behind the caption, so the text reads over any part of the photo. */}
+                {/* Scrim so the caption reads over any part of the photo. */}
                 <div className="absolute bottom-0 left-0 right-0 px-6 pb-6 pt-16 bg-gradient-to-t from-asphalt-950/95 via-asphalt-950/60 to-transparent">
                   <div className="font-display tracking-speedway uppercase text-[11px] text-chalk/90">
                     The Party Room

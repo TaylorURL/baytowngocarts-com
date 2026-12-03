@@ -1,18 +1,8 @@
 import { useCallback, useRef } from "react";
 import { token } from "../../utils/theme/TokenUtility.js";
 
-/**
- * Lights the card under the pointer.
- *
- * The pointer position drives two custom properties on the glow layer. It
- * changes on every mouse event, and routing that through state would cost the
- * card's whole subtree a render per frame.
- *
- * Whether the glow is lit is left to CSS, and the card's box is measured once
- * as the pointer arrives. Measuring inside the move handler reads layout and
- * then writes a style on every event, and each alternation makes the browser
- * lay the page out again.
- */
+/* Pointer position goes to custom properties, not state, to avoid a render per frame.
+   The box is measured once on enter; measuring on every move forces repeated layout. */
 const SpotlightCard = ({ children, className = "", spotlightColor }) => {
   const cardRef = useRef(null);
   const glowRef = useRef(null);

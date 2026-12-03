@@ -38,8 +38,7 @@ export default function TiltedCard({
     mass: 1,
   });
 
-  // Pointer velocity changes on every mouse event, so a ref holds it and the
-  // card renders once.
+  // Kept in a ref, so pointer moves don't re-render.
   const lastY = useRef(0);
 
   function handleMouse(e) {

@@ -6,12 +6,7 @@ const VIEWS = [
   { label: "Site Traffic", href: "/traffic", icon: "bar-chart" },
 ];
 
-/**
- * Moves between the staff-only views, and back to the site.
- *
- * Both views are reached from the account menu, which closes behind whoever
- * opened it, so each one carries the way to the other.
- */
+/* The account menu closes behind its opener, so each staff view links to the other. */
 const StaffNav = () => {
   const { pathname } = useLocation();
   return (

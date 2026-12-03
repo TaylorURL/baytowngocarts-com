@@ -10,14 +10,6 @@ import StartingLights from "../decor/StartingLights.jsx";
 import UtilityStrip from "./UtilityStrip.jsx";
 import Wordmark from "./Wordmark.jsx";
 
-/*
- * Two tiers on one slab, over a utility rail. The rail carries the venue's
- * phone, address and open days; the bar carries the wordmark, the cart and
- * the account; the tier under it carries the tracked uppercase link row
- * between two starting gantries, on the darker ground. Below lg the rail and
- * the link row both go, and the bar stands alone over the drawer.
- */
-
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
@@ -295,9 +287,7 @@ const Header = () => {
           isMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        {/* The drawer runs to both viewport edges, so its own content stands
-            off whatever the device reserves at the top and the bottom while
-            its ground still reaches the glass. */}
+        {/* The drawer reaches both edges, so its content pads off the device's safe areas. */}
         <div className="flex flex-col h-full pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]">
           <div className="flex items-center justify-between px-5 py-4 bg-asphalt-950 border-b border-white/10">
             <Wordmark
@@ -322,8 +312,7 @@ const Header = () => {
             className="h-[var(--header-stripe)] race-stripe"
             aria-hidden="true"
           />
-          {/* Contained, so reaching the end of the list stops there rather
-              than dragging the page along behind the open drawer. */}
+          {/* Contained, so scrolling to the end doesn't drag the page behind the drawer. */}
           <nav className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 space-y-1">
             {NAV_ITEMS.map((item) => {
               const isActive = location.pathname === item.href;

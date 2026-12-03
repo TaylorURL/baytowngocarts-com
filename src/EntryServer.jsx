@@ -8,25 +8,8 @@ import { ToastProvider } from "./context/toasts/ToastContext.jsx";
 import { ALL_ROUTES } from "./constants/routes/RouteConstants.js";
 import { takeHead } from "./utils/seo/HeadSinkUtility.js";
 
-/**
- * Renders one route to markup and head at build time.
- *
- * The tree here is the tree `main.jsx` attaches to it, component for component
- * and sibling for sibling, down to the pieces that draw nothing. `useId` reads
- * a component's position in the tree, so a boundary or a null-rendering
- * sibling standing on one side and not the other hands the same element two
- * different ids; React finds them disagreeing, gives up on the markup it was
- * attaching to and draws the whole page again from an empty root. Every
- * component `main.jsx` and `App.jsx` put above the routes belongs here, in the
- * same order.
- *
- * React.lazy resolves asynchronously, so a first pass only reaches each
- * boundary's fallback. That pass is what starts the imports; awaiting them and
- * rendering again reaches the real page, since a resolved lazy renders
- * synchronously from then on.
- *
- * @returns {Promise<{html: string, head: object|null}>}
- */
+/* Build-time render of one route. Keep this tree identical to main.jsx and App.jsx above the routes, or useId ids
+   differ and hydration redraws. The first render starts the lazy imports; the second reaches the real page. */
 export async function render(url) {
   const element = (
     <StrictMode>
@@ -42,8 +25,7 @@ export async function render(url) {
   );
   renderToString(element);
   await Promise.all(ALL_ROUTES.map((route) => route.load()));
-  // The first pass only reached the fallbacks, so whatever head it recorded
-  // belongs to no page. Drain it before the real render writes its own.
+  // The first pass only reached fallbacks, so drop the head it recorded.
   takeHead();
   const html = renderToString(element);
   return { html, head: takeHead() };

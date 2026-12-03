@@ -47,12 +47,9 @@ export const metadata = {
 
 const TABS = ["individual", "parties", "bounce"];
 
-/* The tab the build renders for /pricing, and so the one the markup in the
-   document is always on, whatever the query string asks for. */
+/* The tab the build renders for /pricing, whatever the query string asks for. */
 const DEFAULT_TAB = "individual";
 
-/* The split is fixed by the catalogue, so it is taken once rather than on
-   every render of the parties tab. */
 const PARTY_PACKAGES = STRIPE_PARTY_PACKAGES.filter((p) => !p.isUpgrade);
 const PARTY_UPGRADES = STRIPE_PARTY_PACKAGES.filter((p) => p.isUpgrade);
 
@@ -69,11 +66,7 @@ const PARTY_FEATURES = [
   "Public-side bounce wristbands available à la carte",
 ];
 
-/* The three lines the party card sets in bold: the two the package is bought
-   for, and the one a parent booking a private room is most likely to assume
-   the wrong way round. Held by their text rather than their position, because
-   an index silently points at a different line the moment the list above it
-   changes. */
+/* Matched by text, not position, so a reordered list can't bold the wrong lines. */
 const EMPHASISED_PARTY_FEATURES = new Set([
   "20 racing wristbands included",
   "2 hours of organized racing",
@@ -101,8 +94,7 @@ const getIconName = (product) => {
   return "kart";
 };
 
-// Every bookable item on the page, as Product nodes under the venue, so a
-// result can carry the price a reader would otherwise have to open the page for.
+// Product nodes, so a search result can show prices.
 const PRICING_SCHEMA = [...STRIPE_PRODUCTS, ...STRIPE_PARTY_PACKAGES].map(
   (product) =>
     productSchema({
@@ -118,13 +110,8 @@ const PricingView = () => {
   const { addItems } = useCart();
   const [quantities, setQuantities] = useState({});
   const { notify } = useToast();
-  /*
-   * The tab is in the URL so a link can land on one, and so the bar's Pricing
-   * panel can reach the party and bounce rates directly. The document the host
-   * serves for /pricing?tab=parties is the one the build rendered for /pricing,
-   * which is on the default tab, so the requested tab is only taken up once the
-   * tree has attached to that markup.
-   */
+  /* The tab is in the URL so links can land on it. The served page is on the default tab,
+     so the requested tab applies only after hydration. */
   const [searchParams, setSearchParams] = useSearchParams();
   const hydrated = useHydrated();
   const novemberOn = useNovemberPromo();
@@ -153,15 +140,8 @@ const PricingView = () => {
     0,
   );
 
-  /*
-   * The selection bar is pinned to the viewport's bottom edge, so the document
-   * has to give back the height it covers or the end of the page sits
-   * underneath it. The reserve goes out as --docked-reserve, which the footer
-   * takes as padding, so the space carries the footer's own ground rather than
-   * opening a strip of the body's under it. The bar stacks its two halves
-   * below sm and its figures change width, so the height is read off the bar
-   * rather than written down twice.
-   */
+  /* The bar is docked to the bottom, so its measured height goes out as --docked-reserve,
+     which the footer uses as padding. Measured because it changes with width. */
   const barRef = useRef(null);
   const [barHeight, setBarHeight] = useState(0);
   useEffect(() => {
@@ -199,12 +179,7 @@ const PricingView = () => {
     );
   };
 
-  /*
-   * The click's measured delay ends at the next paint, so both handlers paint
-   * their answer first and walk the selection after it. The list is short, but
-   * the yield is what decides whether the button responds at once or after the
-   * whole cart has been rebuilt.
-   */
+  /* Yield so the click paints its answer before the cart is rebuilt. */
   const paintFirst = () =>
     typeof scheduler !== "undefined" && scheduler.yield
       ? scheduler.yield()
@@ -263,9 +238,6 @@ const PricingView = () => {
         </div>
       </PageHero>
 
-      {/* The headline offer is a band the page runs through, not a card
-          floating on one. Same plate as the home page gives it, so the two
-          pages state the price the same way. */}
       <section className="relative overflow-hidden bg-gradient-to-br from-race-700 via-race-600 to-race-700 py-14 text-chalk">
         <div
           className="pointer-events-none absolute inset-0 asphalt-grain opacity-25"
@@ -302,9 +274,7 @@ const PricingView = () => {
         </div>
       </section>
 
-      {/* The bar sits on the viewport's bottom edge, so its ground runs to the
-          glass while its content stands off whatever the device reserves for
-          the home indicator. */}
+      {/* Its content pads off the home indicator; its background reaches the screen edge. */}
       <div
         ref={barRef}
         className={`fixed bottom-0 left-0 right-0 z-docked bg-chalk border-t-4 border-race-600 shadow-lift px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] transition-transform duration-base ${totalItems > 0 ? "translate-y-0" : "translate-y-full"}`}

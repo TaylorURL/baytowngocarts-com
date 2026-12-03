@@ -12,23 +12,8 @@ const MainLayout = () => {
   const location = useLocation();
   useTrafficLogger(location.pathname);
   useEmailLink();
-  /*
-   * A route reached by clicking arrives on the same entrance the rest of the
-   * page uses. The document the visitor came in on is already painted, so it
-   * is left alone rather than faded up from nothing.
-   *
-   * Which one this is is read off the path rather than off the mount, because
-   * the layout mounts on both: an entrance owed to a click, granted the moment
-   * the layout attaches, takes the whole arrival back to nothing and fades it
-   * up again.
-   *
-   * The path the document landed on is fixed at the first render and never
-   * written to, so a render hydration discards and replays lands on the same
-   * answer. What is written is only ever written once the path has moved off
-   * it, which the render hydration replays cannot have done, and it stays
-   * written so that coming back around to where the visit started is a click
-   * like any other.
-   */
+  /* Only routes reached by a click fade in; the landing page is already painted.
+     The landing path is fixed at first render, so a replayed hydration render gets the same answer. */
   const landed = useRef(location.pathname);
   const clicked = useRef(false);
   if (location.pathname !== landed.current) clicked.current = true;
@@ -50,14 +35,8 @@ const MainLayout = () => {
             </div>
           </Suspense>
         </main>
-        {/*
-          The footer is the one band on the page that was still laid out before
-          the first frame, and on a machine drawing in software that frame is
-          what the whole Speed Index is made of. It is skipped the same way the
-          home page skips the seven sections under the hero. It comes out
-          taller than the placeholder rather than shorter, so the growth is
-          downward off the end of the document and costs no layout shift.
-        */}
+        {/* Deferred like the home page's lower sections: on software rendering the first frame is the whole
+           Speed Index. It grows past its placeholder downward, so no layout shift. */}
         <div className="section-defer">
           <Footer>
             <SplitRail version={__BUILD_VERSION__} year={__BUILD_YEAR__} />

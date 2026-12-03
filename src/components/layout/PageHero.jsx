@@ -8,8 +8,6 @@ import { photoSize, srcSet } from "../../utils/images/ImageUtility.js";
 const PageHero = ({
   badge,
   badgeVariant = "race",
-  // The page supplies its own h1, so a route's primary heading lives in the
-  // file that route is.
   heading,
   crumbs,
   description,
@@ -30,9 +28,7 @@ const PageHero = ({
           className="absolute inset-0 z-0 pointer-events-none asphalt-grain"
           aria-hidden="true"
         />
-        {/* An element rather than a background: the route's largest paint is this
-          photograph, and only markup the preload scanner can read gets a fetch
-          priority ahead of the bundle. */}
+        {/* An element, not a background, so the preload scanner can fetch the route's largest paint early. */}
         {backgroundImage && (
           <img
             src={backgroundImage}
@@ -47,12 +43,12 @@ const PageHero = ({
             aria-hidden="true"
           />
         )}
-        {/* Deliberately near-invisible — pushed higher it fights the headline. */}
+        {/* Kept faint: any stronger and it fights the headline. */}
         <div
           className="absolute inset-0 z-[2] opacity-[0.06] checker-overlay"
           aria-hidden="true"
         />
-        {/* Edge vignette buys headline contrast over arbitrary photography. */}
+
         <div
           className="absolute inset-0 z-[3] bg-hero-vignette"
           aria-hidden="true"
@@ -107,8 +103,7 @@ const PageHero = ({
           <TrackDivider className="absolute bottom-0 left-0 right-0 z-20" />
         )}
       </section>
-      {/* The verge carries on over whatever the page puts next. Zero height,
-          so it changes no layout; it only paints across the join. */}
+      {/* Zero height, so it changes no layout; it only paints across the join. */}
       {showDivider && (
         <div className="relative z-20 h-0">
           <TurfFringe className="absolute inset-x-0 top-0" />

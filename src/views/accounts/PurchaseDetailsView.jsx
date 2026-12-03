@@ -74,12 +74,8 @@ export default function PurchaseDetailsView() {
   useEffect(() => {
     if (!user || !orderId || staffLoading) return;
     let cancelled = false;
-    /*
-     * Selected by id alone. Row-level security is what decides whose order
-     * comes back: a buyer sees their own row, and a staff account sees any,
-     * which is what the staff panel's View button depends on. A user_id filter
-     * added here would close that off.
-     */
+    /* Selected by id alone: row-level security returns a buyer's own row or, for staff, any row.
+       A user_id filter would break the staff panel's View button. */
     const fetchPurchaseDetails = async () => {
       try {
         const { data, error } = await (

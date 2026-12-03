@@ -17,27 +17,12 @@ const EmailOfferDialog = lazy(
   withBuildRefresh(() => import("./EmailOfferDialog.jsx")),
 );
 
-/*
- * Decides when the sign-up offer is put in front of a visitor, and holds the
- * dialog's code back until then.
- *
- * Only this much ships with the shell. The dialog, its form and its copy are
- * a chunk of their own, asked for the moment it opens, so a visitor who never
- * sees it never downloads it. Nothing is read from the window or from storage
- * until the page has arrived, which also keeps the build's render and the
- * render that attaches to it drawing the same nothing.
- *
- * It opens two seconds after the page has settled, on the pages a new
- * visitor reads, and never on the cart, the account pages, the staff pages,
- * or anywhere a sign-in or a checkout is under way (those sit outside this
- * layout entirely). A visitor who signed up is never asked again, one who
- * closed it not for two weeks, and nobody who is signed in, already holds a
- * code, or is a crawler or a page-speed run is asked at all.
- */
+/* The dialog is its own chunk, loaded only when it opens. It opens 2 s after the page settles, on public pages only,
+   and never for signed-in visitors, code holders, crawlers, PageSpeed runs, or within two weeks of being closed. */
 
 const STORE_KEY = "speedway146:email-offer";
 const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
-// The track wants it up as soon as the site opens; two seconds lets the hero land first.
+// Two seconds lets the hero land first.
 const DELAY_MS = 2000;
 const RETRY_MS = 4000;
 const PAGES = new Set([
@@ -65,8 +50,7 @@ const remember = (state) => {
       JSON.stringify({ state, at: Date.now() }),
     );
   } catch {
-    // Storage the browser will not open forgets the answer. The worst that
-    // costs is the offer again on a later visit.
+    // If storage is blocked the answer is forgotten; at worst the offer shows again later.
   }
 };
 
@@ -86,8 +70,7 @@ const wanted = () => {
   return true;
 };
 
-/* Somebody typing into a form, or with a menu open, is not interrupted; the
-   offer waits for them to finish. */
+/* Waits while someone is typing in a form or has a menu open. */
 const busy = () => {
   const active = document.activeElement;
   if (
@@ -135,7 +118,6 @@ const EmailOffer = () => {
     remember("claimed");
   }, []);
 
-  // Leaving for a page it never opens on, by the back button say, closes it.
   useEffect(() => {
     if (open && !onPage) close();
   }, [open, onPage, close]);
