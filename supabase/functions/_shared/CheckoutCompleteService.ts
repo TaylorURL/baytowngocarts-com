@@ -1,6 +1,6 @@
 import type { checkouts } from "./CheckoutService.ts";
 import type { mailer } from "./MailService.ts";
-import { isPaid, isSiteSession, type StripeSession } from "./orders.ts";
+import { isPaid, isSiteSession, type StripeSession } from "./OrderUtility.ts";
 
 /*
  * What checkout-complete does with a request, kept apart from the function

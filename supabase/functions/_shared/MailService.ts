@@ -3,7 +3,7 @@ import {
   renderEmail,
   type MailKind,
 } from "./MailTemplateService.ts";
-import type { PurchaseItem } from "./orders.ts";
+import type { PurchaseItem } from "./OrderUtility.ts";
 
 /*
  * Sending through Resend with email_log as the ledger, for email-sweep and

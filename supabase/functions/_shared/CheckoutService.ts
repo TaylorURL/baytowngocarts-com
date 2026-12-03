@@ -7,7 +7,7 @@ import {
   type PurchaseRow,
   type StripeLineItem,
   type StripeSession,
-} from "./orders.ts";
+} from "./OrderUtility.ts";
 
 /*
  * Turning a paid Stripe checkout into an order, for the two callers that do
