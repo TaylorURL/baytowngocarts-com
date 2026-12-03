@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon.jsx";
 import AuthShell from "../components/layout/AuthShell.jsx";
-import { useAuth } from "../hooks/useAuth";
+import { useAuth } from "../hooks/auth/useAuth";
 import { supabaseClient } from "../services/supabase/SupabaseService";
 import { useCart } from "../hooks/useCart";
 import { priceStringToCents } from "../utils/pricing/PricingUtility.js";
