@@ -4,7 +4,7 @@ import SectionEyebrow from "../ui/SectionEyebrow.jsx";
 import {
   GALLERY_IMAGES,
   GALLERY_IMAGES_PER_SLIDE,
-} from "../../lib/content/gallery.js";
+} from "../../constants/galleries/GalleryConstants.js";
 import Photo from "../ui/Photo.jsx";
 
 const GallerySection = () => {
