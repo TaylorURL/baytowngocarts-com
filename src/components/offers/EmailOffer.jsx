@@ -14,7 +14,7 @@ import { hasStoredSession } from "../../services/supabase/SupabaseService.js";
 import { useCart } from "../../hooks/carts/useCart.js";
 
 const EmailOfferDialog = lazy(
-  withBuildRefresh(() => import("./EmailOfferDialog.jsx")),
+  withBuildRefresh(() => import("../offer/EmailOfferDialog.jsx")),
 );
 
 /*
