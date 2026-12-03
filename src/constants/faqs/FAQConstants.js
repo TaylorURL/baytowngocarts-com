@@ -8,9 +8,8 @@
  *
  * A question is grouped by what the reader is doing when they ask it, not by
  * which department owns the answer. Hours and directions are a trip being
- * planned; a waiver and a rollover are a rule being checked. That is why
- * "Can we bring outside food?" sits under Visiting and "Can tickets be used
- * another day?" does not.
+ * planned; a waiver and a rollover are a rule being checked. So the outside-food question sits under Visiting, and the
+ * question about using tickets another day does not.
  */
 
 export const FAQ_SECTIONS = [
