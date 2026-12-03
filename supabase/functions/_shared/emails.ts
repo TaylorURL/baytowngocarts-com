@@ -13,7 +13,7 @@
  * src/lib/content, because an edge function is bundled from supabase/functions
  * alone.
  * They are the same values as src/lib/content/business.js, november.js,
- * specials.js and src/lib/stripe-config.js.
+ * specials.js and src/constants/checkout/StripeConstants.js.
  */
 
 export const SITE_URL = "https://baytowngokarts.com";

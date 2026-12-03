@@ -5,7 +5,7 @@ import { parsePriceString } from "../utils/pricing/PricingUtility.js";
 import {
   STRIPE_PARTY_PACKAGES,
   STRIPE_PRODUCTS,
-} from "../lib/stripe-config.js";
+} from "../constants/checkout/StripeConstants.js";
 
 const CATALOG = new Map(
   [...STRIPE_PRODUCTS, ...STRIPE_PARTY_PACKAGES].map((product) => [

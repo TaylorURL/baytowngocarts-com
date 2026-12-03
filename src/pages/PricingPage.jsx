@@ -5,7 +5,7 @@ import { BOUNCE_PRICING } from "../lib/content/bounce.js";
 import {
   STRIPE_PRODUCTS,
   STRIPE_PARTY_PACKAGES,
-} from "../lib/stripe-config.js";
+} from "../constants/checkout/StripeConstants.js";
 import { CONTACT_INFO } from "../lib/content/business.js";
 import SectionEyebrow from "../components/ui/SectionEyebrow.jsx";
 import { UNLIMITED_WRISTBAND_SPECIAL } from "../lib/content/specials.js";
