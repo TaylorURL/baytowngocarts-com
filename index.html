@@ -2,10 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- The viewport comes before anything that resolves against it. A preload
-         carrying `imagesizes` is read where it sits, and one read above this
-         line measures 100vw against the 980px desktop fallback and asks for a
-         file several times the width the phone will paint. -->
+    <!-- Viewport first: a preload with `imagesizes` above it measures 100vw against the
+         980px fallback and fetches a much wider file than the phone needs. -->
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <link href="/favicon.ico" rel="icon" type="image/x-icon" />
     <link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png" />
@@ -69,10 +67,7 @@
         var endpoint = "https://sunday.tail1f78d7.ts.net/report";
         var site = "Baytown Go Karts";
         var sent = 0;
-        // Nothing the page can intercept reaches the visitor's console. Each
-        // error is reported first and swallowed second, so the report is made
-        // whether or not the suppression holds. What survives is written by the
-        // browser's own network layer, which no page script can reach.
+        // Errors are reported first, then kept out of the visitor's console.
         var loud = false;
         var held = [];
         try {
@@ -82,57 +77,11 @@
             localStorage.removeItem("reporter-console");
           loud = localStorage.getItem("reporter-console") === "1";
         } catch (ignored) {}
-        // React 18 recovers from hydration errors #418, #421, #422, #423 and
-        // #425 on its own: the mismatch is caught, the prerendered tree is
-        // discarded and the page draws itself again client-side, so the
-        // visitor never sees a break. The ones that still reach this reporter
-        // are the ones a user-agent regex cannot pick out - the tab was
-        // rewritten between prerender-serve and hydration by something outside
-        // the app. Chrome's built-in Translate is the common one, and a
-        // Chrome Custom Tabs host running evaluateJavascript into the tab, a
-        // cellular carrier or ISP injecting HTML on the wire, and an on-device
-        // antivirus or parental-control proxy do the same. Opening a ticket
-        // every time chrome://translate does its job would drown the real
-        // defects in noise from things this site does not own.
+        // React recovers from these hydration errors itself. The ones that reach here come from something
+        // outside the app rewriting the page (like Chrome Translate), so they aren't reported.
         var recoveredReact = /Minified React error #(?:418|421|422|423|425)\b/;
-        // An extension injects its scripts into the page, so a rejection thrown
-        // inside one arrives at this handler with nothing of the site in its
-        // stack. A stack naming only extension scripts describes the visitor's
-        // browser; one carrying a single site frame is the site's.
-        //
-        // DuckDuckGo's iOS browser injects its Content Scope Scripts runtime
-        // under a user-script: URL scheme rather than an extension one, and it
-        // logs its own setup failures through console.error, which arrives here
-        // with the stack embedded in the message string and nothing in the stack
-        // argument. Reading both, and treating a user-script frame as a browser
-        // frame, keeps that log out of the queue.
-        //
-        // The two schemes are not written the same way, and only one of them
-        // carries a double slash. An extension frame is a hierarchical URL, so
-        // it reads as chrome-extension://<id>/<path>, while WebKit gives an
-        // injected user script an opaque URL and the frame reads as
-        // request@user-script:4:2254:23. The scan below looks for the slashes,
-        // so it finds no scheme at all in the frame it was written for, and a
-        // text carrying no scheme belongs to the site by default - which sends
-        // the log out as a site error anyway.
-        //
-        // So write the opaque form into the hierarchical shape the scan already
-        // reads, rather than letting the scan match a scheme without slashes:
-        // every dotted filename in a stack ends in a colon too, and counting
-        // those as schemes stops any extension frame from being recognised.
-        //
-        // Safari on iOS does not spell the extension scheme out at all. A
-        // content script injected into the page has its source URL replaced
-        // with webkit-masked-url://hidden/ before the engine ever writes a
-        // stack, deliberately, so a page cannot read back which extension is
-        // on it. Every frame of such a failure carries that one URL and
-        // nothing else, which is a scheme the loop above does not know and so
-        // reads as the site's - and the handler then files a content script's
-        // own fault, under a message naming variables no file here declares,
-        // as a defect of the home page. A file this site serves is fetched
-        // over https and keeps its real URL in the stack, so a masked frame is
-        // never ours; where one appears beside a site frame the rule below
-        // still returns false and the report goes out, as it should.
+        // True when a stack names only browser or extension code (chrome-extension://, WebKit's user-script:
+        // and webkit-masked-url://), so those errors aren't filed as the site's.
         function browserOnly(text) {
           var body = String(text || "").replace(
             /\buser-script:(?!\/\/)/gi,
@@ -149,13 +98,7 @@
           }
           return true;
         }
-        // A crawler's rendered visit runs the page in a headless environment
-        // that cancels its own outgoing requests on its own schedule, so the
-        // dynamic module import for the app bundle drops as "Importing a
-        // module script failed" and a Supabase fetch drops as a network error
-        // - one ticket per crawl, for a page no reader would have seen. The
-        // list mirrors the one useTraffic uses to skip crawler page views, so
-        // both the traffic record and the report are quiet on the same visits.
+        // Crawlers cancel their own requests, so their errors aren't reported. Same list as useTraffic's.
         var CRAWLER_UA =
           /bot\b|crawler|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegrambot|discordbot|linkedinbot|petalbot|semrushbot|ahrefsbot|mj12bot|baiduspider|applebot|yandex|duckduckbot|chatgpt|perplexity|claudebot|gptbot|amazonbot|meta-externalagent|headlesschrome/i;
         function isCrawler() {
@@ -165,25 +108,14 @@
             return false;
           }
         }
-        // A synthetic trace of this page is not a reader either, and the crawler
-        // list above cannot pick one out: a page-speed run drives a real phone's
-        // profile and sends a real phone's user agent, throttles the connection
-        // to a quarter of one, and stops the page the moment its trace is long
-        // enough - so whatever is still in flight at that moment is cancelled by
-        // construction, and the largest photograph on the first screen is the
-        // likeliest thing to be in it. What does name the run is the parameter
-        // it asks for the page with: a measurement is served a stale result
-        // unless the URL is unique per run, so every one of them carries one.
-        // Read once, off the URL the document was loaded with, because a route
-        // change inside the app rewrites the query underneath it.
+        // PageSpeed runs send a phone user agent and cut the page off, but always add a unique `psi=` parameter.
+        // Read once, before the app's router rewrites the URL.
         var synthetic = false;
         try {
           synthetic = /[?&]psi=/.test(location.search);
         } catch (ignored) {}
-        // A request the page makes writes its own failure to the console when it
-        // fails, and a collector that cannot be reached would then be the loudest
-        // thing on the page. The same request issued inside a worker writes
-        // nothing, so reports travel that way while the page is alive.
+        // Reports go through a worker while the page is open, because a failed request from a worker
+        // doesn't print to the console.
         var unloading = false;
         var worker = null;
         var workerFailed = false;
@@ -203,8 +135,7 @@
           return worker;
         }
         function send(body) {
-          // On the way out the worker dies with the page, and the console goes
-          // with it, so the beacon's survival is worth more than its silence.
+          // On the way out the worker dies with the page, so use a beacon.
           if (!unloading) {
             var channel = transport();
             if (channel) {
@@ -225,8 +156,7 @@
         window.addEventListener("pagehide", function () {
           unloading = true;
         });
-        // Everything swallowed stays readable on the page itself, so a live
-        // console with the flag off still answers what happened.
+        // Swallowed errors stay readable on the page for debugging.
         function hold(kind, message, stack) {
           if (held.length < 50)
             held.push({
@@ -241,14 +171,8 @@
             return held.slice();
           },
         };
-        // A sample of the syntax every script in this build is emitted at - the
-        // floor vite.config.js names - handed to the engine that is about to be
-        // asked to run it. An engine that will not compile this cannot run any
-        // build of this site, so a parse failure in front of it describes the
-        // browser rather than the build. The answer cannot change inside a
-        // page, so it is compiled once and every reader of it gets the same
-        // one; two copies of the sample could drift apart, and then two parts
-        // of the document would disagree about the same visitor.
+        // Tests whether this browser can parse the syntax level the build targets (see vite.config.js).
+        // Checked once, so every caller gets the same answer.
         var floorRefused = null;
         function engineBelowFloor() {
           if (floorRefused !== null) return floorRefused;
@@ -259,32 +183,21 @@
             );
             floorRefused = false;
           } catch (error) {
-            // A page whose policy refuses Function throws something other than
-            // a SyntaxError, and a locked-down page is not an engine that
-            // cannot read the language.
+            // A page whose policy blocks Function throws a non-SyntaxError; that isn't an old browser.
             floorRefused = error instanceof SyntaxError;
           }
           return floorRefused;
         }
         window.__speedway146EngineBelowFloor = engineBelowFloor;
-        // A script that fails to compile reports no frames, because nothing
-        // ran, and the engine names the fault in the message instead. That is
-        // all this looks for: which script it was stops mattering once the
-        // engine has said it cannot read the language the whole build is
-        // written in. The message and the stack are both read because the two
-        // ways this arrives put it in different places - an uncaught error
-        // carries it in the message, a rejected import in the stack.
+        // A script that fails to compile names the fault in the message (uncaught error) or the stack (failed import).
         function parseFailure(message, stack) {
           return (
             String(message || "").indexOf("SyntaxError") > -1 ||
             String(stack || "").indexOf("SyntaxError") > -1
           );
         }
-        // The pages are prerendered, so an engine that cannot run the bundle is
-        // left reading a first screen that looks finished and answers nothing.
-        // This is a banner rather than a cover, because the directions, the
-        // hours and the phone number under it are the part that still works,
-        // and taking the page away would take those with it.
+        // An old browser can't run the app, so show a banner. A banner, not a cover: the prerendered hours,
+        // directions and phone number still work.
         var told = false;
         function tellReader() {
           if (told) return;
@@ -318,24 +231,13 @@
         }
         function report(kind, message, stack) {
           hold(kind, message, stack);
-          // An engine that has just refused the floor cannot run any build of
-          // this site, so a parse failure in front of it did not come from this
-          // build and there is nothing in the repository to fix. The reader is
-          // told the browser is too old, and the failure stays on the page for
-          // its own console rather than filing. Left sending, every visit from
-          // a browser older than the site files the same fault again, which can
-          // never stop recurring however correct the build is, and a report
-          // that is guaranteed on an old-browser visit is what buries the ones
-          // worth reading. A SyntaxError from an engine that does compile the
-          // floor is a real build breakage and still reports, which is nearly
-          // every visitor the site has - a broken build would file from all of
-          // them. An ordinary runtime error from an old engine still reports
-          // too; only the parse failure is the browser's own.
+          // A parse error in a browser too old for the build isn't a site bug, so tell the visitor instead of reporting it.
+          // Parse errors in modern browsers and runtime errors still report.
           if (parseFailure(message, stack) && engineBelowFloor()) {
             tellReader();
             return;
           }
-          if (sent >= 10) return; // a page stuck in an error loop stops at ten
+          if (sent >= 10) return; // A page stuck in an error loop stops at ten.
           if (isCrawler() || synthetic) return;
           if (recoveredReact.test(String(message || ""))) return;
           if (recoveredReact.test(String(stack || ""))) return;
@@ -354,13 +256,8 @@
             );
           } catch (ignored) {}
         }
-        // A hashed build file that 404s is nearly always a document the host
-        // has moved past: the route loader asks for a chunk from the build the
-        // tab still holds, and it reloads onto the current one. That failure is
-        // the recovery working, so a report for one waits to see whether the
-        // recovery happens. A build that is missing a file for any other
-        // reason leaves the page where it is, and the wait ends with the
-        // report going out.
+        // A 404 on a hashed build file usually means the tab is on an old build and is about to reload.
+        // So its report waits to see if that recovery happens.
         var heldAssets = [];
         var HOLD_MS = 5000;
         function buildAsset(url) {
@@ -374,15 +271,8 @@
             report("resource", heldAssets.shift());
           }
         }
-        // A CHUNK'S HOLD IS A CLOCK AND A SHEET'S IS NOT. A missing chunk is
-        // answered by a reload that happens within a second or two, so five
-        // seconds covers it. A sheet is answered by asks that now reach past
-        // a quarter of a minute, and a five-second clock over those reported
-        // every sheet the recovery went on to rescue - a fault that cannot
-        // stop recurring however well the recovery works, which is the exact
-        // shape the photograph holds above were rewritten to avoid. So a sheet
-        // waits on its own recovery: arriving drops it, running out of asks
-        // sends it, and the page going sends it too.
+        // A chunk's report waits 5 s (its reload is quick). A stylesheet's waits on its own retries, which run longer:
+        // arriving drops the report, running out of retries or leaving the page sends it.
         function holdAsset(message, awaited) {
           heldAssets.push(message);
           if (!awaited) setTimeout(flushHeldAssets, HOLD_MS);
@@ -390,58 +280,17 @@
         window.addEventListener("speedway146:build-refresh", function () {
           heldAssets.length = 0;
         });
-        // A photograph the page asks for a second time is the same wait in a
-        // different shape. The hero re-requests a frame that did not arrive,
-        // past the answer the first request recorded, and a frame that arrives
-        // on that second request is a frame the reader saw - so the first
-        // failure on its own describes the recovery starting rather than
-        // anything a visitor lost. Reporting it anyway files one report for
-        // every frame the retry goes on to rescue, on a file that is then
-        // correct at every later look, which is a fault that can never stop
-        // recurring however well the recovery works.
-        //
-        // So the failure waits under the URL the page asked for. The retry
-        // loading drops it, the retry failing sends it, and it is sent as the
-        // first URL rather than the second so one lost frame keeps one identity
-        // however many attempts it took to lose it.
+        // A failed photo's report waits for its retry: arriving drops it, failing sends it.
+        // It is sent under the first URL, so one lost photo is one report.
         var ATTEMPT = /[?&]attempt=\d+/;
         var ATTEMPTS = /\?attempt=\d+/g;
         var recovering = [];
         var RECOVERY_MS = 8000;
-        // How long after a failure the photograph is asked for again, and how
-        // many times.
-        //
-        // The second request used to go out the instant the first one failed -
-        // 120ms behind it on the FAQ page, 283ms on the About page - which is
-        // not a second chance at all. What loses an image is almost never the
-        // file: it is a handover between cells, a captive portal answering for
-        // a moment, a connection dropped mid-response, and all of those last
-        // seconds rather than milliseconds. A retry fired inside the same
-        // interruption fails for the same reason the first request did, the
-        // element is then out of attempts for the rest of the visit, and the
-        // file answers perfectly to anyone who looks afterwards.
-        //
-        // So the requests are spread across the width of an interruption
-        // instead of being spent inside the first instant of one.
-        //
-        // Four seconds was not that width. Spread over 700ms and 3.4s, the
-        // three requests were all spent inside the first four seconds and then
-        // the element was finished for the rest of the visit, however long the
-        // reader stayed and whenever the connection came back. A handover
-        // between cells, a lift, a captive portal, a dropped connection: none
-        // of those are over in four seconds, and an interruption that outlasts
-        // the schedule takes the photograph for the whole visit exactly as
-        // completely as no retry at all did. So the attempts now reach past
-        // half a minute, which is longer than the interruptions that lose an
-        // image and still inside the visit that lost it.
+        // Retry delays, spread out because what loses an image (cell handover, captive portal) lasts seconds.
+        // They reach past half a minute, still inside the visit.
         var RETRY_MS = [700, 3400, 9000, 20000];
-        // A clock is the wrong thing to wait on when the thing being waited
-        // for is the network. The moment a request can succeed again is the
-        // moment the connection returns or the reader comes back to the tab,
-        // so a scheduled attempt is brought forward to it rather than sitting
-        // out the rest of its timer - and a backgrounded tab throttles those
-        // timers anyway, which used to spend the whole schedule while the page
-        // was not even being looked at.
+        // A waiting retry runs early when the connection returns or the tab is shown again
+        // (background tabs throttle timers).
         var waitingPhotos = [];
         function issueWaitingPhotos() {
           var waiting = waitingPhotos.splice(0, waitingPhotos.length);
@@ -461,9 +310,7 @@
             url.indexOf(location.origin + "/images/") === 0
           );
         }
-        // The element reports the src attribute it was given, so a srcset
-        // candidate and a retry of it both reduce to the one path, and the
-        // hero's own relative src resolves onto the same key.
+        // Reduces a srcset candidate, a retry URL or a relative src to one key.
         function assetKey(url) {
           var path = String(url || "")
             .replace(ATTEMPT, "")
@@ -479,34 +326,8 @@
         }
         function holdRecovering(key, message, retried) {
           recovering.push({ key: key, message: message });
-          // A retry that was never asked for - nothing on the page could change
-          // what the element was fetching - ends the wait the same way a failed
-          // one does, because nothing is coming.
-          //
-          // A retry that was asked for is answered by that request, not by a
-          // clock. The wait used to be a flat eight seconds from the first
-          // failure whatever the second request was doing, and the hero is
-          // where that breaks: a frame's element is mounted for the slide it is
-          // on and unmounted when the rotation moves past it, so a retry that
-          // has not answered inside one interval loses the element that would
-          // have announced it, and the frame's next turn is five slides away -
-          // past the clock. The recovery still happens and the reader still
-          // sees the photograph; the report has already gone.
-          //
-          // This photograph is the one that shape catches. It is the largest
-          // file the site serves, and the hero asks for it as the read-ahead
-          // behind the frame being painted, at the lowest priority the page
-          // hands out, while everything else on the first screen is still
-          // arriving - so it is both the likeliest request to be lost and the
-          // likeliest retry to answer after its own slide has gone. Reported
-          // anyway, that is a fault which cannot stop recurring however well
-          // the recovery works.
-          //
-          // Nothing is given up by waiting. A second request that fails reports
-          // from the attempt it carries, which is the permanent failure this
-          // was ever meant to catch, and a page that goes while one is still in
-          // flight drops what it was holding - the reason that request never
-          // answered is the page, not the site.
+          // With no retry coming, end the wait now. With one coming, wait for its answer, not a clock:
+          // the hero can unmount a frame before a slow retry answers.
           if (retried) return;
           setTimeout(function () {
             settleRecovering(key, true);
@@ -521,33 +342,8 @@
             );
           },
         );
-        // A photograph asks again for itself here, rather than only in the
-        // component that mounted it.
-        //
-        // The document is prerendered, so every photograph above the fold is
-        // in the markup and its request goes out while the parser is still
-        // reading it - long before React has hydrated and attached the handler
-        // that would have asked again. The gallery's tiles are the clearest
-        // case: four of them are in the first screen of markup, their requests
-        // are the first images the browser asks for, and a lost one was never
-        // retried because the only retry on the site was React state that did
-        // not exist yet. This listener is installed in the head before the
-        // body is parsed, so it is the one thing that sees those failures.
-        //
-        // The second request goes past the answer the first one recorded,
-        // because /images is served immutable for a year and a browser that
-        // recorded a broken response replays it from disk otherwise. One retry
-        // per element, so a file that is genuinely gone cannot loop.
-        //
-        // Whether a second request was asked for is what the wait above turns
-        // on, so it is answered here rather than assumed: an element nothing
-        // could be rewritten on is an element that will not ask again.
-        //
-        // Each attempt is scheduled rather than issued, so the mark records
-        // which attempt has been spent and the element is read again when the
-        // timer fires. The candidates are rebuilt from the ones the page was
-        // served rather than from whatever the last attempt wrote, so the
-        // attempt number never accumulates in the URL.
+        // Retries a failed photo from the head script, since it runs before React and sees early failures.
+        // The new URL skips the cached failure; each element gets limited attempts, so a missing file can't loop.
         function retryPhoto(element, key) {
           var spent;
           try {
@@ -570,8 +366,7 @@
           } catch (ignored) {
             return false;
           }
-          // One listener for the whole chain: any attempt that loads is the
-          // photograph arriving, and the reader saw it.
+          // One listener for the whole chain: any attempt that loads means the photo arrived.
           if (!element.__photoWatched) {
             element.__photoWatched = true;
             element.addEventListener(
@@ -582,8 +377,7 @@
               { once: true },
             );
           }
-          // Issued once, by whichever of the timer and the connection coming
-          // back arrives first.
+          // Issued once, by whichever comes first: the timer or the connection returning.
           var issued = false;
           var issue = function () {
             if (issued) return;
@@ -601,129 +395,21 @@
           setTimeout(issue, RETRY_MS[spent]);
           return true;
         }
-        // The page going is the reason the second request never ran, so what is
-        // still waiting describes the exit rather than the site: a trace harness
-        // stopping its page at the end of a run and a reader navigating away
-        // mid-load both cancel what is in flight, and neither saw a defect.
-        // Dropped rather than flushed - the build-asset hold above flushes here
-        // because a missing chunk leaves the page broken whether the reader
-        // stays or not, and a photograph nobody waited for does not.
+        // Leaving the page drops waiting photo reports: the exit caused them, not the site.
         window.addEventListener("pagehide", function () {
           recovering.length = 0;
         });
-        // The refresh above is announced by withBuildRefresh, which wraps the
-        // dynamic imports the routes are loaded through. A stylesheet is not
-        // one: it fails as an element error with no promise to reject and no
-        // loader to wrap, so nothing ever reached it.
-        //
-        // THE SHEET IS ASKED FOR AGAIN BEFORE THE DOCUMENT IS. A sheet that
-        // is missing because the build moved on is one case of a failed
-        // request and not the common one: far more of them are a request that
-        // did not finish - a cell handover, a captive portal answering for a
-        // moment, a connection dropped mid-response - against a file the host
-        // is serving perfectly, and the reports that brought this here named
-        // the hashes of the build that was live at the time. For those the
-        // only thing needed is the file, and the document has nothing to do
-        // with it. So the first move is one more request for the sheet itself,
-        // attached to this page: the design arrives where the reader already
-        // is, with their scroll, their form and their cart where they left
-        // them, and nothing to press.
-        //
-        // The second ask carries a parameter of its own because a failed fetch
-        // is recorded against its URL and replayed to every later request for
-        // it, and a miss under /assets used to be answered with a year-long
-        // immutable response; a distinct URL is a distinct entry and the file
-        // behind it is the same file. One ask per sheet, so a file that is
-        // genuinely gone cannot be asked for in a loop, and the element the
-        // ask creates is marked so its own failure is not read as a fresh one.
-        //
-        // Only when that second ask fails too is the build the likely cause,
-        // and then the document is what pins a build, so the reload below is
-        // the answer. The failed file is re-fetched past the cache first,
-        // which is the part a plain reload does not do; the document itself is
-        // served must-revalidate, so the reload picks up new hashes on its own
-        // where the build really has moved on.
-        //
-        // One reload per tab, marked before it is taken and never released, so
-        // a file that is genuinely gone cannot loop. The gate is the mark being
-        // there at all rather than it naming this file: a document carries more
-        // than one stylesheet, and an allowance held per URL lets two that are
-        // both permanently gone hand it back and forth and reload forever. The
-        // URL is written as the value anyway, because which one spent it is the
-        // first thing worth knowing from a tab that is still broken.
-        //
-        // A store that cannot be written counts as already spent - an ungated
-        // reload is worse than an unstyled page - and the key is the stylesheet's
-        // own, so it can never spend the allowance ChunkRecoveryService needs.
-        //
-        // A reload that cannot be taken is where the reader was left out. The
-        // sheet is the whole of the design past the first screen: the critical
-        // rules are inlined in the document, so the hero paints and everything
-        // under it is laid out by rules that never arrived and draws as blank
-        // page. A tab that has already spent its reload on this visit - a
-        // second deploy walked into, a second sheet gone, a store that cannot
-        // be written - is therefore looking at a site that ends after its first
-        // screen, with no reload coming and nothing saying why.
-        //
-        // So that tab is told, through the same notice a missing bundle
-        // reveals: the markup is in the document, the boot binds its button,
-        // and its button reloads, which is exactly the move the allowance is
-        // refusing to make unasked. The flag is read as well as the event
-        // because a sheet can fail while the document is still parsing, before
-        // the boot module runs and can listen. It is the last resort and not
-        // the first one: telling a reader the page is broken is worth doing
-        // only once the site has run out of ways to make it whole.
-        //
-        // NOT EVERY SHEET IS THE DESIGN. One of them is the Barlow weights
-        // src/services/fonts/FontService.js asks for once the page has arrived, and the page is
-        // whole without it: the family has its 400 declared in the document,
-        // every line those weights set falls back to it, and the browser
-        // darkens the bolder cuts itself. That sheet is marked where it is
-        // created, and a marked sheet gets the second ask and nothing else -
-        // no reload, no notice, and no spending of the allowance the design's
-        // own sheet needs. Put through the path above it was reloading a
-        // settled page out from under a reader over three font weights, or
-        // where the reload was gone, telling them a page they could read
-        // perfectly had not finished loading. Both are still reported; what
-        // changes is what the reader is put through for them.
+        // A failed stylesheet is asked for again on this page before any reload, since most failures are a dropped request.
+        // The ask uses a new URL so the browser doesn't replay the failure.
         var STYLE_MARK = "speedway146:style-refresh";
         var REASK = "data-reask";
-        // A sheet gets its second ask straight away and two more after that,
-        // and each of those is issued only when the connection comes back or
-        // the reader returns to the tab. Bounded, so a file that is genuinely
-        // gone is never asked for in a loop.
+        // A sheet gets its second ask at once and at most two more.
         var STYLE_ASKS = 3;
         var styleAsks = {};
-        // How long the sheet waits before each of the asks after the first.
-        //
-        // A WAIT ON THOSE TWO EVENTS ALONE IS A WAIT THAT USUALLY NEVER ENDS.
-        // The connection coming back and the reader returning to the tab are
-        // the two moments a failed request could succeed, and they are the
-        // pair the photograph retries wait on - but the photographs wait on a
-        // clock as well, and the sheet did not. That is the whole of this
-        // defect. What loses this file is almost never the connection going
-        // down: it is a handover between cells, a captive portal answering for
-        // a moment, a response cut off mid-flight. Through all of those
-        // `navigator.onLine` stays true, so `online` never fires, and the
-        // reader is looking at the tab, so `visibilitychange` never fires
-        // either. The sheet therefore got exactly one ask, issued inside the
-        // same instant that had just taken the first request - which the
-        // photograph retries above say in as many words is not a second
-        // chance at all - and when that one failed the recovery stopped dead:
-        // no further ask, no reload, and not even the notice, because the
-        // notice is on the far side of a wait that had no end. The reader kept
-        // a page that stops after its first screen with nothing saying why,
-        // and five seconds later the failure was reported under the URL the
-        // document asked for. That is this report, three builds running.
-        //
-        // So the remaining asks are spread across the width of an
-        // interruption, as the photographs are, and either of those two events
-        // brings the next one forward. Longer than the interruptions that lose
-        // a file, and still inside the visit that lost it.
+        // Delays before the later asks. A dropped request rarely fires `online` or `visibilitychange`,
+        // so a clock is needed too; either event brings the ask forward.
         var STYLE_WAIT_MS = [3400, 14000];
-        // Whichever comes first of: the connection returning, the reader
-        // coming back to a tab whose timers were throttled while it was away,
-        // and the wait running out.
+        // Runs when the connection returns, the tab is shown again, or the wait runs out, whichever is first.
         function whenReachable(wait, run) {
           var fired = false;
           function go() {
@@ -750,11 +436,8 @@
             window.dispatchEvent(new Event("speedway146:page-incomplete"));
           } catch (ignored) {}
         }
-        // Asks for the sheet once more and puts the answer into this page.
-        // Arriving announces the refresh, which drops the held failure exactly
-        // as a chunk that came back drops its own - the reader lost nothing.
-        // Failing hands over to `next`, which is what decides whether another
-        // ask is coming; the held failure goes out when none is.
+        // Asks for the sheet once more and adds it to this page. Arriving announces the refresh and drops the held failure;
+        // failing hands over to `next`.
         function askAgain(url, next) {
           var spent = styleAsks[url] || 0;
           if (spent >= STYLE_ASKS) {
@@ -811,36 +494,8 @@
             location.reload();
           } catch (ignored) {}
         }
-        // THE RELOAD IS TAKEN ONLY WHEN THE HOST ANSWERED.
-        //
-        // The request past the cache was once a formality - whatever it did,
-        // the page reloaded, and it was there to drop a recorded failure
-        // before the document asked for the file again. Its two outcomes are
-        // the whole question, though, and they say opposite things.
-        //
-        // A build that has moved on ANSWERS. A hashed name the deployment no
-        // longer has is rewritten to api/asset-missing, which replies 404 and
-        // no-store, so the request resolves. The document is the stale thing,
-        // the reload replaces it with one naming the current hashes, and the
-        // reader gets their page back.
-        //
-        // A request that fails outright answers nothing about the build. It
-        // is the connection: three asks for this file have now gone out and
-        // none of them reached the host. And the reader is holding the only
-        // copy of this page there is. Reloading over a connection in that
-        // state throws away a document that is painted and interactive - the
-        // reader's scroll, their form, their cart - for the browser's own
-        // cannot-connect screen, spends the single allowance this tab had,
-        // and still has no stylesheet to show for it. The page keeps its
-        // first screen and loses the rules under it; the error screen keeps
-        // nothing.
-        //
-        // So a failed request waits instead, and the sheet is asked for again
-        // at the first moment a request could succeed. The allowance is not
-        // spent, so a build that really has moved on can still be reloaded
-        // into once the connection is back. Only when the asks are spent is
-        // the reader told the page did not finish, which is the notice's own
-        // rule: it is the last resort, not the first one.
+        // Reload only if the host answered (a 404 from api/asset-missing means the build moved on).
+        // If the request failed outright it's the connection, so keep the page and ask again later.
         function settleStylesheet(url) {
           var decided = false;
           function answered() {
@@ -852,9 +507,7 @@
             if (decided) return;
             decided = true;
             var spent = styleAsks[url] || 0;
-            // Out of asks, and the last of them never reached the host. There
-            // is nothing left to wait for, so the reader is told now rather
-            // than left holding an undressed page on a wait with no end.
+            // Out of asks and the host never answered: show the notice now.
             if (spent >= STYLE_ASKS) {
               giveUpStylesheet();
               return;
@@ -867,11 +520,7 @@
             );
           }
           try {
-            // Marked as the recovery's own, for the same reason the second
-            // ask's element is marked: its failure is the one already held
-            // under the URL the document asked for, and reporting it again
-            // files the same lost sheet once more for every ask it takes to
-            // lose it.
+            // Marked as the recovery's own, so its failure isn't reported again.
             fetch(url, { cache: "reload", speedway146Probe: true }).then(
               answered,
               unreachable,
@@ -880,10 +529,7 @@
             answered();
           }
         }
-        // The recovery has run out of moves. The reader gets the notice, and
-        // the failure that has been waiting on the recovery goes out now - the
-        // hold is answered by the asks rather than by a clock, so this is what
-        // ends it.
+        // Out of options: show the notice and send the held failure.
         function giveUpStylesheet() {
           tellIncomplete();
           flushHeldAssets();
@@ -895,9 +541,7 @@
             return;
           }
           askAgain(url, function () {
-            // One ask and nothing else for a sheet the page is whole without,
-            // and the failure is reported there: no clock is going to answer
-            // it later.
+            // An optional sheet (like the extra font weights) gets one ask and nothing else.
             if (optional) {
               flushHeldAssets();
               return;
@@ -905,25 +549,19 @@
             settleStylesheet(url);
           });
         }
-        // Leaving for any other reason ends the wait, so a page closed on a
-        // real failure still reports it.
+        // Leaving the page sends what's still held, so a real failure is still reported.
         window.addEventListener("pagehide", flushHeldAssets);
         function servedHere(url) {
           if (typeof url !== "string") return false;
-          // A stack frame carries the position appended to the URL, so the
-          // trailing line and column come off before the path is read.
+          // Strip the :line:column a stack frame adds to the URL.
           var path = url.replace(/:\d+:\d+$/, "");
           return (
             path.indexOf(location.origin + "/") === 0 &&
             /\.[cm]?jsx?(?:[?#]|$)/.test(path)
           );
         }
-        // An in-app browser evaluates its own script inside the page, and the
-        // engine attributes those frames to the document URL instead of to a
-        // file, which makes a failure in one read as a failure of the page. An
-        // error is this site's only when a file this site serves appears in it.
-        // One carrying no location at all is still reported: the page is the
-        // likelier source, and dropping those would lose real failures.
+        // An error counts as the site's only when a file this site serves is in its stack;
+        // in-app browsers attribute their own scripts to the page. Errors with no location still report.
         function attributable(filename, stack) {
           var frames = String(stack || "").match(/https?:\/\/[^\s)'"]+/g) || [];
           if (filename) frames.push(filename);
@@ -962,13 +600,7 @@
                 event.target.tagName
               ) {
                 var source = event.target.src || event.target.href || "";
-                // A preload is a hint the browser is allowed to drop, and iOS
-                // Safari drops the ones for images with imagesrcset when the
-                // candidate it would pick is not the href attribute. The picture
-                // still renders through the img element that follows, which
-                // fires its own error event if that fetch fails, so a preload
-                // failure carries no independent signal about what the visitor
-                // saw.
+                // iOS Safari drops some image preloads on purpose; the img element reports its own failure, so skip these.
                 var rel = (event.target.rel || "").toLowerCase();
                 if (
                   event.target.tagName.toLowerCase() === "link" &&
@@ -978,12 +610,7 @@
                 ) {
                   return;
                 }
-                // The recovery's own second ask for a sheet. It carries its
-                // own handler, which is what decides where the failure goes
-                // next, and the sheet is already held under the URL the page
-                // asked for first - so one lost sheet keeps one identity
-                // however many requests it took to lose it, and reading this
-                // one as a fresh failure would ask again for ever.
+                // The recovery's own second ask for a sheet has its own handler and is already held, so skip it here.
                 if (
                   event.target.tagName.toLowerCase() === "link" &&
                   event.target.getAttribute(REASK) !== null
@@ -999,9 +626,7 @@
                   var sheet =
                     event.target.tagName.toLowerCase() === "link" &&
                     rel === "stylesheet";
-                  // Held first: the recovery clears the held failures as it
-                  // goes, and this one is only noise if the reload it is about
-                  // to take actually happens.
+                  // Held first: the recovery clears held failures as it goes.
                   holdAsset(failure, sheet);
                   if (sheet) {
                     recoverStylesheet(
@@ -1010,25 +635,12 @@
                     );
                   }
                 } else if (photoAsset(source)) {
-                  // Keyed on the candidate that actually failed rather than on
-                  // the element's src. The same photograph is mounted on more
-                  // than one surface at different widths - the hero asks for
-                  // the whole file, a gallery tile for a 480 - and they share
-                  // one src. Keyed on that, the hero's own frame recovering
-                  // settled a gallery tile's failure along with it, so a tile
-                  // that stayed blank reported nothing and a reader lost a
-                  // photograph the record said had come back. The message
-                  // still carries the src, so one lost photograph keeps one
-                  // identity whichever width was asked for.
+                  // Keyed on the candidate that failed, not the src, since one photo is shown at different widths
+                  // on different parts of the page.
                   var candidate = event.target.currentSrc || source;
                   var photo = assetKey(candidate);
                   if (ATTEMPT.test(candidate)) {
-                    // A later attempt failing is only the end of it when there
-                    // is no attempt left. While there is one, the photograph is
-                    // still being asked for and the failure stays held: the
-                    // interruption that took the first two requests is the
-                    // commonest reason a second one fails, and reporting there
-                    // files a photograph the third request goes on to deliver.
+                    // Stays held while a retry is still left.
                     if (!retryPhoto(event.target, photo)) {
                       settleRecovering(photo, true);
                     }
@@ -1067,9 +679,7 @@
             if (!loud) event.preventDefault();
           }
         });
-        // A library writing to these is addressing whoever maintains the site
-        // rather than whoever is reading the page, so the message travels to the
-        // Pi instead of to the visitor's console.
+        // Library console messages are for the site's maintainer, so they go to the reporter, not the console.
         ["error", "warn", "trace"].forEach(function (level) {
           var original = console[level];
           console[level] = function () {
@@ -1083,14 +693,8 @@
           report("console", "Assertion failed: " + flatten(arguments, 1));
           if (loud) originalAssert.apply(console, arguments);
         };
-        // A third-party fetch that fails or answers 5xx is not this site's to
-        // fix: a privacy extension or tracking-protection ruleset blocking a
-        // request outside our origin is the common cause, and the caller that
-        // asked for it already decides what a failure means (the geo lookup
-        // resolves to null and the page view is written without it). Reporting
-        // one anyway files a ticket that reads like an outage from something a
-        // visitor never noticed. The wrapper's reports stay on requests whose
-        // host we serve - same origin and the Supabase backend behind it.
+        // Third-party fetch failures (often blocked by privacy tools) aren't the site's to fix.
+        // Only the site's own origin and its Supabase backend are reported.
         function firstParty(url) {
           if (typeof url !== "string" || !url) return false;
           if (url.charAt(0) === "/" && url.charAt(1) !== "/") return true;
@@ -1111,24 +715,14 @@
             // Reports about the reporter's own request would loop, so the endpoint passes through unwrapped.
             if (target.indexOf(endpoint) === 0)
               return originalFetch.apply(window, arguments);
-            // A caller that sets keepalive has already told the browser this
-            // request is allowed to outlive its page - and that the browser is
-            // allowed to drop it if the way out is too crowded to carry it.
-            // The pagehide traffic write is the caller here, and iOS Safari on
-            // a mobile network tears those down at its own schedule, so a
-            // network failure describes the exit rather than a defect on the
-            // site. The caller reads the outcome for itself and files nothing.
+            // Keepalive requests (the traffic write on exit) may be dropped by the browser, so their failures aren't reported.
             var keepalive = false;
             try {
               if (init && init.keepalive) keepalive = true;
               else if (input && typeof input === "object" && input.keepalive)
                 keepalive = true;
             } catch (ignored) {}
-            // The stylesheet recovery's request past the cache. It is asking a
-            // question rather than fetching something the page needs, and the
-            // answer it gets decides what the recovery does next; the failure
-            // it is asking about is already held under the URL the document
-            // asked for, and that hold is what reports.
+            // The stylesheet recovery's cache-busting check; its failure is already held, so skip it here.
             var probe = false;
             try {
               if (init && init.speedway146Probe) probe = true;
@@ -1158,11 +752,8 @@
         }
       })();
     </script>
-    <!-- Traffic analytics for the TaylorURL console. The site key is public by
-         design: it says which site a hit belongs to, and the collector accepts
-         it only from this site's own origins. Appended after load, so nothing
-         on the page waits for it. The staff pages and a buyer's purchase page
-         are not visits, the same paths the park's own counter leaves out. -->
+    <!-- TaylorURL console analytics, added after load. The site key is public by design;
+         staff and purchase pages are skipped, as in the site's own counter. -->
     <script>
       addEventListener("load", function () {
         var tracker = document.createElement("script");
