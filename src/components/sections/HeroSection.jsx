@@ -16,7 +16,7 @@ import RotatingText from "../reactbits/RotatingText.jsx";
 import BlurText from "../reactbits/BlurText.jsx";
 import Magnet from "../reactbits/Magnet.jsx";
 import useImageSlideshow from "../../hooks/useImageSlideshow.js";
-import { whenStill } from "../../lib/idle.js";
+import { whenStill } from "../../utils/timing/IdleUtility.js";
 import { srcSet } from "../../lib/images.js";
 import {
   HERO_BACKGROUND_IMAGES,

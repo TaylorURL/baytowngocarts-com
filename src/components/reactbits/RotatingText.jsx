@@ -2,7 +2,7 @@
 
 import { Suspense, forwardRef, lazy, useEffect, useState } from "react";
 import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
-import { whenStill } from "../../lib/idle.js";
+import { whenStill } from "../../utils/timing/IdleUtility.js";
 
 const Rotation = lazy(
   withBuildRefresh(() => import("./RotatingTextMotion.jsx")),

@@ -1,7 +1,7 @@
 import { Suspense, lazy, useState, useEffect } from "react";
 import ErrorBoundary from "../shell/ErrorBoundary.jsx";
 import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
-import { whenStill } from "../../lib/idle.js";
+import { whenStill } from "../../utils/timing/IdleUtility.js";
 
 const Particles = lazy(withBuildRefresh(() => import("./Particles.jsx")));
 

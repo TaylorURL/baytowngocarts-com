@@ -1,5 +1,5 @@
 import weightsHref from "../../styles/barlow-weights.css?url";
-import { whenSettled } from "../../lib/idle.js";
+import { whenSettled } from "../../utils/timing/IdleUtility.js";
 
 /*
  * Brings up the Barlow weights the first screen does not set.
