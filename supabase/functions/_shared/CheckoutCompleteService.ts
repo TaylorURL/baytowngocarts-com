@@ -1,4 +1,4 @@
-import type { checkouts } from "./CheckoutService.ts";
+import type { checkouts } from "./services/checkout/CheckoutService.ts";
 import type { mailer } from "./MailService.ts";
 import { isPaid, isSiteSession, type StripeSession } from "./OrderUtility.ts";
 

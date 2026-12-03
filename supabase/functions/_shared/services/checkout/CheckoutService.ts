@@ -7,7 +7,7 @@ import {
   type PurchaseRow,
   type StripeLineItem,
   type StripeSession,
-} from "./OrderUtility.ts";
+} from "../../OrderUtility.ts";
 
 /* Turns a paid Stripe checkout into an order, for checkout-complete and email-sweep (Stripe's webhook
    never fires for these checkouts). Safe to run twice: everything is keyed on the session. */
