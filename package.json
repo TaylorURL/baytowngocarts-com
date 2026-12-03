@@ -3,6 +3,7 @@
   "private": true,
   "license": "UNLICENSED",
   "version": "2026.48.0",
+  "description": "Website for Speedway 146, a go-kart track in Baytown, TX, with Stripe checkout",
   "type": "module",
   "scripts": {
     "dev": "vite",
