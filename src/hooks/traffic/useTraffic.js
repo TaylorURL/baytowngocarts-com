@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { supabaseClient } from "../services/supabase/SupabaseService";
-import { whenSettled } from "../utils/timing/IdleUtility.js";
+import { supabaseClient } from "../../services/supabase/SupabaseService";
+import { whenSettled } from "../../utils/timing/IdleUtility.js";
 import {
   midnightOn,
   partsAt,
   weekStartOn,
-} from "../utils/dates/TimeZoneUtility.js";
+} from "../../utils/dates/TimeZoneUtility.js";
 /** How long a page view waits on geo enrichment before writing without it. */
 const GEO_LOOKUP_TIMEOUT_MS = 2000;
 /* A crawler's rendered visit is not the traffic this file exists to count, and
