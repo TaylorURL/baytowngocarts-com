@@ -1,6 +1,6 @@
 import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
 import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js";
-import useNovemberPromo from "../../hooks/useNovemberPromo.js";
+import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";
 
 /*

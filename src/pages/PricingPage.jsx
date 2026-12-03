@@ -9,7 +9,7 @@ import {
 import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
 import SectionEyebrow from "../components/ui/SectionEyebrow.jsx";
 import { UNLIMITED_WRISTBAND_SPECIAL } from "../constants/promos/SpecialConstants.js";
-import useNovemberPromo from "../hooks/useNovemberPromo.js";
+import useNovemberPromo from "../hooks/promos/useNovemberPromo.js";
 import { parsePriceString } from "../utils/pricing/PricingUtility.js";
 import { formatDollars } from "../utils/format/FormatUtility.js";
 import { useCart } from "../hooks/carts/useCart";

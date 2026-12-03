@@ -10,7 +10,7 @@ import {
   NOVEMBER_PROMO,
   hoursToPrint,
 } from "../../constants/promos/NovemberPromoConstants.js";
-import useNovemberPromo from "../../hooks/useNovemberPromo.js";
+import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";
 import Wordmark from "./Wordmark.jsx";
 

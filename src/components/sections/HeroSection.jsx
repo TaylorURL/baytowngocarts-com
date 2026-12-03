@@ -4,7 +4,7 @@ import Icon from "../ui/Icon.jsx";
 import StatTile from "../ui/StatTile.jsx";
 import TrackDivider from "../decor/TrackDivider.jsx";
 import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js";
-import useNovemberPromo from "../../hooks/useNovemberPromo.js";
+import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Pill from "../ui/Pill.jsx";
 import ParticleField from "../reactbits/ParticleField.jsx";
 /* A headline that decorates itself is never worth the whole page. Anything

@@ -3,7 +3,7 @@ import Icon from "../ui/Icon.jsx";
 import Pill from "../ui/Pill.jsx";
 import TurfFringe from "../decor/TurfFringe.jsx";
 import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js";
-import useNovemberPromo from "../../hooks/useNovemberPromo.js";
+import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 
 /*
  * The one band on the home page that is not about the park in general.

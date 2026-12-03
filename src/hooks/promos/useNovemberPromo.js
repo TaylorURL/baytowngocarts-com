@@ -1,5 +1,5 @@
-import { novemberPromoOver } from "../constants/promos/NovemberPromoConstants.js";
-import useHydrated from "./rendering/useHydrated.js";
+import { novemberPromoOver } from "../../constants/promos/NovemberPromoConstants.js";
+import useHydrated from "../rendering/useHydrated.js";
 
 /*
  * Whether the November promotion is still on.
