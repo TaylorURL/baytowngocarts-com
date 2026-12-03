@@ -477,8 +477,7 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   /* Listed first: a blanket duration override would leave a looping placeholder restarting, not still. */
-  .placeholder-pulse,
-  .animate-pulse {
+  .placeholder-pulse {
     animation: none !important;
     opacity: 1;
   }
