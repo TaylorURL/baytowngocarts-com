@@ -8,7 +8,7 @@ import {
 } from "../constants/checkout/StripeConstants.js";
 import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
 import SectionEyebrow from "../components/ui/SectionEyebrow.jsx";
-import { UNLIMITED_WRISTBAND_SPECIAL } from "../lib/content/specials.js";
+import { UNLIMITED_WRISTBAND_SPECIAL } from "../constants/promos/SpecialConstants.js";
 import useNovemberPromo from "../hooks/useNovemberPromo.js";
 import { parsePriceString } from "../utils/pricing/PricingUtility.js";
 import { formatDollars } from "../utils/format/FormatUtility.js";

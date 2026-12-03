@@ -1,5 +1,5 @@
 import { PARTY_PROMO } from "../promos/PartyPromoConstants.js";
-import { UNLIMITED_WRISTBAND_SPECIAL } from "../../lib/content/specials.js";
+import { UNLIMITED_WRISTBAND_SPECIAL } from "../promos/SpecialConstants.js";
 
 /*
  * The bar's destinations.
