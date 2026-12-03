@@ -1,11 +1,5 @@
 import { useEffect } from "react";
-import { supabaseClient } from "../../services/supabase/SupabaseService";
 import { whenSettled } from "../../utils/timing/IdleUtility.js";
-import {
-  midnightOn,
-  partsAt,
-  weekStartOn,
-} from "../../utils/dates/TimeZoneUtility.js";
 /** How long a page view waits on geo enrichment before writing without it. */
 const GEO_LOOKUP_TIMEOUT_MS = 2000;
 /* A crawler's rendered visit is not the traffic this file exists to count, and
@@ -165,48 +159,4 @@ export const useTrafficLogger = (pathname) => {
       window.removeEventListener("pagehide", leaving);
     };
   }, [pathname]);
-};
-/**
- * @param {string} timeRange - "today" | "week" | "month" | "quarter" | "year"
- * @returns {Promise<Array>} traffic records, staff-only pages excluded
- */
-export const getTrafficStats = async (timeRange = "today") => {
-  try {
-    let startDate;
-    // Every boundary is the track's, so a range reads the same from the office
-    // and from a phone in another state.
-    const { year, month, day } = partsAt(new Date());
-    switch (timeRange) {
-      case "week":
-        startDate = weekStartOn(year, month, day);
-        break;
-      case "month":
-        startDate = midnightOn(year, month, 1);
-        break;
-      case "quarter":
-        startDate = midnightOn(year, Math.floor((month - 1) / 3) * 3 + 1, 1);
-        break;
-      case "year":
-        startDate = midnightOn(year, 1, 1);
-        break;
-      case "today":
-      default:
-        startDate = midnightOn(year, month, day);
-    }
-    const { data, error } = await (
-      await supabaseClient()
-    )
-      .from("site_traffic")
-      .select("*")
-      .gte("timestamp", startDate.toISOString())
-      .neq("page_path", "/traffic")
-      .neq("page_path", "/staff")
-      .not("page_path", "like", "/purchase%")
-      .order("timestamp", { ascending: false });
-    if (error) throw error;
-    return data || [];
-  } catch (error) {
-    console.error("Error fetching traffic stats:", error);
-    return [];
-  }
 };

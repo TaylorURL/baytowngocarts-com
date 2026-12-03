@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAdmin } from "../../hooks/auth/useAdmin";
-import { getTrafficStats } from "../../hooks/traffic/useTraffic";
+import { getTrafficStats } from "../../services/traffic/TrafficService.js";
 import Icon from "../../components/ui/Icon.jsx";
 import StaffNav from "../../components/layout/StaffNav.jsx";
 import {
