@@ -33,7 +33,7 @@ export const ROUTES = [
   {
     path: "events",
     prerender: "/events",
-    ...page(() => import("../../pages/EventsPage.jsx")),
+    ...page(() => import("../../views/events/EventsView.jsx")),
   },
   {
     path: "contact",
