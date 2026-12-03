@@ -1,6 +1,6 @@
 import Icon from "../ui/Icon.jsx";
 import SectionEyebrow from "../ui/SectionEyebrow.jsx";
-import { TESTIMONIALS } from "../../lib/content/testimonials.js";
+import { TESTIMONIALS } from "../../constants/testimonials/TestimonialConstants.js";
 
 const TestimonialSection = () => (
   <section className="relative py-24 bg-chalk">
@@ -100,7 +100,7 @@ const TestimonialSection = () => (
                   <span className="truncate">{location}</span>
                 </div>
               </div>
-              {/* Kept small and bordered so it reads as a credential, not a button. */}
+              {/* Small and bordered so it reads as a credential, not a button. */}
               <span className="shrink-0 inline-flex items-center gap-1 font-display tracking-speedway text-[10px] text-asphalt-600 uppercase px-2 py-1 border border-asphalt-300 rounded-sm bg-asphalt-50">
                 Verified
               </span>

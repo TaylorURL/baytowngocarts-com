@@ -71,7 +71,6 @@ const ACCENT = {
 
 const AttractionsSection = () => (
   <section className="relative py-24 bg-asphalt-50">
-    {/* Separates this light band from the dark one above it. */}
     <div
       aria-hidden="true"
       className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-asphalt-300 to-transparent"
@@ -141,9 +140,7 @@ const AttractionsSection = () => (
                   <p className="text-asphalt-600 mb-5 leading-relaxed">
                     {description}
                   </p>
-                  {/* The space under the last item belongs to the list rather
-                      than to the gap after it, so the final row is never flush
-                      with the block's own bottom edge. */}
+                  {/* Bottom padding on the list, so the last row is never flush with the block's edge. */}
                   <ul className="space-y-1.5 pb-6 border-t border-asphalt-100 pt-4">
                     {highlights.map((highlight) => (
                       <li

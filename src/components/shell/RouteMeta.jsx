@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { routeHead, tagSelector } from "../../lib/seo/head.js";
-import { recordHead } from "../../lib/seo/head-sink.js";
+import { routeHead, tagSelector } from "../../utils/seo/HeadUtility.js";
+import { recordHead } from "../../utils/seo/HeadSinkUtility.js";
 
 const MANAGED = "data-route-meta";
 
@@ -29,16 +29,7 @@ function setJsonLd(graph) {
   });
 }
 
-/**
- * Writes one route's head into the document.
- *
- * The build prerenders the same head into each route's HTML, so this is what
- * keeps it right after a client-side navigation, when the document that
- * arrived describes the route the visitor came in on rather than the one they
- * are looking at now.
- *
- * The metadata itself lives in the page file beside the markup it describes.
- */
+/* Keeps the head right after client-side navigation; the build prerenders the same head into each page. */
 const RouteMeta = ({ metadata, schema }) => {
   const head = routeHead(metadata, schema);
   recordHead(head);
@@ -47,7 +38,7 @@ const RouteMeta = ({ metadata, schema }) => {
     document.title = head.title;
     head.tags.forEach(setTag);
     setJsonLd(head.graph);
-    // The head is derived from these two and nothing else.
+    // The head depends only on these two.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [metadata, schema]);
 

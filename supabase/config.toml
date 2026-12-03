@@ -3,34 +3,26 @@ project_id = "ggkqadmnvrjsewnazdxj"
 [functions.create-checkout]
 verify_jwt = true
 
-# Stripe signs its posts with the webhook secret and sends no Supabase token,
-# so the gateway has to let the request through for the function to check the
-# signature itself.
+# Stripe sends no Supabase token; the function checks Stripe's signature itself.
 [functions.stripe-webhook]
 verify_jwt = false
 
-# pg_cron posts with x-sweep-secret rather than a user's token, and the
-# function checks that secret itself.
+# pg_cron sends x-sweep-secret instead of a user token; the function checks it.
 [functions.email-sweep]
 verify_jwt = false
 
-# A mail client's one-click unsubscribe posts with no Supabase token at all.
-# The unsubscribe token in the link is the credential.
+# One-click unsubscribe sends no Supabase token; the token in the link is the credential.
 [functions.email-unsubscribe]
 verify_jwt = false
 
-# Resend posts received mail with a Svix signature rather than a Supabase
-# token, and the function checks that signature itself.
+# Resend signs with Svix, not a Supabase token; the function checks the signature.
 [functions.email-inbound]
 verify_jwt = false
 
-# The success page posts the Checkout session id, signed in or not. The id is
-# the credential, and the function checks it with Stripe itself.
+# The success page posts the session id, signed in or not; the function checks it with Stripe.
 [functions.checkout-complete]
 verify_jwt = false
 
-# The site's sign-up form posts an email address with no account behind it.
-# The function checks the address, limits each network and the site as a
-# whole, and sends one code per inbox ever.
+# The sign-up form posts an address with no account; the function validates and rate-limits it.
 [functions.email-offer]
 verify_jwt = false

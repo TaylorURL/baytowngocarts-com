@@ -1,12 +1,5 @@
-/**
- * Placeholders that hold the shape of what is still loading.
- *
- * A spinner says something is happening and nothing about what; a placeholder
- * on the same box, radius and rhythm as the content means nothing moves when
- * the content lands. Each block is hidden from screen readers and the region
- * around it announces the wait once, so a reader is told "loading" rather than
- * read a row of empty boxes.
- */
+/* Placeholders on the same box as the content, so nothing moves when it loads.
+   Blocks are hidden from screen readers; the region announces the wait once. */
 
 export const Skeleton = ({ className = "" }) => (
   <span
@@ -15,7 +8,6 @@ export const Skeleton = ({ className = "" }) => (
   />
 );
 
-/** Wraps a loading region so the wait is announced once. */
 export const SkeletonRegion = ({ label, children, className = "" }) => (
   <div role="status" aria-busy="true" aria-live="polite" className={className}>
     <span className="sr-only">{label}</span>
@@ -23,7 +15,7 @@ export const SkeletonRegion = ({ label, children, className = "" }) => (
   </div>
 );
 
-/** One order row, on the same box as OrderCard. */
+/* Same box as OrderCard. */
 export const OrderCardSkeleton = () => (
   <div className="bg-white rounded-lg border border-asphalt-200 shadow-track p-6">
     <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -52,7 +44,7 @@ export const OrderCardSkeleton = () => (
   </div>
 );
 
-/** A figure tile, on the same box as StatCard. */
+/* Same box as StatCard. */
 export const StatCardSkeleton = () => (
   <div className="bg-white rounded-lg p-6 shadow-track border border-asphalt-200">
     <div className="flex items-center gap-4">
@@ -65,7 +57,6 @@ export const StatCardSkeleton = () => (
   </div>
 );
 
-/** A panel of rows, on the same box as the list it replaces. */
 export const ListPanelSkeleton = ({ rows = 5 }) => (
   <div className="bg-white rounded-lg p-6 shadow-track border border-asphalt-200">
     <Skeleton className="h-5 w-40 mb-4" />

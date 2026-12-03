@@ -7,33 +7,11 @@ import {
   newPromoCode,
   renderEmail,
   type Offer,
-} from "../_shared/emails.ts";
-import { mailer } from "../_shared/mail.ts";
+} from "../_shared/services/email/MailTemplateService.ts";
+import { mailer } from "../_shared/services/email/MailService.ts";
 
-/*
- * The site's sign-up offer. A visitor gives the form an email address and is
- * mailed a one-time code for 10% off. Mailing the code rather than showing it
- * is what proves the address is theirs.
- *
- * One inbox gets one code, ever. The send is claimed in email_log under the
- * inbox's key before anything is minted, so a second sign-up, a double press
- * or a second spelling of the same Gmail address finds the claim and sends
- * nothing. A send that failed is retaken by the next attempt, three times at
- * most, the same as the sweep's.
- *
- * Each network gets a handful of sign-ups an hour, and the site a ceiling
- * across all of them, so the form cannot be turned into a way to mail
- * strangers or to mint codes by the hundred.
- *
- * The address is recorded as a marketing contact in email_subscribers, linked
- * to the account that has the same address if there is one. The code is a
- * promo_codes row like every other: bound to that account, or, with no
- * account yet, to the address, for the first account with that address to
- * claim from its cart.
- *
- * `dryRun` checks the address and renders the email, and touches nothing: no
- * row is read or written and nothing is sent.
- */
+/* Mails a one-time 10% code (mailing proves the address). One code per inbox ever, claimed in email_log first;
+   sign-ups are rate-limited per network and site-wide. `dryRun` renders the email and touches nothing. */
 
 // @ts-ignore
 const env = (name: string) => Deno.env.get(name) ?? "";
@@ -85,7 +63,7 @@ const LOCAL_PART =
 const DOMAIN_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const TOP_LEVEL = /^(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/;
 
-/** The address as it will be stored and mailed, or null if it isn't one. */
+/* The address as it will be stored and mailed, or null if it isn't one. */
 export function normalizeAddress(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const address = value.trim().toLowerCase();
@@ -101,11 +79,7 @@ export function normalizeAddress(value: unknown): string | null {
   return address;
 }
 
-/**
- * The inbox an address delivers to. A +tag lands in the same inbox nearly
- * everywhere, and Gmail ignores dots, so each of those is the same reader
- * asking twice.
- */
+/* +tags and Gmail dots reach the same inbox, so they map to one key. */
 export function mailboxKey(address: string): string {
   const at = address.lastIndexOf("@");
   let local = address.slice(0, at).split("+")[0];
@@ -129,13 +103,8 @@ async function lookUp(name: string, type: string) {
   return (await response.json()) as { Status: number; Answer?: DnsAnswer[] };
 }
 
-/**
- * Whether the domain can take mail at all, so a typo like gmail.con is caught
- * here instead of bouncing off Resend and counting against the domain the
- * track sends from. Mail goes to the MX hosts, or to the domain itself when
- * there are none; a domain with neither, or a null MX, takes nothing. When
- * DNS cannot be asked, the address is let through.
- */
+/* Catches typo domains like gmail.con before they bounce and hurt the sending domain.
+   If DNS can't be asked, the address is let through. */
 async function takesMail(domain: string): Promise<boolean> {
   try {
     const mx = await lookUp(domain, "MX");
@@ -159,7 +128,7 @@ async function takesMail(domain: string): Promise<boolean> {
   }
 }
 
-/** The network a request came from: the address for IPv4, the /64 for IPv6. */
+/* The network a request came from: the address for IPv4, the /64 for IPv6. */
 function networkOf(req: Request): string {
   const ip =
     req.headers.get("cf-connecting-ip") ||
@@ -179,7 +148,7 @@ function networkOf(req: Request): string {
   return `${groups.slice(0, 4).join(":")}::/64`;
 }
 
-/** Keyed, so the stored value cannot be walked back to an address. */
+/* Keyed hash, so the stored value can't be traced back to an address. */
 async function hashNetwork(network: string): Promise<string> {
   const key = await crypto.subtle.importKey(
     "raw",
@@ -203,17 +172,13 @@ const unsubscribePage = (token: string) =>
 const unsubscribeOneClick = (token: string) =>
   `${SUPABASE_URL}/functions/v1/email-unsubscribe?token=${encodeURIComponent(token)}`;
 
-/**
- * A single-use code for the account, or for the address when there is no
- * account yet.
- */
+/* A single-use code for the account, or for the address when there is no account yet. */
 async function mintOffer(
   email: string,
   userId: string | null,
 ): Promise<Offer & { id: string }> {
   const expiresAt = new Date(Date.now() + OFFER_LIFETIME_MS);
-  // A collision on the unique code is a one-in-a-billion draw; one more try
-  // covers it.
+  // A clash on the unique code is a one-in-a-billion draw; one more try covers it.
   for (let tries = 0; tries < 2; tries += 1) {
     const code = newPromoCode();
     const { data, error } = await db
@@ -254,8 +219,7 @@ serve(async (req: Request) => {
     );
   }
 
-  // The form carries a field people never see. Whatever filled it in is not a
-  // person, and is told it worked so there is nothing for it to learn.
+  // Honeypot field: a bot filled it in. Say it worked so it learns nothing.
   if (typeof body.pit_crew === "string" && body.pit_crew.trim()) {
     return json({ status: "sent" });
   }
@@ -377,8 +341,7 @@ serve(async (req: Request) => {
       return json({ status: "sent" });
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : String(cause);
-      // Once the email has gone, the code in it has to keep working, so a
-      // failure stamping the log is reported without taking the code back.
+      // Once mailed, the code must keep working, so a log failure is reported without withdrawing it.
       if (delivered) {
         console.error(
           "email-offer: send %s went out but was not stamped: %s",
@@ -388,8 +351,7 @@ serve(async (req: Request) => {
         return json({ status: "sent" });
       }
       console.error("email-offer: send %s failed: %s", held.id, message);
-      // A code nobody was told about is withdrawn, so the retry mints a fresh
-      // one rather than leaving a live code no inbox holds.
+      // A code nobody received is withdrawn, so the retry mints a fresh one.
       if (offer) await db.from("promo_codes").delete().eq("id", offer.id);
       await db
         .from("email_log")

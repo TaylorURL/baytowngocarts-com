@@ -3,18 +3,15 @@ import {
   CLOSED_DAYS_NOTE,
   CONTACT_INFO,
   HOLIDAY_HOURS_NOTE,
-} from "../../lib/content/business.js";
-import { NOVEMBER_PROMO, hoursToPrint } from "../../lib/content/november.js";
-import useNovemberPromo from "../../hooks/useNovemberPromo.js";
+} from "../../constants/business/BusinessConstants.js";
+import {
+  NOVEMBER_PROMO,
+  hoursToPrint,
+} from "../../constants/promos/NovemberPromoConstants.js";
+import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";
 
-/**
- * The map, with its box held while the embed loads.
- *
- * A third-party frame measures its container on mount and paints a frame or
- * two later. The reserved box and the placeholder inside it mean the section
- * below does not move once the map arrives.
- */
+/* The reserved box keeps the section below from moving when the map embed arrives. */
 const MapPanel = () => {
   const [loaded, setLoaded] = useState(false);
   return (
@@ -57,8 +54,7 @@ const ContactRow = ({ icon, label, children }) => (
 );
 
 const LocationsSection = () => {
-  /* One list, with November's extra night appended while it runs, rather than
-     a second hard-written copy of the week that can fall out of step. */
+  /* One list with November's extra night appended, so there is no second copy of the week to drift. */
   const novemberOn = useNovemberPromo();
   return (
     <div className="space-y-6">

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Renderer, Camera, Geometry, Program, Mesh } from "ogl";
-import { sparkPalette } from "../../lib/tokens.js";
-import useFrameLoop from "../../hooks/useFrameLoop.js";
-import { drawsInSoftware } from "../../lib/software-renderer.js";
+import { sparkPalette } from "../../utils/theme/TokenUtility.js";
+import useFrameLoop from "../../hooks/motion/useFrameLoop.js";
+import { drawsInSoftware } from "../../services/rendering/SoftwareRendererService.js";
 
 const STILL = "(prefers-reduced-motion: reduce)";
 
@@ -86,31 +86,8 @@ const fragment = /* glsl */ `
   }
 `;
 
-/**
- * A drifting field of points behind a section, drawn with WebGL.
- *
- * The shaders above are this component's own source, so a change to the drift
- * or the point shape is an edit here.
- *
- * The canvas fills its container and is decorative: it carries no information,
- * it is not in the tab order, and on a machine without WebGL the effect is
- * skipped and the section renders without it. A caller therefore does not need
- * a fallback, but it does need to give the container a size, since the canvas
- * measures its parent rather than declaring a height of its own.
- *
- * @param {number} particleCount - points in the field
- * @param {number} particleSpread - how far from centre they scatter
- * @param {number} speed - drift rate; the shader's time multiplier
- * @param {string[]} [particleColors] - hex colours to sample from; the spark tokens if absent
- * @param {boolean} moveParticlesOnHover - whether the field follows the pointer
- * @param {number} particleHoverFactor - how far it follows
- * @param {boolean} alphaParticles - soft-edged points rather than round ones
- * @param {number} particleBaseSize - point size before randomness
- * @param {number} sizeRandomness - 0 for uniform points, 1 for a wide spread
- * @param {number} cameraDistance - distance from the field, which sets its depth
- * @param {boolean} disableRotation - hold the field still instead of turning it
- * @param {number} pixelRatio - device pixel ratio to render at; 1 keeps it cheap
- */
+/* Decorative WebGL particles; skipped without WebGL. The caller must size the container:
+   the canvas measures its parent. */
 const Particles = ({
   particleCount = 200,
   particleSpread = 10,
@@ -129,18 +106,11 @@ const Particles = ({
   const containerRef = useRef(null);
   const mouseRef = useRef({ x: 0, y: 0 });
   const onScreen = useFrameLoop(containerRef);
-  /*
-   * Whether the field is on screen decides whether the loop runs, and nothing
-   * more. It is read through a ref so that scrolling past the section starts
-   * and stops the drawing of a field that is already set up, rather than
-   * building a second one: a browser lends a page a small, fixed number of
-   * drawing contexts, and a field rebuilt on every scroll spends them all.
-   */
+  /* Visibility only starts and stops the loop. Rebuilding on scroll would use up the browser's few WebGL contexts. */
   const onScreenRef = useRef(onScreen);
   onScreenRef.current = onScreen;
   const fieldRef = useRef(null);
-  /* A context the browser took back and then offered again is a field worth
-     building a second time, and the only thing that asks for one. */
+  /* Bumped when a lost context is restored, to build the field again. */
   const [generation, setGeneration] = useState(0);
 
   useEffect(() => {
@@ -155,8 +125,7 @@ const Particles = ({
         alpha: true,
       });
     } catch {
-      // WebGL unavailable (no GPU, GPU disabled, context limit reached).
-      // Particles are decorative, so the page works fine without them.
+      // No WebGL: the particles are decorative, so the page works without them.
       return;
     }
     const gl = renderer.gl;
@@ -172,16 +141,8 @@ const Particles = ({
       frame = undefined;
     };
 
-    /*
-     * A context the browser has taken back - a phone short of memory, a tab
-     * sent to the background, one page asking for more contexts than the
-     * browser lends - answers every question about a shader with null and
-     * every draw with nothing. Drawing into one is the whole of this fault:
-     * the library reports the null, prints both shaders after it, and the
-     * frame after that throws. So the field lets go of the context at the
-     * first sign of that and leaves an empty transparent canvas, which is a
-     * decoration nobody can tell is missing.
-     */
+    /* A lost context returns null for everything and the next frame throws,
+       so the field lets go at the first sign and leaves a blank canvas. */
     const retire = () => {
       live = false;
       stop();
@@ -189,7 +150,7 @@ const Particles = ({
     };
 
     const onLost = (event) => {
-      // Asking for it back: a browser only offers a restore to a page that does.
+      // A browser only offers a restore to a page that asks for one.
       event.preventDefault();
       retire();
     };
@@ -231,10 +192,7 @@ const Particles = ({
       if (container.contains(gl.canvas)) {
         container.removeChild(gl.canvas);
       }
-      /* Handing the context back as the field goes away, rather than waiting
-         for the collector to notice, is what keeps a page's count of them
-         under the browser's limit. Past that limit a browser takes the oldest
-         context from whoever still holds it. */
+      /* Release the context now, not at garbage collection, to stay under the browser's limit. */
       const release = gl.getExtension("WEBGL_lose_context");
       if (release && !gl.isContextLost()) release.loseContext();
     };
@@ -272,9 +230,7 @@ const Particles = ({
       color: { size: 3, data: colors },
     });
 
-    /* A context handed over already dead compiles nothing, so asking it to
-       is what prints both shaders and a null to the console. Nothing is
-       asked of it. */
+    /* A dead context compiles nothing and logs both shaders, so it is not asked to. */
     if (gl.isContextLost()) {
       retire();
       return teardown;
@@ -294,9 +250,7 @@ const Particles = ({
       depthTest: false,
     });
 
-    /* A program that did not link has no uniform locations to set, and the
-       first draw that reaches for them throws. There is no field to draw
-       either way, so the layer stays empty and the page carries on. */
+    /* An unlinked program has no uniforms and the first draw would throw. */
     if (
       gl.isContextLost() ||
       !gl.getProgramParameter(program.program, gl.LINK_STATUS)
@@ -342,19 +296,11 @@ const Particles = ({
         particles.rotation.z += 0.01 * speed;
       }
 
-      /* The next frame is asked for after this one drew, never before it, so
-         a draw that fails for a reason nothing here anticipated is reported
-         once and the loop ends there instead of repeating it every frame for
-         the rest of the visit. */
+      /* Asked after a successful draw, so an unexpected failure is reported once, not every frame. */
       if (draw()) frame = requestAnimationFrame(update);
     };
 
-    /*
-     * A field nobody can see, a field a reader asked to hold still, and a
-     * field a machine with no GPU would have to draw in software are all
-     * drawn once and left. The layer looks the way it did and costs nothing
-     * for the rest of the visit.
-     */
+    /* Off-screen, reduced-motion and software-rendered fields are drawn once and left still. */
     const animates = !software && !window.matchMedia(STILL).matches;
 
     fieldRef.current = {
@@ -391,8 +337,6 @@ const Particles = ({
     generation,
   ]);
 
-  /* Scrolling the section out of view, or sending the tab to the background,
-     stops the loop on the field that is already there. */
   useEffect(() => {
     const field = fieldRef.current;
     if (!field) return;

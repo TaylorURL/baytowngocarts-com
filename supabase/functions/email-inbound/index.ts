@@ -1,26 +1,8 @@
 // @ts-ignore
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
-/*
- * Passes mail written to any baytowngokarts.com address on to the track's Gmail.
- *
- * The domain's MX points at Resend, which posts every message it receives here
- * as an `email.received` event. The event carries only who and what; the body
- * and the files are fetched by id, then sent on to EMAIL_FORWARD_TO with the
- * writer on Reply-To, so pressing Reply in Gmail answers the customer
- * directly.
- *
- * A send that fails answers 502, which is what makes Resend deliver the event
- * again. The forward is sent under an Idempotency-Key made from the received
- * message's id, so a repeat delivery of one that did go out sends nothing new.
- *
- * Mail from the domain's own addresses is not passed on. Anything the site
- * sends that comes back here would otherwise go round forever.
- *
- * Reads EMAIL_INBOUND_WEBHOOK_SECRET (the webhook's whsec_ signing secret),
- * RESEND_INBOUND_API_KEY (a full-access key: a sending-only one cannot read a
- * received message), EMAIL_FORWARD_TO and EMAIL_FROM.
- */
+/* Forwards mail for the domain (Resend's email.received events) to EMAIL_FORWARD_TO, sender on Reply-To; 502 makes Resend retry.
+   Skips the domain's own mail so nothing loops. RESEND_INBOUND_API_KEY must be full-access to read received mail. */
 
 // @ts-ignore
 const env = (name: string) => Deno.env.get(name) ?? "";
@@ -65,10 +47,8 @@ function same(a: string, b: string): boolean {
   return diff === 0;
 }
 
-/**
- * Resend signs through Svix: `id.timestamp.body` under the base64 secret after
- * `whsec_`, with one or more `v1,<signature>` candidates on the header.
- */
+/* Resend signs through Svix: `id.timestamp.body` under the base64 secret after `whsec_`,
+   with one or more `v1,<signature>` candidates on the header. */
 async function signedByResend(req: Request, body: string): Promise<boolean> {
   const id = req.headers.get("svix-id");
   const stamp = req.headers.get("svix-timestamp");
@@ -119,13 +99,11 @@ async function resend(path: string, init: RequestInit = {}) {
   }
 }
 
-/** The bare address out of `Name <address>` or an address alone. */
 function addressOf(value: unknown): string {
   const text = String(value ?? "").trim();
   return (text.match(/<([^>]+)>/)?.[1] ?? text).trim().toLowerCase();
 }
 
-/** The display name out of `Name <address>`, or "". */
 function nameOf(value: unknown): string {
   const match = String(value ?? "").match(/^\s*"?([^"<]*?)"?\s*</);
   return match ? match[1].trim() : "";
@@ -181,8 +159,7 @@ serve(async (req: Request) => {
     ...((data.cc as string[]) ?? []),
     ...((data.received_for as string[]) ?? []),
   ].map(addressOf);
-  // The webhook is the Resend account's, so mail for its other domains
-  // arrives here too and is none of this function's business.
+  // The webhook covers the whole Resend account, so mail for other domains arrives too.
   const ours = reached.find((address) => address.endsWith(`@${DOMAIN}`));
   if (!ours) return json({ ignored: "not addressed to the domain" });
 
@@ -206,8 +183,7 @@ serve(async (req: Request) => {
     const html = typeof full.html === "string" ? full.html : "";
     const headerFrom = full.headers?.from ?? full.headers?.From;
     const writer = nameOf(headerFrom) || nameOf(data.from) || sender;
-    // Where the writer asked for answers to go somewhere else, Reply goes
-    // there, the same as it would have in their own client.
+    // Honour the writer's own Reply-To, as their mail client would.
     const answerTo =
       (Array.isArray(full.reply_to)
         ? full.reply_to.map(addressOf).find(Boolean)

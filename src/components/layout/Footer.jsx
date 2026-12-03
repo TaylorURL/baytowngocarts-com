@@ -1,22 +1,18 @@
 import { Link } from "react-router-dom";
-import { NAV_ITEMS } from "../../lib/content/navigation.js";
+import { NAV_ITEMS } from "../../constants/navigation/NavigationConstants.js";
 import {
   CLOSED_DAYS_NOTE,
   CONTACT_INFO,
   HOLIDAY_HOURS_NOTE,
   SOCIAL_URLS,
-} from "../../lib/content/business.js";
-import { NOVEMBER_PROMO, hoursToPrint } from "../../lib/content/november.js";
-import useNovemberPromo from "../../hooks/useNovemberPromo.js";
+} from "../../constants/business/BusinessConstants.js";
+import {
+  NOVEMBER_PROMO,
+  hoursToPrint,
+} from "../../constants/promos/NovemberPromoConstants.js";
+import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";
 import Wordmark from "./Wordmark.jsx";
-
-/*
- * One band, anchored by the wordmark. What a visitor comes to a venue's
- * footer for - where it is, what to call, and which days it opens - sits
- * beside the mast on one line, and the destinations run under it as a rule
- * rather than as a column of categories.
- */
 
 const SOCIAL_LINKS = [
   { label: "Facebook", href: SOCIAL_URLS.facebook, icon: "facebook" },
@@ -49,16 +45,11 @@ const Fact = ({ icon, label, children }) => (
 );
 
 const Footer = ({ children }) => {
-  /* Baked in at build. Reading the browser's clock at render time leaves the
-     prerendered document and the render that attaches to it disagreeing across
-     a New Year rollover and on a device set to the wrong time zone, and the
-     two disagreeing is what throws hydration on that first paint. */
+  /* Set at build: the browser's clock can disagree with the prerendered year and break hydration. */
   const currentYear = __BUILD_YEAR__;
   const novemberOn = useNovemberPromo();
   return (
-    /* Chrome pinned to the viewport's bottom edge publishes the height it
-       covers as --docked-reserve, and the footer carries it, so the reserved
-       space is footer ground rather than a strip of the body's. */
+    /* Carries --docked-reserve, the height of chrome docked to the bottom edge, so that space is footer ground. */
     <footer
       className="relative bg-asphalt-900 text-chalk"
       style={{ paddingBottom: "var(--docked-reserve, 0px)" }}

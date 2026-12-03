@@ -3,22 +3,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 // @ts-ignore
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-/*
- * Two callers turn an email's token into an unsubscribe.
- *
- * A mail client's one-click button posts to the List-Unsubscribe URL with the
- * token on the query string and `List-Unsubscribe=One-Click` as a form body.
- * The site's /unsubscribe page posts the token as JSON once the reader presses
- * the button. Either way the token is the whole credential: it is a random
- * uuid, one per account or per address that signed up for the offer, and it
- * can only ever switch emails off.
- *
- * An account and a sign-up with the same address are one reader, so leaving
- * either list leaves both.
- *
- * A GET only redirects to that page. Mail scanners follow links on their own,
- * and a link that unsubscribed on GET would unsubscribe people nobody asked.
- */
+/* Unsubscribes by token (from the one-click header or the /unsubscribe page); leaving either list leaves both.
+   A GET only redirects, because mail scanners follow links. */
 
 const SITE_URL = "https://baytowngokarts.com";
 const TOKEN_PATTERN =
@@ -60,7 +46,6 @@ async function unsubscribeAccount(userId: string) {
   if (error) throw error;
 }
 
-/** Signed up for the offer, by the row itself or the account it is linked to. */
 async function unsubscribeSignups(column: "id" | "user_id", value: string) {
   const now = new Date().toISOString();
   const { error } = await supabaseClient

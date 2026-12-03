@@ -1,14 +1,7 @@
 import { Link } from "react-router-dom";
 
-/*
- * One button, rendered as whatever it actually is.
- *
- * A button that navigates is a link, so `to` renders a router link and `href`
- * an anchor, both carrying the button's own classes. Wrapping a <button> in a
- * link instead leaves the anchor collapsed to its text line while the button
- * inside it paints the box, so the thing a thumb is aiming at measures two
- * lines high whatever padding the button carries.
- */
+/* `to` renders a router link and `href` an anchor. Never wrap a <button> in a link:
+   the anchor collapses to one text line and the tap target is wrong. */
 
 const BASE =
   "font-display tracking-speedway rounded-md button-hover inline-flex items-center justify-center gap-2 select-none";

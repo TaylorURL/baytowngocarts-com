@@ -2,15 +2,7 @@ import { Skeleton, SkeletonRegion } from "../ui/Skeleton.jsx";
 import TrackDivider from "../decor/TrackDivider.jsx";
 import TurfFringe from "../decor/TurfFringe.jsx";
 
-/*
- * Holds a route's shape while its chunk arrives.
- *
- * Every page opens the same way - pulled up under the bar, on a dark hero
- * carrying a badge, a heading and a line of description - so the placeholder is
- * that opening, on the boxes the content lands on. The ground, the stripe and
- * the divider are the real ones, and the block beneath keeps the container
- * rhythm the routes share, so the swap moves nothing already on screen.
- */
+/* Same shape as every page's opening hero, so nothing on screen moves when the chunk arrives. */
 const RouteFallback = () => (
   <SkeletonRegion label="Loading page" className="w-full -mt-20">
     <section className="relative bg-asphalt-900 overflow-hidden pt-32 pb-44 md:pb-56 min-h-[var(--hero-height)] flex items-center">

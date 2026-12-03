@@ -1,20 +1,11 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import ErrorBoundary from "../shell/ErrorBoundary.jsx";
-import { withBuildRefresh } from "../../lib/chunk-recovery.js";
+import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 
 const Animated = lazy(withBuildRefresh(() => import("./BlurTextMotion.jsx")));
 
-/*
- * Copy standing on screen at the moment this takes the paragraph over was
- * already painted. Blurring it back out to bring it in blanks a line the
- * reader is part-way through, so text that starts in view keeps its glyphs
- * and only text scrolled to afterwards animates.
- *
- * A paragraph that keeps its glyphs never runs a single frame of animation, so
- * the animation library is asked for only where it has something to do. The
- * hero's copy is on the first screen on every viewport the site is read on,
- * which leaves nothing on the home page's first load reaching for it.
- */
+/* Text already on screen keeps its glyphs; only text scrolled to later animates.
+   So the animation library loads only when there is something to animate. */
 const BlurText = (props) => {
   const { text = "", className = "", animateBy = "words" } = props;
   const [animates, setAnimates] = useState(false);
@@ -40,10 +31,7 @@ const BlurText = (props) => {
 
   if (!animates) return held;
 
-  /* The paragraph is already written into the document, so a chunk that never
-     arrives costs the reader an animation rather than the page. Without the
-     boundary the rejection React raises out of the lazy element travels to the
-     one around the app and replaces everything. */
+  /* If the chunk fails, the text stays as written instead of the app-wide error screen. */
   return (
     <ErrorBoundary fallback={held}>
       <Suspense fallback={held}>

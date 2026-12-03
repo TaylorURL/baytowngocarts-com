@@ -1,12 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/**
- * Pulls its child toward the pointer while the pointer is near it.
- *
- * The offset is written straight onto the node's style. A pointer position
- * changes on every mouse event, and routing that through state would re-render
- * this subtree dozens of times a second.
- */
+/* The offset is written to the node's style, not state, to avoid dozens of renders a second. */
 const Magnet = ({
   children,
   padding = 100,

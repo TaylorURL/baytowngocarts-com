@@ -1,7 +1,7 @@
 import { useRef } from "react";
 // eslint-disable-next-line no-unused-vars -- `motion` used as a JSX namespace (<motion.div>)
 import { motion, useMotionValue, useSpring } from "motion/react";
-import { photoSize, srcSet } from "../../lib/images.js";
+import { photoSize, srcSet } from "../../utils/images/ImageUtility.js";
 
 const springValues = {
   damping: 30,
@@ -38,8 +38,7 @@ export default function TiltedCard({
     mass: 1,
   });
 
-  // Pointer velocity changes on every mouse event, so a ref holds it and the
-  // card renders once.
+  // Kept in a ref, so pointer moves don't re-render.
   const lastY = useRef(0);
 
   function handleMouse(e) {

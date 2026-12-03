@@ -1,15 +1,9 @@
-import { CONTACT_INFO } from "../../lib/content/business.js";
-import { NOVEMBER_PROMO } from "../../lib/content/november.js";
-import useNovemberPromo from "../../hooks/useNovemberPromo.js";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js";
+import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";
 
-/*
- * The rail above the bar. It carries what a visitor needs from the venue
- * rather than from the site - the number, where the track is, and which days
- * it opens - so the bar underneath holds destinations, the cart and the
- * account and nothing else. It only renders where there is room for it; below
- * lg the same three facts are in the drawer and the hero.
- */
+/* Shown from lg up; below that the same facts are in the drawer and the hero. */
 
 const UtilityStrip = () => {
   const novemberOn = useNovemberPromo();
