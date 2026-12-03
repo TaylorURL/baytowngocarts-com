@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAdmin } from "../hooks/useAdmin";
+import { useAdmin } from "../hooks/auth/useAdmin";
 import { supabaseClient } from "../services/supabase/SupabaseService";
 import {
   formatCents,

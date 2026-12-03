@@ -3,7 +3,7 @@ import TrackDivider from "../components/decor/TrackDivider.jsx";
 import TurfFringe from "../components/decor/TurfFringe.jsx";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { useAdmin } from "../hooks/useAdmin";
+import { useAdmin } from "../hooks/auth/useAdmin";
 import { supabaseClient } from "../services/supabase/SupabaseService";
 import {
   formatLongDateTime,

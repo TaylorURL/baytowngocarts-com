@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
-import { useAdmin } from "../../hooks/useAdmin";
+import { useAdmin } from "../../hooks/auth/useAdmin";
 import { useCart } from "../../hooks/useCart";
 import { NAV_ITEMS } from "../../constants/navigation/NavigationConstants.js";
 import Icon from "../ui/Icon.jsx";
