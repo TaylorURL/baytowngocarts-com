@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { withBuildRefresh } from "../../lib/chunk-recovery.js";
+import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 
 /*
  * One route table, read by three things: the client router, the build-time

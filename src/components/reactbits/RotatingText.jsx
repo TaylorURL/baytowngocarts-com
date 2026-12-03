@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, forwardRef, lazy, useEffect, useState } from "react";
-import { withBuildRefresh } from "../../lib/chunk-recovery.js";
+import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 import { whenStill } from "../../lib/idle.js";
 
 const Rotation = lazy(

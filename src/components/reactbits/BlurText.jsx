@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import ErrorBoundary from "../shell/ErrorBoundary.jsx";
-import { withBuildRefresh } from "../../lib/chunk-recovery.js";
+import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 
 const Animated = lazy(withBuildRefresh(() => import("./BlurTextMotion.jsx")));
 

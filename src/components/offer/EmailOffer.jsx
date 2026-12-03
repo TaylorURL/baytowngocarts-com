@@ -8,7 +8,7 @@ import {
 } from "react";
 import { useLocation } from "react-router-dom";
 import ErrorBoundary from "../shell/ErrorBoundary.jsx";
-import { withBuildRefresh } from "../../lib/chunk-recovery.js";
+import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 import { whenSettled } from "../../lib/idle.js";
 import { hasStoredSession } from "../../lib/supabase.js";
 import { useCart } from "../../hooks/useCart.js";
