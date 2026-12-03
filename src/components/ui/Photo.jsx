@@ -4,7 +4,7 @@ import {
   PHOTO_ATTEMPTS,
   announceRecovered,
   retrySrcSet,
-} from "../../lib/photoRecovery.js";
+} from "../../services/images/PhotoRecoveryService.js";
 
 /*
  * A photograph with somewhere to go when its file does not arrive.

@@ -31,7 +31,7 @@ import {
   PHOTO_ATTEMPTS as FRAME_ATTEMPTS,
   announceRecovered,
   retrySrcSet,
-} from "../../lib/photoRecovery.js";
+} from "../../services/images/PhotoRecoveryService.js";
 
 const HeroSection = () => {
   /* The pill is the first hours claim on the page, so it reads the exception
