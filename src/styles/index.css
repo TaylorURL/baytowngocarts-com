@@ -4,8 +4,7 @@
 
 html {
   scroll-behavior: smooth;
-  /* clip rather than hidden: hidden turns the element into a scroll container
-     and breaks the fixed header and every sticky panel inside it. */
+  /* clip, not hidden: hidden makes a scroll container and breaks the fixed header and sticky panels. */
   overflow-x: clip;
   scroll-padding-top: var(--header-height);
 }
@@ -35,12 +34,10 @@ body {
   h6 {
     font-family: "Bebas Neue", "Bebas Neue Fallback", system-ui, sans-serif;
     letter-spacing: 0.02em;
-    /* Balance stops a headline stranding its last word on a line of its own;
-       the wrap rules keep a long compound inside the viewport. */
     text-wrap: balance;
     overflow-wrap: anywhere;
     min-width: 0;
-    /* All-caps has no descenders, so a line-height under 1 collides. */
+    /* All caps have no descenders, so a line-height under 1 still doesn't collide. */
     line-height: 1.02;
   }
 
@@ -52,20 +49,13 @@ body {
     text-wrap: pretty;
   }
 
-  /* An anchor jump lands underneath a fixed header unless the target reserves
-     the header's height above itself. */
+  /* Keeps an anchor's target from landing under the fixed header. */
   :target {
     scroll-margin-top: calc(var(--header-height) + 1rem);
   }
 
-  /*
-   * The affordance baseline.
-   *
-   * Cursor, tap behaviour, focus ring, press and disabled describe "this
-   * responds to a pointer" rather than anything a single control decides for
-   * itself. Keeping them here means a control added later inherits them, and
-   * the utilities layer still wins wherever a component has its own answer.
-   */
+  /* Default cursor, focus ring, press and disabled styles for anything clickable, so new controls get them.
+     Utilities still win where a component sets its own. */
   a,
   button,
   summary,
@@ -108,8 +98,6 @@ body {
       transform var(--dur-fast) var(--ease-snap);
   }
 
-  /* The pointer needs to know a thing is live before it commits. Anything that
-     paints its own hover overrides this from the utilities layer. */
   a:not([class*="hover"]):hover,
   button:not([class*="hover"]):hover,
   summary:not([class*="hover"]):hover,
@@ -124,8 +112,6 @@ body {
     opacity: 0.88;
   }
 
-  /* The press. Short enough to read as the click itself rather than as an
-     animation that happens after it. */
   a:active,
   button:active,
   summary:active,
@@ -152,8 +138,6 @@ body {
     border-radius: var(--radius-sm);
   }
 
-  /* A control that looks pressable and does nothing gets blamed on the reader,
-     so a disabled one stops looking pressable. */
   button:disabled,
   input:disabled,
   select:disabled,
@@ -176,12 +160,8 @@ body {
     transform: none;
   }
 
-  /* Fields take a surface of their own. Against the page ground a bordered box
-     reads as a label rather than as somewhere to type. */
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select {
-    /* One control height, shared with the buttons beside these fields, and
-       already at the touch-target floor. */
     min-height: var(--control-height);
   }
 
@@ -191,11 +171,10 @@ body {
     background-color: var(--field-bg);
     border-color: var(--field-border);
     color: var(--fg-default);
-    /* The focus ring is an outline reserved at rest, so no border width
-       changes between states and nothing shifts on focus. */
+    /* The focus ring is an outline reserved at rest, so nothing shifts on focus. */
     outline: 2px solid transparent;
     outline-offset: 1px;
-    /* iOS zooms the page on a field under 16px. */
+    /* iOS zooms the page on fields under 16px. */
     font-size: 1rem;
   }
 
@@ -216,14 +195,12 @@ body {
   select[aria-invalid="true"],
   textarea[aria-invalid="true"] {
     border-color: var(--accent-primary);
-    /* The ring carries the state alongside the colour, so red is not the only
-       thing saying the field is wrong. */
+    /* The ring shows the error as well as the colour, so red isn't the only signal. */
     outline: 3px solid var(--field-invalid-ring);
     outline-offset: 0;
   }
 
-  /* OS select chrome ignores every token, so it goes and the caret is drawn
-     from the palette instead. */
+  /* The OS select arrow ignores our colours, so it is hidden and redrawn from the palette. */
   select {
     appearance: none;
     -webkit-appearance: none;
@@ -240,8 +217,7 @@ body {
     padding-right: 2.25rem;
   }
 
-  /* Autofill repaints the field in the browser's own yellow unless the fill is
-     pushed behind an inset shadow of the field's colour. */
+  /* Hides the browser's yellow autofill behind an inset shadow in the field's colour. */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
@@ -271,20 +247,8 @@ main {
 }
 
 @layer components {
-  /*
-   * A heading that is prose rather than signage.
-   *
-   * Every h1-h6 takes the display face above, which is right for a headline
-   * cut into a page and wrong for a heading somebody has to read a sentence
-   * of: the face is caps-only, and capitals strip out the word shapes a
-   * reader scans by. A question on the FAQ is the case in point - it is a
-   * sentence with a question mark, and it belongs to the text face at the
-   * text face's tracking and leading.
-   *
-   * It is a class rather than four utilities at each call site because the
-   * opt-out is one decision, and a heading that half-opts-out - text face,
-   * display tracking - reads worse than either.
-   */
+  /* For headings that are sentences, like FAQ questions: the display face is all caps and hard to read in sentences.
+     One class, because mixing the text face with display spacing reads worse than either. */
   .heading-prose {
     font-family:
       Barlow,
@@ -298,13 +262,8 @@ main {
     text-wrap: pretty;
   }
 
-  /*
-   * Sections arrive as they are scrolled to. The hidden state is behind
-   * `js-reveal`, which utils/motion/RevealUtility.js sets once it is able to reveal them, so a
-   * page whose scripts do not run shows its content rather than a blank
-   * column. `data-aos-shown` marks a section the document had already painted,
-   * which is held at full opacity rather than hidden and faded back in.
-   */
+  /* Hidden only under `js-reveal`, which utils/motion/RevealUtility.js sets, so without script everything shows.
+     `data-aos-shown` marks sections already on screen, which stay visible. */
   .js-reveal [data-aos="fade"] {
     opacity: 0;
     transition: opacity var(--dur-reveal) var(--ease-snap);
@@ -315,12 +274,7 @@ main {
     opacity: 1;
   }
 
-  /*
-   * The hero is the first screen on every viewport the site is read on, so it
-   * is settled here rather than marked in script. Whatever order the boot runs
-   * in, and whichever nodes a render hands back, the part of the page in front
-   * of the reader is never taken away to be faded back in.
-   */
+  /* The hero is always on the first screen, so it is never hidden, whatever order the script runs in. */
   .js-reveal [data-hero] [data-aos="fade"] {
     opacity: 1;
     transition: none;
@@ -338,7 +292,7 @@ main {
     animation-delay: 100ms;
   }
 
-  /* Gated behind (hover: hover) so touch devices never stick in the lifted state. */
+  /* Only with (hover: hover), so touch devices never stick in the lifted state. */
   .hover-lift {
     transition:
       transform var(--dur-slow) var(--ease-snap),
@@ -366,14 +320,8 @@ main {
     min-width: 44px;
   }
 
-  /*
-   * A section below the fold costs style and layout at load whether or not
-   * anybody scrolls to it. `auto` lets the browser skip that work until the
-   * section is approached, and remembers the height it last laid out at, so
-   * the scrollbar settles after the first pass rather than jumping as each
-   * section is reached. The placeholder height only stands in before that
-   * first pass.
-   */
+  /* `auto` skips layout for sections nobody has reached and remembers their real height afterwards.
+     The placeholder height only applies before the first pass. */
   .section-defer {
     content-visibility: auto;
     contain-intrinsic-size: auto 720px;
@@ -391,7 +339,7 @@ main {
     }
   }
 
-  /* Three stacked shadows — one is not enough over busy photography. */
+  /* Three shadows: one isn't enough over busy photos. */
   .hero-text-shadow {
     text-shadow:
       2px 2px 12px var(--ink-veil-strong),
@@ -399,12 +347,8 @@ main {
       4px 4px 18px var(--ink-veil-soft);
   }
 
-  /* On a machine that draws in software (the probe in the shell's head sets
-     the attribute) the page paints flat. Every gradient, shadow, blur and
-     blend is a separate shader a software rasteriser has to build before it
-     can draw the first frame, and together they held that frame for seconds;
-     the colours and the type are what remain. A machine with a GPU never
-     matches this and sees the page as designed. */
+  /* On software rendering (set by the head probe) the page paints flat: each gradient, shadow and blur
+     costs a shader that held the first frame for seconds. GPUs never match this. */
   html[data-gpu="software"] *,
   html[data-gpu="software"] *::before,
   html[data-gpu="software"] *::after {
@@ -417,10 +361,7 @@ main {
     mix-blend-mode: normal !important;
   }
 
-  /* A layer stripped of everything it draws is still a layer: five full-bleed
-     boxes stacked over the first screen, each one composited before the frame
-     can be shown, and together they held that frame for a second. The block
-     above takes away what they draw; this takes away the carrying of them. */
+  /* Removes the hero's empty overlay layers too; compositing them alone held the first frame for a second. */
   html[data-gpu="software"] .hero-overlay {
     display: none;
   }
@@ -445,7 +386,7 @@ main {
       );
   }
 
-  /* Keep the contrast low. As a foreground pattern it overwhelms everything. */
+  /* Keep the contrast low; as a foreground pattern it overwhelms everything. */
   .checker-overlay {
     background-image:
       linear-gradient(45deg, var(--color-black) 25%, transparent 25%),
@@ -476,7 +417,6 @@ main {
     );
   }
 
-  /* Tabular figures so price and stat columns line up. */
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
@@ -502,9 +442,7 @@ main {
   }
 }
 
-/* A toast arrives on the frame it is inserted. Run as a keyframe rather than
-   as a transition off a mounted state, which has no start value to move from
-   until a frame later. */
+/* A keyframe, not a transition, so the toast animates on the frame it is inserted. */
 @keyframes toastIn {
   from {
     opacity: 0;
@@ -520,7 +458,6 @@ main {
   animation: toastIn var(--dur-base) var(--ease-snap) both;
 }
 
-/* The placeholder holds a box while its content is still on the way. */
 @keyframes placeholderPulse {
   0%,
   100% {
@@ -542,9 +479,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* The placeholder still reads as pending; it just stops moving. It leads the
-     block because a blanket duration override leaves a looping placeholder
-     restarting rather than still. */
+  /* Listed first: a blanket duration override would leave a looping placeholder restarting, not still. */
   .placeholder-pulse,
   .animate-pulse {
     animation: none !important;

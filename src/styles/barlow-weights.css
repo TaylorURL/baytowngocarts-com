@@ -1,18 +1,5 @@
-/*
- * The Barlow weights nothing on the first screen sets.
- *
- * They are kept out of the bundled stylesheet, and so out of the faces the
- * build writes into every document, because a declared face is a file the
- * browser asks for the moment it lays out text that wants it. What wants
- * these is the utility rail, the footer and the cards below the fold, and
- * declaring them beside the rest put three files and 68 KB at the front of the
- * queue, on the same link the hero is still coming down. src/services/fonts/FontService.js asks
- * for this sheet once the page has arrived, which is the first moment the type
- * it sets is worth the bandwidth. Until then the family has one face declared,
- * weight 400, and every line here sets in it, darkened by the browser where it
- * asked for a bolder cut. The stand-in at the foot of fonts.css stands in for
- * a family with nothing loaded at all, and does not come up.
- */
+/* Barlow weights the first screen doesn't use, loaded by src/services/fonts/FontService.js after the page arrives.
+   Kept out of the main sheet so the browser doesn't fetch these 68 KB before the hero; until then text uses weight 400. */
 @font-face {
   font-family: "Barlow";
   font-style: normal;
