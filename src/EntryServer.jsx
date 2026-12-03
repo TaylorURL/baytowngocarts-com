@@ -6,7 +6,7 @@ import ErrorBoundary from "./components/shell/ErrorBoundary.jsx";
 import ScrollToTop from "./components/shell/ScrollToTop.jsx";
 import { ToastProvider } from "./components/shell/Toast.jsx";
 import { ALL_ROUTES } from "./constants/routes/RouteConstants.js";
-import { takeHead } from "./lib/seo/head-sink.js";
+import { takeHead } from "./utils/seo/HeadSinkUtility.js";
 
 /**
  * Renders one route to markup and head at build time.

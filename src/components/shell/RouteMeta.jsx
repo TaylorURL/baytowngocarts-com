@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { routeHead, tagSelector } from "../../lib/seo/head.js";
-import { recordHead } from "../../lib/seo/head-sink.js";
+import { recordHead } from "../../utils/seo/HeadSinkUtility.js";
 
 const MANAGED = "data-route-meta";
 
