@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../hooks/auth/useAuth";
-import { supabaseClient } from "../services/supabase/SupabaseService";
+import { useAuth } from "../../hooks/auth/useAuth";
+import { supabaseClient } from "../../services/supabase/SupabaseService";
 import {
   formatShortDateTime,
   formatCents,
-} from "../utils/format/FormatUtility.js";
-import { CONTACT_INFO } from "../constants/business/BusinessConstants.js";
-import Icon from "../components/ui/Icon.jsx";
-import PageHero from "../components/layout/PageHero.jsx";
-import StatusBadge from "../components/ui/StatusBadge.jsx";
+} from "../../utils/format/FormatUtility.js";
+import { CONTACT_INFO } from "../../constants/business/BusinessConstants.js";
+import Icon from "../../components/ui/Icon.jsx";
+import PageHero from "../../components/layout/PageHero.jsx";
+import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import {
   OrderCardSkeleton,
   Skeleton,
   SkeletonRegion,
-} from "../components/ui/Skeleton.jsx";
-import RouteMeta from "../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../utils/seo/SchemaUtility.js";
+} from "../../components/ui/Skeleton.jsx";
+import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Your Purchases | Speedway 146 Baytown",
@@ -212,7 +212,7 @@ const HelpInfoCards = () => (
   </div>
 );
 
-export default function PurchasesPage() {
+export default function PurchasesView() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

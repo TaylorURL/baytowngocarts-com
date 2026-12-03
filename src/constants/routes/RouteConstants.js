@@ -55,7 +55,10 @@ export const ROUTES = [
     prerender: "/terms",
     ...page(() => import("../../pages/TermsPage.jsx")),
   },
-  { path: "dashboard", ...page(() => import("../../pages/PurchasesPage.jsx")) },
+  {
+    path: "dashboard",
+    ...page(() => import("../../views/accounts/PurchasesView.jsx")),
+  },
   { path: "cart", ...page(() => import("../../views/checkout/CartView.jsx")) },
   {
     path: "purchase/:orderId",
