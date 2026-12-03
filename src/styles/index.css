@@ -300,7 +300,7 @@ main {
 
   /*
    * Sections arrive as they are scrolled to. The hidden state is behind
-   * `js-reveal`, which lib/reveal.js sets once it is able to reveal them, so a
+   * `js-reveal`, which utils/motion/RevealUtility.js sets once it is able to reveal them, so a
    * page whose scripts do not run shows its content rather than a blank
    * column. `data-aos-shown` marks a section the document had already painted,
    * which is held at full opacity rather than hidden and faded back in.
