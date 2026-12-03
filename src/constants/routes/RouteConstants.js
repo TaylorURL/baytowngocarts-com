@@ -38,7 +38,7 @@ export const ROUTES = [
   {
     path: "contact",
     prerender: "/contact",
-    ...page(() => import("../../pages/ContactPage.jsx")),
+    ...page(() => import("../../views/company/ContactView.jsx")),
   },
   {
     path: "faq",
