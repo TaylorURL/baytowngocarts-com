@@ -1,4 +1,4 @@
-import { BRAND } from "../../lib/content/brand.js";
+import { BRAND } from "../../constants/brand/BrandConstants.js";
 import {
   BUSINESS_HOURS,
   CONTACT_INFO,

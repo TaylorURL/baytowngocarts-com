@@ -1,4 +1,4 @@
-import { BRAND } from "../../lib/content/brand.js";
+import { BRAND } from "../../constants/brand/BrandConstants.js";
 import { photoSize, srcSet } from "../images/ImageUtility.js";
 import {
   SHARE_IMAGE,
