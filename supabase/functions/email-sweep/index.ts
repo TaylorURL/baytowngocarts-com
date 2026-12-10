@@ -17,6 +17,7 @@ import {
   type Offer,
 } from "../_shared/services/emails/MailTemplateService.ts";
 import {
+  MAX_ATTEMPTS,
   mailer,
   type OrderDue,
 } from "../_shared/services/emails/MailService.ts";
@@ -70,6 +71,9 @@ const PER_SWEEP: Record<"checkout" | "lifecycle", number> = {
 const ORDER_PER_SWEEP = 40;
 
 const SESSION_ID = /^cs_(live|test)_[A-Za-z0-9]+$/;
+
+// How far back a given-up email keeps the answer failed. Job Watch tickets three failed answers in a row.
+const GIVEN_UP_DAYS = 3;
 
 type Candidate = {
   user_id: string;
@@ -203,6 +207,25 @@ async function sendOne(
       .eq("id", held.id);
     return "failed";
   }
+}
+
+/* Emails that failed their last allowed try and that no later sweep will send. Each one keeps every
+   answer failed until it is put right: the cause fixed and its attempts set back to 0 so the next
+   sweep sends it, or the row deleted. */
+async function givenUp() {
+  const since = new Date(Date.now() - GIVEN_UP_DAYS * 24 * HOUR_MS);
+  const { data, error } = await db
+    .from("email_log")
+    .select("kind")
+    .eq("status", "failed")
+    .gte("attempts", MAX_ATTEMPTS)
+    .gte("created_at", since.toISOString());
+  if (error) throw error;
+  const kinds: Record<string, number> = {};
+  for (const row of (data ?? []) as { kind: string }[]) {
+    kinds[row.kind] = (kinds[row.kind] ?? 0) + 1;
+  }
+  return { count: data?.length ?? 0, kinds };
 }
 
 /* Confirms orders from the last day that checkout-complete didn't confirm. */
@@ -405,7 +428,22 @@ serve(async (req: Request) => {
       report[kind] = tally;
     }
 
-    return json({ dryRun: options.dryRun, settled, report });
+    const dropped = await givenUp();
+    const answer: Record<string, unknown> = {
+      dryRun: options.dryRun,
+      settled,
+      report,
+      givenUp: dropped,
+    };
+    // Job Watch reads a top-level error in this answer as a failed call, so a dropped email is raised.
+    if (dropped.count > 0) {
+      answer.error = `${dropped.count} email(s) failed ${MAX_ATTEMPTS} times in the last ${GIVEN_UP_DAYS} days and will not be sent: ${Object.entries(
+        dropped.kinds,
+      )
+        .map(([kind, n]) => `${n} ${kind}`)
+        .join(", ")}`;
+    }
+    return json(answer);
   } catch (cause) {
     console.error(
       "email-sweep: %s",
