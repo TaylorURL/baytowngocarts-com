@@ -268,13 +268,20 @@
         }
         function flushHeldAssets() {
           while (heldAssets.length) {
-            report("resource", heldAssets.shift());
+            report("resource", heldAssets.shift().message);
+          }
+        }
+        // Leaving the page drops an optional sheet's waiting report: the exit cancelled the ask, not the site,
+        // and the reader had the whole page either way. A sheet the design needs is still sent.
+        function dropOptionalHeld() {
+          for (var i = heldAssets.length - 1; i >= 0; i -= 1) {
+            if (heldAssets[i].optional) heldAssets.splice(i, 1);
           }
         }
         // A chunk's report waits 5 s (its reload is quick). A stylesheet's waits on its own retries, which run longer:
         // arriving drops the report, running out of retries or leaving the page sends it.
-        function holdAsset(message, awaited) {
-          heldAssets.push(message);
+        function holdAsset(message, awaited, optional) {
+          heldAssets.push({ message: message, optional: !!optional });
           if (!awaited) setTimeout(flushHeldAssets, HOLD_MS);
         }
         window.addEventListener("speedway146:build-refresh", function () {
@@ -541,16 +548,33 @@
             return;
           }
           askAgain(url, function () {
-            // An optional sheet (like the extra font weights) gets one ask and nothing else.
+            // An optional sheet (like the extra font weights) is never reloaded over and never carries the notice,
+            // but it is asked for on the same spread clock as the design's own sheet: it is attached once the page
+            // has settled, so what loses it is a handover, a sleeping laptop or a cut-off response, and an ask in
+            // the same instant fails the same way. Only once the asks are spent is the failure reported.
             if (optional) {
-              flushHeldAssets();
+              var spent = styleAsks[url] || 0;
+              if (spent >= STYLE_ASKS) {
+                flushHeldAssets();
+                return;
+              }
+              whenReachable(
+                STYLE_WAIT_MS[Math.min(spent, STYLE_WAIT_MS.length) - 1],
+                function () {
+                  recoverStylesheet(url, true);
+                },
+              );
               return;
             }
             settleStylesheet(url);
           });
         }
-        // Leaving the page sends what's still held, so a real failure is still reported.
-        window.addEventListener("pagehide", flushHeldAssets);
+        // Leaving the page sends what's still held, so a real failure is still reported,
+        // minus an optional sheet still waiting on an ask the exit itself cancelled.
+        window.addEventListener("pagehide", function () {
+          dropOptionalHeld();
+          flushHeldAssets();
+        });
         function servedHere(url) {
           if (typeof url !== "string") return false;
           // Strip the :line:column a stack frame adds to the URL.
@@ -626,13 +650,13 @@
                   var sheet =
                     event.target.tagName.toLowerCase() === "link" &&
                     rel === "stylesheet";
+                  var optionalSheet =
+                    sheet &&
+                    event.target.getAttribute("data-optional") !== null;
                   // Held first: the recovery clears held failures as it goes.
-                  holdAsset(failure, sheet);
+                  holdAsset(failure, sheet, optionalSheet);
                   if (sheet) {
-                    recoverStylesheet(
-                      source,
-                      event.target.getAttribute("data-optional") !== null,
-                    );
+                    recoverStylesheet(source, optionalSheet);
                   }
                 } else if (photoAsset(source)) {
                   // Keyed on the candidate that failed, not the src, since one photo is shown at different widths
