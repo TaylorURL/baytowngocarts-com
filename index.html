@@ -502,7 +502,7 @@
           } catch (ignored) {}
         }
         // Reload only if the host answered (a 404 from api/asset-missing means the build moved on).
-        // If the request failed outright it's the connection, so keep the page and ask again later.
+        // If the request failed outright, or a server on the way answered 5xx, keep the page and ask again later.
         function settleStylesheet(url) {
           var decided = false;
           function answered() {
@@ -529,7 +529,10 @@
           try {
             // Marked as the recovery's own, so its failure isn't reported again.
             fetch(url, { cache: "reload", speedway146Probe: true }).then(
-              answered,
+              function (response) {
+                if (response && response.status >= 500) unreachable();
+                else answered();
+              },
               unreachable,
             );
           } catch (ignored) {
@@ -753,7 +756,7 @@
             } catch (ignored) {}
             return originalFetch.apply(window, arguments).then(
               function (response) {
-                if (response.status >= 500 && firstParty(target))
+                if (response.status >= 500 && !probe && firstParty(target))
                   report(
                     "http",
                     "HTTP " + response.status + " from " + target.split("?")[0],
