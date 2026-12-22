@@ -51,6 +51,7 @@ const VISIT_FACTS = [
 const PAPER_FACTS = [
   { label: "Track", value: CONTACT_INFO.address },
   { label: "Phone", value: CONTACT_INFO.phone },
+  { label: "Email", value: CONTACT_INFO.email },
   {
     label: "Hours",
     value: BUSINESS_HOURS.map(({ day, hours }) => (
@@ -69,6 +70,7 @@ const PRINT_STYLE = `
   main { padding-top: 0 !important; outline: none !important; }
   html { font-size: 13px; }
   dl > div { padding-block: 0.4rem !important; }
+  li { padding-block: 0.4rem !important; }
   dl > div, li { break-inside: avoid; }
   html, body, [data-theme], [data-theme] * {
     background: none !important; color: #000 !important; box-shadow: none !important;
@@ -166,6 +168,9 @@ export default function PurchaseDetailsView() {
     <>
       <RouteMeta metadata={metadata} />
       <style>{PRINT_STYLE}</style>
+      <p className="page-wrap mb-4 hidden font-display text-block print:block">
+        Speedway 146
+      </p>
       <PageHero
         compact
         heading={`Order ${purchase.order_number}`}
@@ -215,6 +220,11 @@ export default function PurchaseDetailsView() {
               </div>
               <p className="mt-5 text-[var(--fg-muted)]">
                 Ordered {formatLongDateTime(purchase.created_at)}. {payment}.
+                {purchase.customer_email && (
+                  <span className="hidden print:block">
+                    Ordered by {purchase.customer_email}
+                  </span>
+                )}
               </p>
             </section>
             <Button
