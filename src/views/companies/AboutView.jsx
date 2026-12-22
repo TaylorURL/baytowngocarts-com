@@ -41,13 +41,20 @@ const KARTS = [
   },
 ];
 
+/* Numbers and names as painted on the wings in these photos. */
+const KART_19 = {
+  photo: PHOTOS.redKart,
+  label: "Kart 19",
+  value: "Bay Area Speed & Sport",
+};
+
 const KART_41 = {
   photo: PHOTOS.blackKart,
   label: "Kart 41",
   value: "KV Weld Motorsports",
 };
 
-const PAINTED_KARTS = [KART_41, { label: "Kart 8", value: "Sam’s Express" }];
+const PAINTED_KARTS = [KART_19, KART_41];
 
 const AboutView = () => (
   <>
@@ -86,7 +93,7 @@ const AboutView = () => (
       </div>
       <figure className="photo-fill aspect-[4/5] lg:aspect-auto">
         <Photo
-          {...PHOTOS.redKart}
+          {...KART_19.photo}
           sizes="(min-width: 1024px) 50vw, 100vw"
           loading="lazy"
           decoding="async"
@@ -109,7 +116,7 @@ const AboutView = () => (
       </figure>
       <div className="page-half flex flex-col justify-center py-16 lg:py-28">
         <SectionHeading id="wings" title="Painted like race cars">
-          The karts wear big painted wings with a number and a sponsor.
+          The karts wear big painted wings with a number and a name.
         </SectionHeading>
         <FactList items={PAINTED_KARTS} className="mt-10" />
       </div>
