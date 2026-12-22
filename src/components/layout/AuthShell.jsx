@@ -1,52 +1,40 @@
 import { Link } from "react-router-dom";
-import { logoSrcSet } from "../../utils/images/ImageUtility.js";
 import SplitRail from "@taylorurl/split-rail";
+import Wordmark from "./Wordmark.jsx";
 
-// Shared by Login, Signup and Success so the three stay identical.
-const AuthShell = ({ children }) => (
-  <div className="min-h-dvh flex flex-col bg-asphalt-950 relative overflow-hidden">
-    <div
-      className="absolute inset-0 pointer-events-none asphalt-grain opacity-60"
-      aria-hidden="true"
-    />
-    <div
-      className="absolute top-0 left-0 right-0 h-1.5 race-stripe"
-      aria-hidden="true"
-    />
-    <div
-      className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-race-600/15 blur-3xl"
-      aria-hidden="true"
-    />
-    <div
-      className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-ignite-500/10 blur-3xl"
-      aria-hidden="true"
-    />
-
-    <div className="relative z-10 flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link to="/" className="inline-block">
-            <img
-              src="/images/logo.webp"
-              srcSet={logoSrcSet("/images/logo.webp", 512)}
-              sizes="64px"
-              alt="Speedway 146"
-              loading="eager"
-              fetchpriority="high"
-              width="512"
-              height="560"
-              className="h-16 w-auto mx-auto bg-transparent"
-            />
-            <div className="mt-3 font-display tracking-speedway text-xl text-chalk">
-              SPEEDWAY <span className="text-race-500">146</span>
-            </div>
-          </Link>
-        </div>
-        {children}
+/* The pages outside the site's header and footer: sign in, sign up, order placed, unsubscribe. */
+const AuthShell = ({ title, description, children, wide = false }) => (
+  <div data-theme="concrete" className="flex min-h-dvh flex-col">
+    <header data-theme="dark">
+      <div className="page-wrap flex h-[var(--header-height)] items-center justify-between gap-4">
+        <Wordmark to="/" />
+        <Link to="/" className="nav-link">
+          Back to the site
+        </Link>
       </div>
-    </div>
+    </header>
 
-    <footer className="relative z-10 text-chalk">
+    <main
+      id="main"
+      tabIndex={-1}
+      className={`mx-auto w-full flex-1 px-4 !pt-8 pb-12 lg:!pt-14 ${wide ? "max-w-2xl" : "max-w-md"}`}
+    >
+      {title ? (
+        <div data-theme="light" className="rounded-lg p-6 sm:p-8">
+          <h1 className="text-[2.25rem] leading-none">{title}</h1>
+          {description && (
+            <p className="mt-3 text-lg leading-snug text-[var(--fg-muted)]">
+              {description}
+            </p>
+          )}
+          <div className="mt-6">{children}</div>
+        </div>
+      ) : (
+        children
+      )}
+    </main>
+
+    <footer data-theme="dark">
       <SplitRail version={__BUILD_VERSION__} year={__BUILD_YEAR__} />
     </footer>
   </div>

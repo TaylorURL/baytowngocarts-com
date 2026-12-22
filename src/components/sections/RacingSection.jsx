@@ -4,6 +4,7 @@ import {
   RACING_FACTS,
 } from "../../constants/home/RacingConstants.js";
 import Band from "../ui/Band.jsx";
+import FactList from "../ui/FactList.jsx";
 import Photo from "../ui/Photo.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
 import Wing from "../ui/Wing.jsx";
@@ -41,17 +42,7 @@ const RacingSection = () => (
         ))}
       </div>
 
-      <dl className="mt-10">
-        {RACING_FACTS.map(({ term, detail }) => (
-          <div
-            key={term}
-            className="grid grid-cols-[8.5rem_1fr] gap-4 border-t border-[var(--border-default)] py-4 sm:grid-cols-[11rem_1fr]"
-          >
-            <dt className="font-semibold">{term}</dt>
-            <dd className="text-[var(--fg-muted)]">{detail}</dd>
-          </div>
-        ))}
-      </dl>
+      <FactList items={RACING_FACTS} className="mt-10" />
     </div>
   </Band>
 );
