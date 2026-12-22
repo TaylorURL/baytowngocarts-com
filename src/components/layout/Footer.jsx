@@ -31,7 +31,7 @@ const Visit = () => {
   return (
     <section
       aria-labelledby="visit"
-      className="page-wrap grid gap-12 py-20 lg:grid-cols-2 lg:gap-20 lg:py-28"
+      className="page-wrap grid gap-8 py-14 lg:grid-cols-2 lg:gap-20 lg:py-28"
     >
       <div>
         <h2 id="visit" className="text-section">

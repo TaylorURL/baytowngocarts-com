@@ -7,12 +7,15 @@ import Icon from "../ui/Icon.jsx";
 const NavDisclosure = ({ item, isActive, onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
   const holderRef = useRef(null);
+  const buttonRef = useRef(null);
   const panelId = useId();
 
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (e) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key !== "Escape") return;
+      buttonRef.current?.focus();
+      setIsOpen(false);
     };
     const onPointer = (e) => {
       if (holderRef.current && !holderRef.current.contains(e.target)) {
@@ -27,8 +30,9 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
     };
   }, [isOpen]);
 
-  const close = () => {
-    setIsOpen(false);
+  const close = () => setIsOpen(false);
+  const closeToTop = () => {
+    close();
     onNavigate?.();
   };
 
@@ -42,7 +46,7 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
     >
       <Link
         to={item.href}
-        onClick={close}
+        onClick={closeToTop}
         aria-current={isActive ? "page" : undefined}
         className="nav-link pl-3 pr-1 xl:pl-4"
       >
@@ -50,6 +54,7 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
       </Link>
 
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={isOpen}
         aria-haspopup="true"
@@ -69,6 +74,7 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
       <div
         id={panelId}
         data-nav-panel
+        inert={isOpen ? undefined : ""}
         data-state={isOpen ? "open" : "closed"}
         className={`absolute left-0 top-full z-drawer w-80 pt-3 transition-[opacity,visibility] duration-base ease-snap ${
           isOpen ? "visible opacity-100" : "invisible opacity-0"
@@ -85,7 +91,7 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
                 <span className="block font-semibold text-chalk">
                   {link.label}
                 </span>
-                <span className="mt-0.5 block text-sm leading-snug text-asphalt-300">
+                <span className="mt-0.5 block text-[0.9375rem] leading-snug text-asphalt-300">
                   {link.description}
                 </span>
               </Link>

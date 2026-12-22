@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import SplitRail from "@taylorurl/split-rail";
+import { HashTarget } from "../shell/ScrollToTop.jsx";
 import RouteFallback from "../shell/RouteFallback.jsx";
 import EmailOffer from "../offers/EmailOffer.jsx";
 import { useTrafficLogger } from "../../hooks/traffic/useTrafficLogger";
@@ -39,6 +40,7 @@ const MainLayout = () => {
           <div key={location.pathname} className={entrance}>
             <Outlet />
           </div>
+          <HashTarget />
         </Suspense>
       </main>
       {/* Deferred like the home page's lower sections: on software rendering the first frame is the whole

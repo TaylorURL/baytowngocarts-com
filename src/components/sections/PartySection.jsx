@@ -9,8 +9,11 @@ import Wing from "../ui/Wing.jsx";
 
 const [PARTY, ...UPGRADES] = STRIPE_PARTY_PACKAGES;
 
-const upgradePrice = (id) =>
-  UPGRADES.find((upgrade) => upgrade.id === id).price.replace(".00", "");
+const ADD_ONS = UPGRADES.map(({ id, name, price }) => ({
+  id,
+  name: name.replace(" Upgrade", ""),
+  price: price.replace(".00", ""),
+}));
 
 const INCLUDED = [
   { count: "20", what: "racing wristbands" },
@@ -21,7 +24,7 @@ const INCLUDED = [
 
 const PartySection = () => (
   <Band surface="royal" labelledBy="party" className="lg:grid lg:grid-cols-2">
-    <div className="page-half page-half-start py-16 lg:py-24">
+    <div className="page-half page-half-start py-12 lg:py-24">
       <SectionHeading id="party" title="Have the party at the track">
         We set up the tables and chairs and run the races. You bring the guests.
       </SectionHeading>
@@ -44,7 +47,22 @@ const PartySection = () => (
           </li>
         ))}
       </ul>
-      <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+      <dl className="mt-8 border-b border-[var(--border-default)]">
+        {ADD_ONS.map(({ id, name, price }) => (
+          <div
+            key={id}
+            className="flex items-center justify-between gap-4 border-t border-[var(--border-default)] py-3"
+          >
+            <dt className="text-lg font-semibold">{name}</dt>
+            <dd className="font-display text-2xl leading-none">+{price}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 text-base text-[var(--fg-muted)]">
+        Parties share the track with public riders unless you add Race Together
+        or Private Track. Book by phone. A 20% deposit holds the date.
+      </p>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Button to="/pricing?tab=parties" variant="light">
           See party packages
         </Button>
@@ -52,14 +70,8 @@ const PartySection = () => (
           Call {CONTACT_INFO.phone}
         </Button>
       </div>
-      <p className="mt-5 text-base text-[var(--fg-muted)]">
-        Parties share the track with public riders. Racing only with your group
-        is {upgradePrice("prod_party_race_together")} more, and two hours of
-        private track is {upgradePrice("prod_party_private_track")} more. Book
-        by phone. A 20% deposit holds the date.
-      </p>
     </div>
-    <div className="photo-fill photo-low aspect-[4/5] lg:aspect-auto">
+    <div className="photo-fill photo-low aspect-[5/4] lg:aspect-auto">
       <Photo
         {...PHOTOS.crew}
         sizes="(min-width: 1024px) 50vw, 100vw"
