@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useCart, useCartHydrated } from "../../hooks/carts/useCart";
 import { useAuth } from "../../hooks/auth/useAuth";
@@ -186,11 +186,29 @@ const EmptyCart = ({ promoCode }) => (
 
 function PromoCodeField({ promoCode, promo, onApply, onRemove }) {
   const [draft, setDraft] = useState("");
+  /* A code that was just entered and isn't coming off is read out once. OrderStatus reads out one that is. */
+  const [refusal, setRefusal] = useState("");
+  const isAwaited = useRef(false);
   const submit = (e) => {
     e.preventDefault();
-    if (draft.trim()) onApply(draft);
+    if (draft.trim()) {
+      isAwaited.current = true;
+      setRefusal("");
+      onApply(draft);
+    }
     setDraft("");
   };
+  useEffect(() => {
+    if (!isAwaited.current || !promo.message || promo.status === "checking")
+      return;
+    isAwaited.current = false;
+    if (promo.status !== "valid") setRefusal(promo.message);
+  }, [promo.status, promo.message]);
+  const announcement = (
+    <p role="alert" className="sr-only">
+      {refusal}
+    </p>
+  );
   if (promoCode) {
     const tone =
       promo.status === "valid"
@@ -206,11 +224,15 @@ function PromoCodeField({ promoCode, promo, onApply, onRemove }) {
         </div>
         <button
           type="button"
-          onClick={onRemove}
+          onClick={() => {
+            setRefusal("");
+            onRemove();
+          }}
           className="-mt-2 min-h-11 pl-3 font-semibold underline underline-offset-4"
         >
           Remove
         </button>
+        {announcement}
       </div>
     );
   }
@@ -229,6 +251,7 @@ function PromoCodeField({ promoCode, promo, onApply, onRemove }) {
       <Button type="submit" variant="secondary" size="sm">
         Apply
       </Button>
+      {announcement}
     </form>
   );
 }
