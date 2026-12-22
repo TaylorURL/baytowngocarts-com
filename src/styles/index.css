@@ -7,6 +7,8 @@ html {
   /* clip, not hidden: hidden makes a scroll container and breaks the fixed header and sticky panels. */
   overflow-x: clip;
   scroll-padding-top: var(--header-height);
+  /* Keeps a focused control clear of the bar docked over the bottom of /pricing. */
+  scroll-padding-bottom: var(--docked-reserve, 0px);
 }
 
 body {
