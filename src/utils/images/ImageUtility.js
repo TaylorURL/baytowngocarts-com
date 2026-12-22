@@ -5,11 +5,12 @@ const VARIANT_WIDTHS = [480, 720, 768, 960];
 const LOGO_WIDTHS = [128, 256];
 
 /* How wide each hero paints its photo: the home page full width, PageHero in a split.
+   The split is 42vw wide but tall, so a wide photo is cropped from about 52rem.
    The painted photo and its preload both read these, so they ask for the same file. */
 export const FULL_HERO_SIZES = "100vw";
 /* A hair under full width, so a 390 wide phone at 2x takes the 768 file, not the 960. */
 export const TALL_HERO_SIZES = "98vw";
-export const SPLIT_HERO_SIZES = "(min-width: 1024px) 42vw, 100vw";
+export const SPLIT_HERO_SIZES = "(min-width: 1024px) max(42vw, 52rem), 100vw";
 
 /* Where an upright photo replaces the wide one, and the rest. */
 export const TALL_MEDIA = "(max-width: 639.98px)";

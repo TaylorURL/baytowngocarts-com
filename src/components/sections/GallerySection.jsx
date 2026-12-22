@@ -1,7 +1,10 @@
 import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
 import Photo from "../ui/Photo.jsx";
 
-const PAIR = [PHOTOS.blackKart, PHOTOS.blueKart];
+const PAIR = [
+  { photo: PHOTOS.blackKart, number: "41", sponsor: "KV Weld Motorsports" },
+  { photo: PHOTOS.blueKart, sponsor: "Sam's Express" },
+];
 
 const GallerySection = () => (
   <section
@@ -9,7 +12,7 @@ const GallerySection = () => (
     aria-label="Karts and their sponsors"
     className="grid grid-cols-2 gap-1.5"
   >
-    {PAIR.map(({ number, sponsor, ...photo }) => (
+    {PAIR.map(({ photo, number, sponsor }) => (
       <figure key={photo.src} className="flex flex-col">
         <div className="photo-fill photo-top aspect-[3/4] md:aspect-[4/5]">
           <Photo {...photo} sizes="50vw" loading="lazy" decoding="async" />
