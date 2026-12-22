@@ -8,6 +8,7 @@ import OrderStatus from "./OrderStatus.jsx";
 const SelectionBar = ({
   lines,
   typedName,
+  round,
   totalItems,
   totalPrice,
   onAdd,
@@ -39,6 +40,7 @@ const SelectionBar = ({
   return (
     <>
       <OrderStatus
+        key={round}
         order={{
           lines,
           typedName,

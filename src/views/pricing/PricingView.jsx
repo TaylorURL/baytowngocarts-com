@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useToast } from "../../hooks/toasts/useToast.js";
 import { BOUNCE_PRICING } from "../../constants/attractions/BounceConstants.js";
@@ -117,6 +118,8 @@ const PricingView = () => {
   const [quantities, setQuantities] = useState({});
   /* The line whose count was last typed, not stepped. */
   const [typedName, setTypedName] = useState(null);
+  /* Goes up when a selection moves to the cart: the toast says so, and the emptied bar says nothing. */
+  const [selectionRound, setSelectionRound] = useState(0);
   const { notify } = useToast();
   /* The tab is in the URL so links can land on it. The served page is on the default tab,
      so the requested tab applies only after hydration. */
@@ -179,8 +182,12 @@ const PricingView = () => {
   const handleAddAllToCart = async () => {
     notify("Added to cart");
     await paintFirst();
-    addSelectedToCart();
-    setQuantities({});
+    /* Drawn before focus moves, so the link is read out with its new count. */
+    flushSync(() => {
+      addSelectedToCart();
+      setQuantities({});
+      setSelectionRound((round) => round + 1);
+    });
     focusCartLink();
   };
 
@@ -252,6 +259,7 @@ const PricingView = () => {
           quantity: getQuantity(id),
         }))}
         typedName={typedName}
+        round={selectionRound}
         totalItems={totalItems}
         totalPrice={totalPrice}
         onAdd={handleAddAllToCart}
