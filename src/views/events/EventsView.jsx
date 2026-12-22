@@ -49,7 +49,6 @@ const INCLUDED = [
     label: "Party room",
     value: "Private, with tables and chairs set up. Extra seating is outdoors.",
   },
-  { label: "Staff", value: "We run the races and the safety briefing." },
   { label: "You bring", value: "Your own cake and decorations." },
 ];
 
@@ -62,13 +61,12 @@ const PARTY_TIME = [
 const OUTING_FACTS = [
   { label: "Track", value: "Private track windows" },
   { label: "Format", value: "Bracket or open" },
-  { label: "Food", value: "Catering on request" },
 ];
 
 const BOOKING_STEPS = [
   {
-    title: "Call us",
-    text: "Tell us your date and how many people are coming.",
+    title: "Pick a date",
+    text: "Tell us your date, how many people are coming and whether you want onsite catering.",
   },
   {
     title: "Pay the deposit",
@@ -76,7 +74,7 @@ const BOOKING_STEPS = [
   },
   {
     title: "Reconfirm",
-    text: "Call again 24 hours ahead to confirm your event.",
+    text: "Confirm your event with us 24 hours ahead.",
   },
 ];
 
@@ -87,7 +85,7 @@ const EventsView = () => (
       surface="royal"
       heading="Parties and group events"
       crumbs={metadata.crumbs}
-      description="Birthdays and corporate outings, with the races run by our staff. Book by phone."
+      description="Birthdays and corporate outings, with the races run by our staff."
       aside={
         <div className="grid grid-cols-2 gap-4 pt-3 sm:gap-6 lg:block lg:pt-0">
           <Wing
@@ -151,8 +149,7 @@ const EventsView = () => (
               ))}
             </ul>
             <p className="border-t border-[var(--border-default)] pt-5 text-[var(--fg-muted)]">
-              Onsite catering packages are available. Call for the menu and
-              prices. All prices are before tax.
+              All prices are before tax.
             </p>
             <Button to="/pricing?tab=parties" className="mt-8 w-full sm:w-auto">
               See party packages
@@ -180,13 +177,9 @@ const EventsView = () => (
     <Band labelledBy="groups-title" className="lg:grid lg:grid-cols-2">
       <div id="groups" className="page-half page-half-start py-16 lg:py-28">
         <SectionHeading id="groups-title" title="Corporate outings">
-          Bring the team out to race. Our staff run the heats and handle the
-          lineups.
+          Bring the team out and race each other.
         </SectionHeading>
         <FactList items={OUTING_FACTS} className="mt-10" />
-        <Button href={CONTACT_INFO.phoneTel} className="mt-10 w-full sm:w-auto">
-          Call to plan an outing
-        </Button>
       </div>
       <div className="photo-fill aspect-[4/5] lg:aspect-auto">
         <Photo
