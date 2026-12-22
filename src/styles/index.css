@@ -642,6 +642,11 @@ main {
     line-height: 0.88;
     letter-spacing: -0.02em;
   }
+  .text-page {
+    font-size: clamp(2.75rem, 6.2vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
   .text-section {
     font-size: clamp(2.5rem, 5vw, 4rem);
     line-height: 0.98;

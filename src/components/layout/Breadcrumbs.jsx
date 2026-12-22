@@ -1,50 +1,37 @@
 import { Link } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
 
-/* RouteMeta emits the BreadcrumbList markup from the same crumbs, so page and search result agree. */
-const Breadcrumbs = ({ crumbs, tone = "dark", className = "" }) => {
-  if (!crumbs || crumbs.length === 0) return null;
-  const muted = tone === "dark" ? "text-asphalt-300" : "text-asphalt-500";
-  const current = tone === "dark" ? "text-chalk" : "text-asphalt-800";
+const LINK =
+  "inline-flex min-h-6 items-center text-[var(--fg-muted)] hover:underline";
 
+/* RouteMeta emits the BreadcrumbList markup from the same crumbs, so page and search result agree. */
+const Breadcrumbs = ({ crumbs, className = "" }) => {
+  if (!crumbs || crumbs.length === 0) return null;
   return (
-    <nav aria-label="Breadcrumb" className={`text-xs ${className}`}>
-      <ol className={`flex flex-wrap items-center gap-1.5 ${muted}`}>
+    <nav aria-label="Breadcrumb" className={`text-[0.9375rem] ${className}`}>
+      <ol className="flex flex-wrap items-center gap-1.5">
         <li>
-          <Link
-            to="/"
-            className="hover:text-race-400 transition-colors duration-base"
-          >
+          <Link to="/" className={LINK}>
             Home
           </Link>
         </li>
-        {crumbs.map((crumb, index) => {
-          const last = index === crumbs.length - 1;
-          return (
-            <li key={crumb.path} className="flex items-center gap-1.5">
-              <Icon
-                name="chevron-right"
-                className="h-3 w-3 opacity-60"
-                aria-hidden="true"
-              />
-              {last ? (
-                <span
-                  className={`font-semibold ${current}`}
-                  aria-current="page"
-                >
-                  {crumb.name}
-                </span>
-              ) : (
-                <Link
-                  to={crumb.path}
-                  className="hover:text-race-400 transition-colors duration-base"
-                >
-                  {crumb.name}
-                </Link>
-              )}
-            </li>
-          );
-        })}
+        {crumbs.map((crumb, index) => (
+          <li key={crumb.path} className="flex items-center gap-1.5">
+            <Icon
+              name="chevron-right"
+              className="h-3 w-3 text-[var(--fg-muted)]"
+            />
+            {index === crumbs.length - 1 ? (
+              <span className="font-semibold" aria-current="page">
+                {crumb.name}
+              </span>
+            ) : (
+              <Link to={crumb.path} className={LINK}>
+                {crumb.name}
+              </Link>
+            )}
+          </li>
+        ))}
       </ol>
     </nav>
   );
