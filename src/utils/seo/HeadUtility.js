@@ -40,9 +40,8 @@ function heroPreloads({
 /* One route's head as data, used both by RouteMeta and the prerender, so crawlers and browsers match.
    @returns {{title: string, tags: object[], graph: object[], heroes: object[]}} */
 export function routeHead(metadata, schema) {
-  const { title, description, canonical, robots, openGraph } = metadata;
+  const { title, description, canonical, robots } = metadata;
   const url = `${SITE_URL}${canonical}`;
-  const card = openGraph?.image || SHARE_IMAGE;
 
   return {
     title,
@@ -52,19 +51,16 @@ export function routeHead(metadata, schema) {
       { name: "description", content: description },
       { name: "robots", content: robots || "index, follow" },
       { rel: "canonical", href: url },
-      { property: "og:title", content: openGraph?.title || title },
-      {
-        property: "og:description",
-        content: openGraph?.description || description,
-      },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:url", content: url },
-      { property: "og:type", content: openGraph?.type || "website" },
-      { property: "og:image", content: card },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: SHARE_IMAGE },
       { property: "og:site_name", content: BRAND.name },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: card },
+      { name: "twitter:image", content: SHARE_IMAGE },
     ],
     graph: [
       websiteSchema(),
