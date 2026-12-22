@@ -84,6 +84,16 @@ const DESK_LINE = "Give this number to the front desk when you arrive.";
 const PANEL =
   "rounded-md bg-white p-6 sm:p-8 print:border print:border-black print:p-4";
 
+/* The number is read out at the desk, so it stays on one line at every width. */
+const OrderHeading = ({ children }) => (
+  <h1 className="text-section">
+    <span className="mb-1 block text-block">Order</span>{" "}
+    <span className="block whitespace-nowrap text-[length:min(1em,8.4vw)] lg:text-[length:min(1em,4.1vw)]">
+      {children}
+    </span>
+  </h1>
+);
+
 export default function PurchaseDetailsView() {
   const { orderId } = useParams();
   const navigate = useNavigate();
@@ -143,10 +153,9 @@ export default function PurchaseDetailsView() {
           compact
           photo="blueKart"
           heading={
-            <h1 className="text-section">
-              Order{" "}
-              <Skeleton className="!inline-block h-[0.75em] w-[6em] max-w-full opacity-30" />
-            </h1>
+            <OrderHeading>
+              <Skeleton className="!inline-block h-[0.75em] w-[9em] opacity-30" />
+            </OrderHeading>
           }
           crumbs={crumbs}
           description={DESK_LINE}
@@ -189,7 +198,7 @@ export default function PurchaseDetailsView() {
       <PageHero
         compact
         photo="blueKart"
-        heading={`Order ${purchase.order_number}`}
+        heading={<OrderHeading>{purchase.order_number}</OrderHeading>}
         crumbs={crumbs}
         description={DESK_LINE}
       />

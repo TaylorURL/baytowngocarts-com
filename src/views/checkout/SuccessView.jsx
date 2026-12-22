@@ -29,8 +29,11 @@ export const metadata = {
   },
 };
 
+const ACTIONS = "mt-6 flex flex-col gap-3";
+
+const EMAIL_LINE = "Your order confirmation is sent to you.";
+
 const BEFORE_YOU_COME = [
-  { label: "Email", value: "Your order confirmation is sent to you." },
   {
     label: "Photo ID",
     value: "Bring a valid ID. Waivers are signed at the front desk.",
@@ -165,39 +168,46 @@ const SuccessView = () => {
     createPurchase();
   }, [searchParams, user]);
 
-  if (loading) {
-    return (
-      <AuthShell wide photo="crew" title="Processing your payment…">
-        <SkeletonRegion
-          label="Processing your payment…"
-          className="space-y-5 py-2"
-        >
-          <Skeleton className="h-5 w-full" />
-          <Skeleton className="h-5 w-4/5" />
-          <Skeleton className="h-5 w-full" />
-          <Skeleton className="h-14 w-full" />
-        </SkeletonRegion>
-      </AuthShell>
-    );
-  }
+  /* Both states share one card, so nothing moves when the reply comes. The two descriptions wrap alike. */
+  const email = loading ? (
+    <span aria-hidden="true" className="grid">
+      <span className="invisible [grid-area:1/1]">{EMAIL_LINE}</span>
+      <Skeleton className="h-full [grid-area:1/1]" />
+    </span>
+  ) : (
+    EMAIL_LINE
+  );
 
   return (
     <AuthShell
       wide
-      photo="crew"
-      title="You're in."
-      description="Payment confirmed. We'll see you trackside."
+      photo="sams"
+      title={loading ? "One moment." : "You're in."}
+      description={
+        loading
+          ? "Processing your payment. Stay on the page."
+          : "Payment confirmed. We'll see you trackside."
+      }
     >
-      <RouteMeta metadata={metadata} />
-      <FactList items={BEFORE_YOU_COME} />
-      <div className="mt-6 flex flex-col gap-3">
-        <Button to="/dashboard" fullWidth>
-          View my purchases
-        </Button>
-        <Button to="/" variant="outline" fullWidth>
-          Return to home
-        </Button>
-      </div>
+      {!loading && <RouteMeta metadata={metadata} />}
+      <FactList
+        items={[{ label: "Email", value: email }, ...BEFORE_YOU_COME]}
+      />
+      {loading ? (
+        <SkeletonRegion label="Processing your payment…" className={ACTIONS}>
+          <Skeleton className="h-[3.25rem]" />
+          <Skeleton className="h-[3.25rem]" />
+        </SkeletonRegion>
+      ) : (
+        <div className={ACTIONS}>
+          <Button to="/dashboard" fullWidth>
+            View my purchases
+          </Button>
+          <Button to="/" variant="outline" fullWidth>
+            Return to home
+          </Button>
+        </div>
+      )}
     </AuthShell>
   );
 };
