@@ -188,6 +188,9 @@ const EventsView = () => (
           Bring the team out and race each other.
         </SectionHeading>
         <FactList items={OUTING_FACTS} className="mt-10" />
+        <Button href={CONTACT_INFO.phoneTel} className="mt-10 w-full sm:w-auto">
+          Call to plan an outing
+        </Button>
       </div>
       <div className="photo-fill aspect-[4/5] lg:aspect-auto">
         <Photo
