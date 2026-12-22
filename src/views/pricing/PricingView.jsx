@@ -93,6 +93,13 @@ const [DEFAULT_TAB] = TABS;
 
 const PANEL_ID = "pricing-panel";
 
+/* The bar leaves with its buttons, so focus goes to the header's cart link: always on screen, and it reads out the count. */
+const focusCartLink = () => {
+  const links = [...document.querySelectorAll('header a[href="/cart"]')];
+  const shown = links.find((link) => link.getClientRects().length > 0);
+  (shown ?? document.getElementById("main"))?.focus({ preventScroll: true });
+};
+
 // Product nodes, so a search result can show prices.
 const PRICING_SCHEMA = [...STRIPE_PRODUCTS, ...STRIPE_PARTY_PACKAGES].map(
   (product) =>
@@ -168,6 +175,7 @@ const PricingView = () => {
     await paintFirst();
     addSelectedToCart();
     setQuantities({});
+    focusCartLink();
   };
 
   const handleGoToCart = async () => {
