@@ -58,7 +58,8 @@ export default {
         ignite: ramp("ignite", [100, 400, 500, 600, 700]),
         caution: ramp("caution", [100, 700]),
 
-        gray: ramp("gray", [300, 400]),
+        // Tailwind draws every border that names no colour in gray 200.
+        gray: ramp("gray", [200, 300, 400]),
         green: ramp("green", [50, 500, 600, 700]),
         concrete: ramp("concrete", [300]),
         chalk: withAlpha("--color-chalk"),
