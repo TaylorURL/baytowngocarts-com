@@ -14,7 +14,7 @@ const buildYear = Number(
 );
 
 /* An inline head script that marks machines drawing in software (like PageSpeed's), before first paint,
-   so the stylesheet can drop the costly background layers. Uses the same pattern as SoftwareRendererService. */
+   so the stylesheet can drop the costly background layers. */
 function softwareRendererProbe() {
   const probe = `(function(){try{var c=document.createElement("canvas");var g=c.getContext("webgl")||c.getContext("experimental-webgl");if(!g)return;var i=g.getExtension("WEBGL_debug_renderer_info");var r=i?g.getParameter(i.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER);if(${SOFTWARE_RENDERER.toString()}.test(String(r||"")))document.documentElement.setAttribute("data-gpu","software");var l=g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}catch(e){}})()`;
   return {
