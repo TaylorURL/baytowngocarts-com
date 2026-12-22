@@ -7,6 +7,11 @@ import { UNLIMITED_WRISTBAND_SPECIAL } from "../promos/SpecialConstants.js";
 const [SINGLE_TICKET] = STRIPE_PRODUCTS;
 const LARGEST_BUNDLE = STRIPE_PRODUCTS.at(-1);
 const [PARTY] = STRIPE_PARTY_PACKAGES;
+const priceOf = (id) =>
+  STRIPE_PARTY_PACKAGES.find((item) => item.id === id).price.replace(".00", "");
+
+/* Every answer that says what a party includes also says who is on the track. */
+const SHARED_TRACK = `Your group shares the track with public riders. Racing together, without the public in your heats, adds ${priceOf("prod_party_race_together")}, and a private track for 2 hours adds ${priceOf("prod_party_private_track")}.`;
 
 /* Text that is only true while the unlimited wristband is sold. */
 const { isOffered } = UNLIMITED_WRISTBAND_SPECIAL;
@@ -172,7 +177,7 @@ export const FAQS = [
   {
     section: "pricing",
     question: "Do you offer family deals or bundle packages?",
-    answer: `Yes. Race tickets cost less each in a bundle, from ${SINGLE_TICKET.perRace} for one down to ${LARGEST_BUNDLE.perRace} each for ${LARGEST_BUNDLE.tickets}. The ${PARTY.name} package is ${PARTY.price} plus tax: 20 racing wristbands, 2 hours of organized racing and 3 hours in the private party room, which fits up to 60 guests.`,
+    answer: `Yes. Race tickets cost less each in a bundle, from ${SINGLE_TICKET.perRace} for one down to ${LARGEST_BUNDLE.perRace} each for ${LARGEST_BUNDLE.tickets}. The ${PARTY.name} package is ${priceOf(PARTY.id)} plus tax: 20 racing wristbands, 2 hours of organized racing and 3 hours in the private party room, which fits up to 60 guests. ${SHARED_TRACK}`,
   },
   {
     section: "pricing",
@@ -194,8 +199,7 @@ export const FAQS = [
   {
     section: "events",
     question: "How big is the party room, and what is included?",
-    answer:
-      "The private party room fits up to 60 people and includes 20 wristbands for racing. You can buy extra wristbands on the day.",
+    answer: `The private party room fits up to 60 people and includes 20 wristbands for racing. You can buy extra wristbands on the day. ${SHARED_TRACK}`,
   },
   {
     section: "events",
