@@ -803,8 +803,6 @@
         }
       })();
     </script>
-    <!-- TaylorURL console analytics, added after load. The site key is public by design;
-         staff and purchase pages are skipped, as in the site's own counter. -->
     <script>
       // Notes a visitor's own scrolling or typing before the app runs. ScrollToTop.jsx reads it,
       // then stops it.
@@ -838,6 +836,8 @@
           addEventListener(kind, note, quiet);
         });
       })();
+      // TaylorURL console analytics, added after load. The site key is public by design;
+      // staff and purchase pages are skipped, as in the site's own counter.
       addEventListener("load", function () {
         var tracker = document.createElement("script");
         tracker.src =
