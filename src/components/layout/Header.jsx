@@ -214,6 +214,7 @@ const Header = () => {
                     <li key={link.label}>
                       <Link
                         to={link.href}
+                        state={link.state}
                         onClick={closeMenu}
                         className="flex min-h-11 items-center leading-tight text-asphalt-200"
                       >
