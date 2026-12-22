@@ -1,11 +1,9 @@
-/* Priced by kind of day. `novemberDescription` covers the extra Thursday that
-   NovemberPromoConstants.js opens. */
+/* Priced by kind of day. */
 export const BOUNCE_PRICING = [
   {
     title: "Weekday Unlimited",
     price: "$10",
     description: "Friday",
-    novemberDescription: "Thursday & Friday",
     items: [
       "Unlimited jumping all day",
       "Indoor climate-controlled",

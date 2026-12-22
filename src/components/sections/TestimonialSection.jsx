@@ -1,5 +1,4 @@
 import Icon from "../ui/Icon.jsx";
-import SectionEyebrow from "../ui/SectionEyebrow.jsx";
 import { TESTIMONIALS } from "../../constants/testimonials/TestimonialConstants.js";
 
 const TestimonialSection = () => (
@@ -13,15 +12,12 @@ const TestimonialSection = () => (
         <div className="flex justify-center mb-6" aria-hidden="true">
           <span className="block h-[3px] w-10 bg-asphalt-300 rounded-full" />
         </div>
-        <SectionEyebrow tone="light" className="justify-center">
+        <h2 className="text-4xl lg:text-5xl font-bold text-asphalt-900 leading-[1.05] tracking-tight">
           What Regulars Say
-        </SectionEyebrow>
-        <h2 className="mt-5 text-4xl lg:text-5xl font-bold text-asphalt-900 leading-[1.05] tracking-tight">
-          Hundreds of birthdays. Thousands of laps.
         </h2>
         <p className="mt-4 text-lg text-asphalt-600">
-          Real reviews from Baytown, Houston, and Pasadena families who keep
-          coming back.
+          Reviews from Baytown, Houston, and Pasadena families who keep coming
+          back.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -83,27 +79,14 @@ const TestimonialSection = () => (
               </span>
             </blockquote>
 
-            <figcaption className="mt-6 pt-5 border-t border-asphalt-100 flex items-end justify-between gap-4">
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-display tracking-tight text-base text-asphalt-900 truncate">
-                    {name}
-                  </span>
-                  <Icon
-                    name="check-circle"
-                    className="h-3.5 w-3.5 text-race-600 shrink-0"
-                    aria-label="Verified Visit"
-                  />
-                </div>
-                <div className="text-xs text-asphalt-500 mt-0.5 flex items-center gap-1">
-                  <Icon name="map-pin" className="h-3 w-3 text-asphalt-400" />
-                  <span className="truncate">{location}</span>
-                </div>
+            <figcaption className="mt-6 pt-5 border-t border-asphalt-100 min-w-0">
+              <div className="font-display tracking-tight text-base text-asphalt-900 truncate">
+                {name}
               </div>
-              {/* Small and bordered so it reads as a credential, not a button. */}
-              <span className="shrink-0 inline-flex items-center gap-1 font-display tracking-speedway text-[10px] text-asphalt-600 uppercase px-2 py-1 border border-asphalt-300 rounded-sm bg-asphalt-50">
-                Verified
-              </span>
+              <div className="text-xs text-asphalt-500 mt-0.5 flex items-center gap-1">
+                <Icon name="map-pin" className="h-3 w-3 text-asphalt-400" />
+                <span className="truncate">{location}</span>
+              </div>
             </figcaption>
           </figure>
         ))}

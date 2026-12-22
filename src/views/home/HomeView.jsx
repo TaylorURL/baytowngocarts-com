@@ -1,5 +1,4 @@
 import HeroSection from "../../components/sections/HeroSection.jsx";
-import NovemberSpecialSection from "../../components/sections/NovemberSpecialSection.jsx";
 import PartySection from "../../components/sections/PartySection.jsx";
 import GallerySection from "../../components/sections/GallerySection.jsx";
 import FeatureSection from "../../components/sections/FeatureSection.jsx";
@@ -27,13 +26,11 @@ export const metadata = {
   },
 };
 
-/* Sections under the hero skip layout until scrolled toward, so load doesn't pay for seven unseen bands. */
+/* Sections under the hero skip layout until scrolled toward, so load doesn't pay for six unseen bands. */
 const HomeView = () => (
   <div className="w-full -mt-20">
     <RouteMeta metadata={metadata} />
     <HeroSection />
-    {/* Not deferred: the dated November band must be seen on arrival. */}
-    <NovemberSpecialSection />
     <div className="section-defer">
       <PartySection />
     </div>

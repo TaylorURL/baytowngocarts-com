@@ -1,5 +1,4 @@
-/* The standing week, as on the Google listing. Every hours list reads this, so they can't disagree;
-   November's extra night is added on top (NovemberPromoConstants.js). */
+/* The standing week, as on the Google listing. Every hours list reads this, so they can't disagree. */
 export const BUSINESS_HOURS = [
   { day: "Friday", hours: "5:00 PM to 10:30 PM" },
   { day: "Saturday", hours: "10:30 AM to 10:30 PM" },

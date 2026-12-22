@@ -4,7 +4,6 @@ import {
   CONTACT_INFO,
   SOCIAL_URLS,
 } from "../../constants/businesses/BusinessConstants.js";
-import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js";
 
 export const SITE_URL = "https://baytowngokarts.com";
 export const SHARE_IMAGE = `${SITE_URL}/images/share-card.jpg`;
@@ -45,24 +44,6 @@ function openingHoursSpecification() {
   }).filter((spec) => spec.opens && spec.closes);
 }
 
-/* A dated special-hours entry, so crawlers see the extra night without it joining the standing week.
-   It carries its own dates, so a stale cached page still names the right month. */
-function specialOpeningHoursSpecification() {
-  const { extraDay, validFrom, validThrough } = NOVEMBER_PROMO;
-  const [opens, closes] = hourEnds(extraDay.hours);
-  if (!opens || !closes) return null;
-  return [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: `https://schema.org/${extraDay.day}`,
-      opens,
-      closes,
-      validFrom,
-      validThrough,
-    },
-  ];
-}
-
 function compactOpeningHours() {
   return BUSINESS_HOURS.map(({ day, hours }) => {
     const [opens, closes] = hourEnds(hours);
@@ -72,7 +53,6 @@ function compactOpeningHours() {
 
 /* One node with an @id the others point at, so crawlers treat the offers and the venue as one business. */
 export function localBusinessSchema() {
-  const special = specialOpeningHoursSpecification();
   return {
     "@type": "LocalBusiness",
     additionalType: "https://schema.org/AmusementPark",
@@ -102,7 +82,6 @@ export function localBusinessSchema() {
     },
     openingHours: compactOpeningHours(),
     openingHoursSpecification: openingHoursSpecification(),
-    ...(special ? { specialOpeningHoursSpecification: special } : {}),
     sameAs: Object.values(SOCIAL_URLS),
   };
 }

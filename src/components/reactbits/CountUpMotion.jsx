@@ -10,7 +10,6 @@ export default function CountUpMotion({
   duration = 2,
   className = "",
   startWhen = true,
-  separator = "",
   onStart,
   onEnd,
 }) {
@@ -27,10 +26,7 @@ export default function CountUpMotion({
 
   const isInView = useInView(ref, { once: true, margin: "0px" });
 
-  const formatValue = useMemo(
-    () => countFormatter(from, to, separator),
-    [from, to, separator],
-  );
+  const formatValue = useMemo(() => countFormatter(from, to), [from, to]);
 
   useEffect(() => {
     if (ref.current) {

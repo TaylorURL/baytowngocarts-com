@@ -1,16 +1,12 @@
 import { Link } from "react-router-dom";
 import { NAV_ITEMS } from "../../constants/navigation/NavigationConstants.js";
 import {
+  BUSINESS_HOURS,
   CLOSED_DAYS_NOTE,
   CONTACT_INFO,
   HOLIDAY_HOURS_NOTE,
   SOCIAL_URLS,
 } from "../../constants/businesses/BusinessConstants.js";
-import {
-  NOVEMBER_PROMO,
-  hoursToPrint,
-} from "../../constants/promos/NovemberPromoConstants.js";
-import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";
 import Wordmark from "./Wordmark.jsx";
 
@@ -47,7 +43,6 @@ const Fact = ({ icon, label, children }) => (
 const Footer = ({ children }) => {
   /* Set at build: the browser's clock can disagree with the prerendered year and break hydration. */
   const currentYear = __BUILD_YEAR__;
-  const novemberOn = useNovemberPromo();
   return (
     /* Carries --docked-reserve, the height of chrome docked to the bottom edge, so that space is footer ground. */
     <footer
@@ -98,24 +93,17 @@ const Footer = ({ children }) => {
             </Fact>
             <Fact icon="clock" label="Track Hours">
               <ul className="space-y-1 tabular-nums">
-                {hoursToPrint(novemberOn).map(({ day, hours, note }) => (
+                {BUSINESS_HOURS.map(({ day, hours }) => (
                   <li
                     key={day}
                     className="flex flex-wrap items-baseline justify-between gap-x-4"
                   >
                     <span className="font-semibold text-chalk">{day}</span>
                     <span className="text-gray-400">{hours}</span>
-                    {note && (
-                      <span className="w-full font-display text-[10px] uppercase tracking-speedway text-caution-400">
-                        {note}
-                      </span>
-                    )}
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-xs text-gray-500">
-                {novemberOn ? NOVEMBER_PROMO.closedDaysNote : CLOSED_DAYS_NOTE}
-              </p>
+              <p className="mt-2 text-xs text-gray-500">{CLOSED_DAYS_NOTE}</p>
             </Fact>
             <Fact icon="calendar" label="Holidays">
               <p className="text-xs leading-relaxed text-gray-400">
