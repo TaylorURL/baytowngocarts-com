@@ -17,8 +17,6 @@ const STRIP_CROPS = {
 /* The pages outside the site's header and footer: sign in, sign up, order placed, unsubscribe.
    `photo` is a key of STRIP_CROPS: a strip above the card on phones, the right side of the page from lg. */
 const AuthShell = ({ title, description, children, photo, wide = false }) => {
-  const shot = PHOTOS[photo];
-  const width = wide ? "max-w-2xl" : "max-w-md";
   return (
     <div data-theme="concrete" className="flex min-h-dvh flex-col">
       <header data-theme="dark">
@@ -33,41 +31,29 @@ const AuthShell = ({ title, description, children, photo, wide = false }) => {
       <main
         id="main"
         tabIndex={-1}
-        className={`flex flex-1 flex-col !pt-0 ${shot ? `lg:grid ${wide ? "lg:grid-cols-[3fr_2fr]" : "lg:grid-cols-2"}` : ""}`}
+        className={`flex flex-1 flex-col !pt-0 lg:grid ${wide ? "lg:grid-cols-[3fr_2fr]" : "lg:grid-cols-2"}`}
       >
-        {shot && (
-          <div className="photo-fill h-[7.5rem] shrink-0 sm:h-56 lg:order-last lg:h-auto">
-            <Photo
-              {...shot}
-              sizes={PHOTO_SIZES}
-              loading="eager"
-              className={`${STRIP_CROPS[photo]} lg:object-[50%_45%]`}
-            />
+        <div className="photo-fill h-[7.5rem] shrink-0 sm:h-56 lg:order-last lg:h-auto">
+          <Photo
+            {...PHOTOS[photo]}
+            sizes={PHOTO_SIZES}
+            loading="eager"
+            className={`${STRIP_CROPS[photo]} lg:object-[50%_45%]`}
+          />
+        </div>
+        <div className="page-half-start pb-12 pt-6 max-lg:px-4 lg:py-14 lg:pr-10">
+          <div
+            data-theme="light"
+            className={`mx-auto rounded-lg p-6 sm:p-8 lg:mx-0 ${wide ? "max-w-2xl" : "max-w-md"}`}
+          >
+            <h1 className="text-[2.25rem] leading-none">{title}</h1>
+            {description && (
+              <p className="mt-3 text-lg leading-snug text-[var(--fg-muted)]">
+                {description}
+              </p>
+            )}
+            <div className="mt-6">{children}</div>
           </div>
-        )}
-        <div
-          className={
-            shot
-              ? "page-half-start pb-12 pt-6 max-lg:px-4 lg:py-14 lg:pr-10"
-              : `mx-auto w-full px-4 pb-12 pt-8 lg:pt-14 ${width}`
-          }
-        >
-          {title ? (
-            <div
-              data-theme="light"
-              className={`rounded-lg p-6 sm:p-8 ${shot ? `mx-auto lg:mx-0 ${width}` : ""}`}
-            >
-              <h1 className="text-[2.25rem] leading-none">{title}</h1>
-              {description && (
-                <p className="mt-3 text-lg leading-snug text-[var(--fg-muted)]">
-                  {description}
-                </p>
-              )}
-              <div className="mt-6">{children}</div>
-            </div>
-          ) : (
-            children
-          )}
         </div>
       </main>
 
