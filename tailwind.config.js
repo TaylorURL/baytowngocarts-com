@@ -55,7 +55,7 @@ export default {
           [50, 100, 200, 300, 500, 600, 700, 800, 900, 950],
         ),
         race: ramp("race", [50, 100, 300, 400, 500, 600, 700]),
-        ignite: ramp("ignite", [100, 400, 500, 600, 700]),
+        ignite: ramp("ignite", [100, 500, 600, 700]),
         caution: ramp("caution", [100, 700]),
 
         // Tailwind draws every border that names no colour in gray 200.
