@@ -31,7 +31,7 @@ export const metadata = {
   },
 };
 
-const Search = ({ value, onChange, inputRef }) => (
+const Search = ({ value, onChange, onClear, inputRef }) => (
   <div data-theme="concrete" className="relative rounded-md">
     <label htmlFor="faq-search" className="sr-only">
       Search the FAQ
@@ -54,7 +54,7 @@ const Search = ({ value, onChange, inputRef }) => (
     {value && (
       <button
         type="button"
-        onClick={() => onChange("")}
+        onClick={onClear}
         aria-label="Clear Search"
         className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center text-asphalt-600 hover:text-asphalt-950"
       >
@@ -139,9 +139,17 @@ const FAQView = () => {
 
   /* Read as the field attaches, before the first re-render would clear a search typed ahead of the scripts. */
   const typedRef = useRef("");
+  const fieldRef = useRef(null);
   const keepTyped = useCallback((input) => {
+    fieldRef.current = input;
     if (input) typedRef.current = input.value;
   }, []);
+
+  /* The button that cleared the search is gone, so focus goes back to the field. */
+  const clearSearch = () => {
+    setEnteredSearch("");
+    fieldRef.current.focus();
+  };
 
   useEffect(() => {
     setEnteredSearch(typedRef.current || urlSearchTerm);
@@ -201,6 +209,7 @@ const FAQView = () => {
             <Search
               value={searchTerm}
               onChange={setEnteredSearch}
+              onClear={clearSearch}
               inputRef={keepTyped}
             />
           </div>
@@ -230,10 +239,7 @@ const FAQView = () => {
               />
             ))}
             {searchTerm && matches.length === 0 && (
-              <NoMatch
-                searchTerm={searchTerm}
-                onClearSearch={() => setEnteredSearch("")}
-              />
+              <NoMatch searchTerm={searchTerm} onClearSearch={clearSearch} />
             )}
           </div>
         </div>
