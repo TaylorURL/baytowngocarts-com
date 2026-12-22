@@ -43,8 +43,7 @@ export default defineConfig(({ isSsrBuild }) => ({
         : {
             /* Libraries change less often than app code, so a deploy only re-downloads what changed. */
             manualChunks: {
-              /* Name the JSX runtime here, or whichever group reaches it first claims it.
-                 Leave the animation library out: as a group it could claim the runtime and load with the entry. */
+              /* Name the JSX runtime here, or whichever group reaches it first claims it. */
               react: [
                 "react",
                 "react-dom",
@@ -52,7 +51,6 @@ export default defineConfig(({ isSsrBuild }) => ({
                 "react/jsx-runtime",
               ],
               supabase: ["@supabase/supabase-js"],
-              gl: ["ogl"],
             },
           },
     },
