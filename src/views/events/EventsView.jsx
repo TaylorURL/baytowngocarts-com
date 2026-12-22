@@ -53,10 +53,10 @@ const INCLUDED = [
   { label: "You bring", value: "Your own cake and decorations." },
 ];
 
-const PARTY_DAY = [
-  { time: "30 min", what: "before your booking to decorate" },
-  { time: "2 hours", what: "of organized racing" },
+const PARTY_TIME = [
   { time: "3 hours", what: "in the private party room" },
+  { time: "2 hours", what: "of organized racing" },
+  { time: "30 min", what: "to decorate before your booking" },
 ];
 
 const OUTING_FACTS = [
@@ -160,9 +160,9 @@ const EventsView = () => (
           </div>
         </div>
 
-        <h3 className="text-block mt-20">How the day runs</h3>
+        <h3 className="text-block mt-20">Time included</h3>
         <ul className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-3">
-          {PARTY_DAY.map(({ time, what }) => (
+          {PARTY_TIME.map(({ time, what }) => (
             <li
               key={time}
               className="border-t-4 border-[var(--fg-default)] pt-5"
