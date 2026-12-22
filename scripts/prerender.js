@@ -173,13 +173,18 @@ function applyHead(html, head) {
   out = out.replace("</head>", `${block}\n  </head>`);
   /* Placed right under the viewport tag: a preload higher up measures 100vw against the
      980px fallback, and one lower waits on render-blocking files. */
-  if (!head.hero) return out;
+  if (!head.heroes.length) return out;
   if (!out.includes(VIEWPORT))
     throw new Error(
       "the shell has no viewport meta for the hero preload to follow",
     );
-  const hero = `    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="${escape(head.hero.href)}" imagesrcset="${escape(head.hero.imagesrcset)}" imagesizes="${escape(head.hero.imagesizes)}" ${MANAGED} />`;
-  return out.replace(VIEWPORT, () => `${VIEWPORT}\n${hero}`);
+  const heroes = head.heroes
+    .map(
+      ({ href, imagesrcset, imagesizes, media }) =>
+        `    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="${escape(href)}" imagesrcset="${escape(imagesrcset)}" imagesizes="${escape(imagesizes)}"${media ? ` media="${escape(media)}"` : ""} ${MANAGED} />`,
+    )
+    .join("\n");
+  return out.replace(VIEWPORT, () => `${VIEWPORT}\n${heroes}`);
 }
 
 /* Unprerendered paths get the bare shell; the home page's markup would mismatch their tree. */

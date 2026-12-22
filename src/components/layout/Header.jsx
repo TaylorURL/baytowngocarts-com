@@ -30,10 +30,14 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const userMenuRef = useRef(null);
+  const userButtonRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { isStaff } = useAdmin();
-  const { getTotalItems } = useCart();
+  /* Counted from the subscribed items: the store's own getter reads the saved cart mid-hydration,
+     which no longer matches the served header and makes React redraw the page. */
+  const cartItems = useCart((cart) => cart.items);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -50,6 +54,27 @@ const Header = () => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
+  /* Escape closes whichever menu is open and hands focus back to its button. */
+  useEffect(() => {
+    if (!isMenuOpen && !isUserMenuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      (isMenuOpen ? menuButtonRef : userButtonRef).current?.focus();
+      setIsMenuOpen(false);
+      setIsUserMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isMenuOpen, isUserMenuOpen]);
+
+  /* Tabbing out of the header closes the drawer, so focus never lands on the page it covers. */
+  const handleBlur = (e) => {
+    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+      setIsMenuOpen(false);
+      setIsUserMenuOpen(false);
+    }
+  };
+
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const closeMenu = () => setIsMenuOpen(false);
   const handleSignOut = async () => {
@@ -57,10 +82,14 @@ const Header = () => {
     setIsUserMenuOpen(false);
     setIsMenuOpen(false);
   };
-  const cartCount = getTotalItems();
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <header data-theme="dark" className="fixed inset-x-0 top-0 z-header">
+    <header
+      data-theme="dark"
+      className="fixed inset-x-0 top-0 z-header"
+      onBlur={handleBlur}
+    >
       <div className="page-wrap flex h-[var(--header-height)] items-center justify-between gap-4">
         <Wordmark to="/" onNavigate={scrollToTop} />
 
@@ -95,6 +124,7 @@ const Header = () => {
           {user ? (
             <div className="relative" ref={userMenuRef}>
               <button
+                ref={userButtonRef}
                 type="button"
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                 aria-label="Your account"
@@ -115,7 +145,7 @@ const Header = () => {
                   data-nav-dropdown
                   className="absolute right-0 z-drawer mt-3 w-64 border border-white/15 bg-asphalt-900 py-2"
                 >
-                  <p className="truncate px-5 py-2 text-sm text-asphalt-300">
+                  <p className="truncate px-5 py-2 text-[0.9375rem] text-asphalt-300">
                     {user.email}
                   </p>
                   <AccountLinks
@@ -140,6 +170,7 @@ const Header = () => {
         <div className="flex items-center gap-1 lg:hidden">
           <CartLink count={cartCount} />
           <button
+            ref={menuButtonRef}
             type="button"
             className="-mr-2.5 flex h-11 w-11 items-center justify-center text-chalk"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -156,6 +187,7 @@ const Header = () => {
       {/* Hidden, not just off screen, while closed, so the keyboard never lands inside it. */}
       <div
         id="mobile-menu"
+        inert={isMenuOpen ? undefined : ""}
         className={`fixed inset-x-0 bottom-0 top-[var(--header-height)] z-drawer flex flex-col overflow-y-auto overscroll-contain bg-asphalt-950 pb-[env(safe-area-inset-bottom,0px)] transition-[opacity,visibility] duration-base ease-snap lg:hidden ${
           isMenuOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
@@ -181,7 +213,7 @@ const Header = () => {
         <div className="page-wrap mt-auto w-full pb-6">
           {user ? (
             <div className="-mx-5">
-              <p className="truncate px-5 py-2 text-sm text-asphalt-300">
+              <p className="truncate px-5 py-2 text-[0.9375rem] text-asphalt-300">
                 {user.email}
               </p>
               <AccountLinks

@@ -18,8 +18,8 @@ export default {
       maxWidth: { measure: "var(--measure)" },
       fontFamily: {
         display: [
-          '"Changa One"',
-          '"Changa One Fallback"',
+          '"Speedway Display"',
+          '"Speedway Display Fallback"',
           "system-ui",
           "sans-serif",
         ],

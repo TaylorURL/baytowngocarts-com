@@ -21,7 +21,7 @@ const StaffNav = () => {
             key={href}
             to={href}
             aria-current={active ? "page" : undefined}
-            className={`inline-flex items-center gap-2 rounded-md px-3 py-2 font-display text-xs uppercase tracking-speedway transition-colors duration-base ease-snap ${
+            className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-base font-semibold transition-colors duration-base ease-snap ${
               active
                 ? "bg-race-600 text-chalk"
                 : "text-asphalt-600 hover:bg-asphalt-100 hover:text-asphalt-900"
@@ -34,7 +34,7 @@ const StaffNav = () => {
       })}
       <Link
         to="/"
-        className="ml-auto inline-flex items-center gap-2 rounded-md px-3 py-2 font-display text-xs uppercase tracking-speedway text-asphalt-600 transition-colors duration-base ease-snap hover:bg-asphalt-100 hover:text-asphalt-900"
+        className="ml-auto inline-flex items-center gap-2 rounded-md px-3 py-2 text-base font-semibold text-asphalt-600 transition-colors duration-base ease-snap hover:bg-asphalt-100 hover:text-asphalt-900"
       >
         <Icon name="arrow-left" className="h-4 w-4" aria-hidden="true" />
         Back to Site
