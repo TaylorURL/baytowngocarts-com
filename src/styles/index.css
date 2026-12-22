@@ -573,6 +573,10 @@ main {
     animation: wingSettle 700ms var(--ease-snap) 150ms backwards;
   }
 
+  .skeleton {
+    background-color: color-mix(in srgb, currentColor 16%, transparent);
+  }
+
   .page-wrap {
     margin-inline: auto;
     max-width: 84rem;

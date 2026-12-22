@@ -4,7 +4,7 @@
 export const Skeleton = ({ className = "" }) => (
   <span
     aria-hidden="true"
-    className={`block rounded-sm bg-asphalt-200 placeholder-pulse ${className}`}
+    className={`skeleton block rounded-sm placeholder-pulse ${className}`}
   />
 );
 
