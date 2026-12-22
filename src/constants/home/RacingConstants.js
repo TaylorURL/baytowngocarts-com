@@ -1,4 +1,3 @@
-/* Who fits which kart. Height is the only limit. */
 export const KART_CLASSES = [
   { name: "Kiddie karts", minHeight: "40" },
   { name: "Adult karts", minHeight: "53" },
