@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useCart, useCartHydrated } from "../../hooks/carts/useCart";
 import { useAuth } from "../../hooks/auth/useAuth";
 import { supabaseClient } from "../../services/supabase/SupabaseService";
@@ -9,6 +9,7 @@ import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import PageHero from "../../components/layout/PageHero.jsx";
 import OrderLine from "../../components/pricing/OrderLine.jsx";
 import QuantityStepper from "../../components/pricing/QuantityStepper.jsx";
+import TotalStatus from "../../components/pricing/TotalStatus.jsx";
 import Band from "../../components/ui/Band.jsx";
 import Button from "../../components/ui/Button.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
@@ -155,9 +156,10 @@ function CartItemRow({ item, onUpdateQuantity, onRemove }) {
 }
 
 /* `hero` adds to the opening: the empty cart is all opening, beside a photo. */
-const CartPage = ({ hero, children }) => (
+const CartPage = ({ status, hero, children }) => (
   <>
     <RouteMeta metadata={metadata} />
+    <TotalStatus message={status} />
     <PageHero
       compact
       surface="concrete"
@@ -361,6 +363,14 @@ export default function CartView() {
     };
   }, [promoCode, user, authLoading]);
 
+  /* An emailed link is still filling the cart, or a code is still being checked. */
+  const [searchParams] = useSearchParams();
+  const isSettled =
+    cartReady &&
+    !searchParams.has("add") &&
+    !searchParams.has("code") &&
+    (!promoCode || !["idle", "checking"].includes(promo.status));
+
   const promoPercent = promo.status === "valid" ? promo.percentOff / 100 : 0;
 
   const handleCheckout = async () => {
@@ -405,6 +415,7 @@ export default function CartView() {
     if (!cartReady) return <CartPage />;
     return (
       <CartPage
+        status={isSettled ? "Your cart is empty." : null}
         hero={{
           photo: "redKart",
           children: <EmptyCart promoCode={promoCode} />,
@@ -414,9 +425,14 @@ export default function CartView() {
   }
   const totalItems = getTotalItems();
   const fees = calculateFees(getTotal(), totalItems, promoPercent);
+  const discountNote =
+    fees.discount > 0
+      ? ` ${Math.round(fees.discountPercent * 100)}% discount applied.`
+      : "";
+  const status = `${totalItems} ${totalItems === 1 ? "item" : "items"}.${discountNote} Total ${formatDollars(fees.total)}.`;
   const hasParty = items.some((item) => item.product.isPartyPackage);
   return (
-    <CartPage>
+    <CartPage status={isSettled ? status : null}>
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
         <div className="lg:col-span-7">
           <h2 className="sr-only">Tickets and packages</h2>

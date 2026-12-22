@@ -38,9 +38,7 @@ const QuantityStepper = ({
           className={`${COUNT} !w-8 !min-h-0 !border-0 !bg-transparent !p-0 !text-inherit [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
         />
       ) : (
-        <span className={`${COUNT} leading-[2.75rem]`} aria-live="polite">
-          {quantity}
-        </span>
+        <span className={`${COUNT} leading-[2.75rem]`}>{quantity}</span>
       )}
       <button
         type="button"

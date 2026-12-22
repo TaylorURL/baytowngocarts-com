@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { formatDollars } from "../../utils/format/FormatUtility.js";
 import Button from "../ui/Button.jsx";
+import TotalStatus from "./TotalStatus.jsx";
 
 /* Docked to the bottom while something is picked. Its measured height goes out as --docked-reserve,
    which the footer uses as padding. Measured because it changes with width. */
@@ -19,6 +20,7 @@ const SelectionBar = ({ totalItems, totalPrice, onAdd, onCheckout }) => {
   }, []);
 
   const isOpen = totalItems > 0;
+  const itemCount = `${totalItems} ${totalItems === 1 ? "item" : "items"}`;
   const reserve = isOpen ? barHeight : 0;
   useEffect(() => {
     const root = document.documentElement;
@@ -28,31 +30,40 @@ const SelectionBar = ({ totalItems, totalPrice, onAdd, onCheckout }) => {
 
   /* Its content pads off the home indicator; its background reaches the screen edge. */
   return (
-    <div
-      ref={barRef}
-      data-theme="light"
-      className={`fixed bottom-0 left-0 right-0 z-docked border-t-4 border-race-600 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 transition-[transform,visibility] duration-base ${isOpen ? "translate-y-0" : "invisible translate-y-full"}`}
-    >
-      <div className="page-wrap flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-2xl tabular-nums">
-          {totalItems} {totalItems === 1 ? "item" : "items"} ·{" "}
-          <span className="font-display">{formatDollars(totalPrice)}</span>
-        </p>
-        <div className="flex gap-3">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={onAdd}
-            className="flex-1"
-          >
-            Add to cart
-          </Button>
-          <Button size="sm" onClick={onCheckout} className="flex-1">
-            Checkout
-          </Button>
+    <>
+      <TotalStatus
+        message={
+          isOpen
+            ? `${itemCount} selected, ${formatDollars(totalPrice)}.`
+            : "Nothing selected."
+        }
+      />
+      <div
+        ref={barRef}
+        data-theme="light"
+        className={`fixed bottom-0 left-0 right-0 z-docked border-t-4 border-race-600 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 transition-[transform,visibility] duration-base ${isOpen ? "translate-y-0" : "invisible translate-y-full"}`}
+      >
+        <div className="page-wrap flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-2xl tabular-nums">
+            {itemCount} ·{" "}
+            <span className="font-display">{formatDollars(totalPrice)}</span>
+          </p>
+          <div className="flex gap-3">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={onAdd}
+              className="flex-1"
+            >
+              Add to cart
+            </Button>
+            <Button size="sm" onClick={onCheckout} className="flex-1">
+              Checkout
+            </Button>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
