@@ -84,10 +84,10 @@ const TicketsPanel = ({ renderStepper }) => (
                 </span>
               ),
               detail: (
-                <>
+                <span className="min-[360px]:whitespace-nowrap">
                   {product.perRace}
                   <span className="sm:hidden"> each</span>
-                </>
+                </span>
               ),
               price: product.price,
               action: renderStepper(product),
