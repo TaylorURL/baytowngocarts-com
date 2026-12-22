@@ -1,10 +1,6 @@
 import LegalDocument from "../../components/legal/LegalDocument.jsx";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import {
-  SHARE_IMAGE,
-  SITE_URL,
-  articleSchema,
-} from "../../utils/seo/SchemaUtility.js";
+import { articleSchema } from "../../utils/seo/SchemaUtility.js";
 
 const UPDATED = "2026-11-18";
 const UPDATED_LABEL = "November 18, 2026";
@@ -16,14 +12,6 @@ export const metadata = {
   canonical: "/privacy",
   robots: "index, follow",
   crumbs: [{ name: "Privacy Policy", path: "/privacy" }],
-  openGraph: {
-    "og:title": "Privacy Policy | Speedway 146 Baytown",
-    "og:description":
-      "What Speedway 146 collects when you browse or book, how long it is kept, who it is shared with, and how to ask for it to be deleted.",
-    "og:url": SITE_URL + "/privacy",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const SCHEMA = [

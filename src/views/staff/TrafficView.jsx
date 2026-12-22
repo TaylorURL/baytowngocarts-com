@@ -10,7 +10,6 @@ import {
   StatCardSkeleton,
 } from "../../components/ui/Skeleton.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 import { formatShortDateTime } from "../../utils/format/FormatUtility.js";
 import { hourAt } from "../../utils/dates/TimeZoneUtility.js";
 
@@ -21,14 +20,6 @@ export const metadata = {
   canonical: "/traffic",
   robots: "noindex, nofollow",
   crumbs: [{ name: "Site Traffic", path: "/traffic" }],
-  openGraph: {
-    "og:title": "Site Traffic | Speedway 146 Staff Tools",
-    "og:description":
-      "Visitor figures for baytowngokarts.com: pages, sources, cities and hours, for Speedway 146 staff working the gate and the phone.",
-    "og:url": SITE_URL + "/traffic",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const STAT_CARDS = [

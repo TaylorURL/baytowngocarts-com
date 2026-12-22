@@ -9,7 +9,6 @@ import {
   CLOSED_DAYS_NOTE,
   CONTACT_INFO,
 } from "../../constants/businesses/BusinessConstants.js";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Contact & Directions | Speedway 146 Baytown TX",
@@ -19,14 +18,6 @@ export const metadata = {
   heroImage: "/images/14.webp",
   robots: "index, follow",
   crumbs: [{ name: "Contact", path: "/contact" }],
-  openGraph: {
-    "og:title": "Contact & Directions | Speedway 146 Baytown TX",
-    "og:description":
-      "Call, email or drive out to 6750 TX-146 in Baytown. Opening hours, directions and an email form for Speedway 146 go-karts.",
-    "og:url": SITE_URL + "/contact",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const HOURS = BUSINESS_HOURS.map(({ day, hours }) => ({

@@ -12,7 +12,6 @@ import PageHero from "../../components/layout/PageHero.jsx";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import StaffNav from "../../components/layout/StaffNav.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 import {
   midnightOn,
   partsAt,
@@ -26,14 +25,6 @@ export const metadata = {
   canonical: "/staff",
   robots: "noindex, nofollow",
   crumbs: [{ name: "Staff Panel", path: "/staff" }],
-  openGraph: {
-    "og:title": "Staff Panel | Speedway 146 Operations",
-    "og:description":
-      "Order lookup and wristband redemption for Speedway 146 staff: search by order number, filter by date, and expand for line items.",
-    "og:url": SITE_URL + "/staff",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const STAT_CARDS = [

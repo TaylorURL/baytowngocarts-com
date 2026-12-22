@@ -9,7 +9,6 @@ import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import { STRIPE_PARTY_PACKAGES } from "../../constants/checkout/StripeConstants.js";
 import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Birthday Parties & Group Events | Speedway 146",
@@ -18,14 +17,6 @@ export const metadata = {
   canonical: "/events",
   robots: "index, follow",
   crumbs: [{ name: "Events", path: "/events" }],
-  openGraph: {
-    "og:title": "Birthday Parties & Group Events | Speedway 146",
-    "og:description":
-      "Book a birthday party, corporate outing or group event at Speedway 146. Private party room, racing wristbands and staff who run the heats.",
-    "og:url": SITE_URL + "/events",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const [PARTY, ...ADD_ONS] = STRIPE_PARTY_PACKAGES;

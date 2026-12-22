@@ -13,7 +13,6 @@ import QuantityStepper from "../../components/pricing/QuantityStepper.jsx";
 import Band from "../../components/ui/Band.jsx";
 import Button from "../../components/ui/Button.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Your Cart | Speedway 146 Go-Karts Baytown",
@@ -22,14 +21,6 @@ export const metadata = {
   canonical: "/cart",
   robots: "noindex, follow",
   crumbs: [{ name: "Cart", path: "/cart" }],
-  openGraph: {
-    "og:title": "Your Cart | Speedway 146 Go-Karts Baytown",
-    "og:description":
-      "Review the race tickets and party packages in your cart, check the group discount and the tax, then head to checkout.",
-    "og:url": SITE_URL + "/cart",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const TRANSACTION_FEE_PERCENT = 0.04;

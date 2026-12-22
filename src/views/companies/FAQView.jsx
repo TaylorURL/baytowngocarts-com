@@ -11,7 +11,6 @@ import useSectionSpy from "../../hooks/scroll/useSectionSpy.js";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import { FAQ_SECTIONS, FAQS } from "../../constants/faqs/FAQConstants.js";
 import { KART_CLASSES } from "../../constants/home/RacingConstants.js";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Go-Kart FAQ | Age, Height & Rules at Speedway 146",
@@ -21,14 +20,6 @@ export const metadata = {
   heroImage: "/images/21.webp",
   robots: "index, follow",
   crumbs: [{ name: "FAQ", path: "/faq" }],
-  openGraph: {
-    "og:title": "Go-Kart FAQ | Age, Height & Rules at Speedway 146",
-    "og:description":
-      "Height and age limits, what to wear, how long a heat runs, whether you can bring your own food, and the rest of what people ask first.",
-    "og:url": SITE_URL + "/faq",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const Search = ({ value, onChange, onClear, inputRef }) => (

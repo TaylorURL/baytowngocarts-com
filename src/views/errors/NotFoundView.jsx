@@ -1,7 +1,6 @@
 import Button from "../../components/ui/Button.jsx";
 import Wing from "../../components/ui/Wing.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Page Not Found | Speedway 146 Baytown",
@@ -10,14 +9,6 @@ export const metadata = {
   canonical: "/404",
   robots: "noindex, follow",
   crumbs: [{ name: "Page Not Found", path: "/404" }],
-  openGraph: {
-    "og:title": "Page Not Found | Speedway 146 Baytown",
-    "og:description":
-      "That page is not on our track. Head back to the pit lane for racing prices, party bookings and opening hours at Speedway 146 in Baytown.",
-    "og:url": SITE_URL + "/404",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const NotFoundView = () => (

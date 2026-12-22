@@ -19,11 +19,7 @@ import TabButton from "../../components/pricing/TabButton.jsx";
 import TicketsPanel from "../../components/pricing/TicketsPanel.jsx";
 import Wing from "../../components/ui/Wing.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import {
-  SHARE_IMAGE,
-  SITE_URL,
-  productSchema,
-} from "../../utils/seo/SchemaUtility.js";
+import { productSchema } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Go-Kart Prices & Party Packages | Speedway 146 Baytown",
@@ -32,14 +28,6 @@ export const metadata = {
   canonical: "/pricing",
   robots: "index, follow",
   crumbs: [{ name: "Pricing", path: "/pricing" }],
-  openGraph: {
-    "og:title": "Go-Kart Prices & Party Packages | Speedway 146 Baytown",
-    "og:description":
-      "Race ticket prices, group rates and party packages at Speedway 146 in Baytown. Buy online or pay at the gate.",
-    "og:url": SITE_URL + "/pricing",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const BIGGEST_BUNDLE = STRIPE_PRODUCTS.at(-1);

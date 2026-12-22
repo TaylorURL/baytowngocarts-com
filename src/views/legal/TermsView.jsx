@@ -1,11 +1,7 @@
 import { Link } from "react-router-dom";
 import LegalDocument from "../../components/legal/LegalDocument.jsx";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import {
-  SHARE_IMAGE,
-  SITE_URL,
-  articleSchema,
-} from "../../utils/seo/SchemaUtility.js";
+import { articleSchema } from "../../utils/seo/SchemaUtility.js";
 
 const UPDATED = "2026-03-15";
 const UPDATED_LABEL = "March 15, 2026";
@@ -17,14 +13,6 @@ export const metadata = {
   canonical: "/terms",
   robots: "index, follow",
   crumbs: [{ name: "Terms of Service", path: "/terms" }],
-  openGraph: {
-    "og:title": "Terms of Service | Speedway 146 Baytown",
-    "og:description":
-      "The terms covering bookings, refunds, waivers and conduct on the track at Speedway 146, the outdoor go-kart venue in Baytown, Texas.",
-    "og:url": SITE_URL + "/terms",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const SCHEMA = [

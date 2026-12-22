@@ -7,7 +7,6 @@ import SectionHeading from "../../components/ui/SectionHeading.jsx";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "About Speedway 146 | Baytown Go-Kart Track",
@@ -17,14 +16,6 @@ export const metadata = {
   heroImage: "/images/14.webp",
   robots: "index, follow",
   crumbs: [{ name: "About", path: "/about" }],
-  openGraph: {
-    "og:title": "About Speedway 146 | Baytown Go-Kart Track",
-    "og:description":
-      "Speedway 146 has run outdoor kart racing in Baytown since 2019. The track, the painted karts, the height each one needs and how a five-minute race is timed.",
-    "og:url": SITE_URL + "/about",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const KARTS = [
