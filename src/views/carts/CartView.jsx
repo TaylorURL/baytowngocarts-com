@@ -154,7 +154,8 @@ function CartItemRow({ item, onUpdateQuantity, onRemove }) {
   );
 }
 
-const CartPage = ({ children }) => (
+/* `hero` adds to the opening: the empty cart is all opening, beside a photo. */
+const CartPage = ({ hero, children }) => (
   <>
     <RouteMeta metadata={metadata} />
     <PageHero
@@ -162,11 +163,32 @@ const CartPage = ({ children }) => (
       surface="concrete"
       heading="Your cart"
       crumbs={metadata.crumbs}
+      {...hero}
     />
-    <Band surface="concrete" className="min-h-[45vh] pb-20 lg:pb-28">
-      <div className="page-wrap">{children}</div>
-    </Band>
+    {!hero && (
+      <Band surface="concrete" className="min-h-[45vh] pb-20 lg:pb-28">
+        <div className="page-wrap">{children}</div>
+      </Band>
+    )}
   </>
+);
+
+const EmptyCart = ({ promoCode }) => (
+  <div className="lg:min-h-[24rem] lg:pt-6">
+    <h2 className="text-block">Nothing in here yet</h2>
+    <p className="mt-3 max-w-[28rem] text-lg text-[var(--fg-muted)]">
+      Pick race tickets or a party package to get started.
+    </p>
+    {promoCode && (
+      <p className="mt-3 text-lg">
+        Code <strong className="font-semibold">{promoCode}</strong> is saved. It
+        comes off at checkout.
+      </p>
+    )}
+    <Button to="/pricing" className="mt-8">
+      See prices
+    </Button>
+  </div>
 );
 
 function PromoCodeField({ promoCode, promo, onApply, onRemove }) {
@@ -382,21 +404,12 @@ export default function CartView() {
   if (items.length === 0) {
     if (!cartReady) return <CartPage />;
     return (
-      <CartPage>
-        <h2 className="text-block">Nothing in here yet</h2>
-        <p className="mt-3 text-lg text-[var(--fg-muted)]">
-          Pick race tickets or a party package to get started.
-        </p>
-        {promoCode && (
-          <p className="mt-3 text-lg">
-            Code <strong className="font-semibold">{promoCode}</strong> is
-            saved. It comes off at checkout.
-          </p>
-        )}
-        <Button to="/pricing" className="mt-8">
-          See prices
-        </Button>
-      </CartPage>
+      <CartPage
+        hero={{
+          photo: "redKart",
+          children: <EmptyCart promoCode={promoCode} />,
+        }}
+      />
     );
   }
   const totalItems = getTotalItems();
