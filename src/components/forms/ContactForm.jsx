@@ -33,23 +33,14 @@ const Ready = () => {
   );
 };
 
+/* The fields hold their own values, so what is typed before the scripts arrive is kept.
+   Sent that early, the form's own mailto action opens the same email app. */
 const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    eventDate: "",
-    eventType: "",
-    message: "",
-  });
   const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const formData = Object.fromEntries(new FormData(e.currentTarget));
     const subject = encodeURIComponent(
       `Speedway 146 Inquiry: ${formData.eventType || "General"}, ${formData.name}`,
     );
@@ -77,7 +68,13 @@ const ContactForm = () => {
         Send request opens an email in your mail app with these details filled
         in. You can also write to {EMAIL_LINK}.
       </p>
-      <form onSubmit={handleSubmit} className="mt-8 grid gap-6 sm:grid-cols-2">
+      <form
+        action={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent("Speedway 146 Inquiry")}`}
+        method="post"
+        encType="text/plain"
+        onSubmit={handleSubmit}
+        className="mt-8 grid gap-6 sm:grid-cols-2"
+      >
         <Field id="name" label="Full name">
           <input
             type="text"
@@ -85,8 +82,6 @@ const ContactForm = () => {
             name="name"
             autoComplete="name"
             required
-            value={formData.name}
-            onChange={handleChange}
           />
         </Field>
         <Field id="email" label="Email">
@@ -96,8 +91,6 @@ const ContactForm = () => {
             name="email"
             autoComplete="email"
             required
-            value={formData.email}
-            onChange={handleChange}
           />
         </Field>
         <Field id="phone" label="Phone">
@@ -107,28 +100,14 @@ const ContactForm = () => {
             name="phone"
             autoComplete="tel"
             required
-            value={formData.phone}
-            onChange={handleChange}
           />
         </Field>
         <Field id="eventDate" label="Date in mind (optional)">
-          <input
-            type="date"
-            id="eventDate"
-            name="eventDate"
-            value={formData.eventDate}
-            onChange={handleChange}
-          />
+          <input type="date" id="eventDate" name="eventDate" />
         </Field>
         <div className="sm:col-span-2">
           <Field id="eventType" label="What's it for?">
-            <select
-              id="eventType"
-              name="eventType"
-              required
-              value={formData.eventType}
-              onChange={handleChange}
-            >
+            <select id="eventType" name="eventType" required>
               <option value="">Pick one</option>
               <option value="birthday-party">
                 Birthday Party (Party Room)
@@ -153,13 +132,7 @@ const ContactForm = () => {
             label="Anything we should know (optional)"
             hint="Guest count, ages, time of day, allergies, special requests"
           >
-            <textarea
-              id="message"
-              name="message"
-              rows={5}
-              value={formData.message}
-              onChange={handleChange}
-            />
+            <textarea id="message" name="message" rows={5} />
           </Field>
         </div>
         <Button type="submit" className="sm:col-span-2 sm:justify-self-start">
