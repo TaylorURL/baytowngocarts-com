@@ -64,7 +64,6 @@ const PARTY_DAY = [
 const OUTING_FACTS = [
   { label: "Track", value: "Private track windows" },
   { label: "Format", value: "Bracket or open" },
-  { label: "Heats", value: "Run by our staff, lineups included" },
   { label: "Food", value: "Catering on request" },
 ];
 
@@ -193,8 +192,8 @@ const EventsView = () => {
       <Band labelledBy="groups-title" className="lg:grid lg:grid-cols-2">
         <div id="groups" className="page-half page-half-start py-16 lg:py-28">
           <SectionHeading id="groups-title" title="Corporate outings">
-            Bring the team out to race. Tell us how many are coming and we plan
-            the heats with you.
+            Bring the team out to race. Our staff run the heats and handle the
+            lineups.
           </SectionHeading>
           <FactList items={OUTING_FACTS} className="mt-10" />
           <Button href={CONTACT_INFO.phoneTel} className="mt-10">
