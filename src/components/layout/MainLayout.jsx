@@ -7,10 +7,17 @@ import RouteFallback from "../shell/RouteFallback.jsx";
 import EmailOffer from "../offers/EmailOffer.jsx";
 import { useTrafficLogger } from "../../hooks/traffic/useTrafficLogger";
 import { useEmailLink } from "../../hooks/emails/useEmailLink.js";
+
+/* On its own, so the cart arriving re-renders nothing here: a Suspense boundary updated
+   before it hydrates throws its served HTML away (React error 421). */
+const VisitEffects = () => {
+  useTrafficLogger(useLocation().pathname);
+  useEmailLink();
+  return null;
+};
+
 const MainLayout = () => {
   const location = useLocation();
-  useTrafficLogger(location.pathname);
-  useEmailLink();
   /* Only routes reached by a click fade in; the landing page is already painted.
      The landing path is fixed at first render, so a replayed hydration render gets the same answer. */
   const landed = useRef(location.pathname);
@@ -25,6 +32,7 @@ const MainLayout = () => {
       >
         Skip to content
       </a>
+      <VisitEffects />
       <Header />
       <main id="main" tabIndex={-1} className="flex-grow">
         <Suspense fallback={<RouteFallback />}>

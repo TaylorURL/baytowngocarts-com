@@ -4,6 +4,9 @@
 const VARIANT_WIDTHS = [480, 720, 768, 960];
 const LOGO_WIDTHS = [128, 256];
 
+/* How wide PageHero paints its photo. HeadUtility preloads with the same string. */
+export const SPLIT_HERO_SIZES = "(min-width: 1024px) 42vw, 100vw";
+
 /* The srcset for the wordmark, which ships at its own smaller widths. */
 export function logoSrcSet(src, intrinsicWidth) {
   const stem = src.replace(/\.webp$/, "");

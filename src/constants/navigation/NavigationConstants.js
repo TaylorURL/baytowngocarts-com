@@ -1,3 +1,5 @@
+import { UNLIMITED_WRISTBAND_SPECIAL } from "../promos/SpecialConstants.js";
+
 /* An item with a `panel` opens a disclosure listing its sections. */
 export const NAV_ITEMS = [
   { label: "Home", href: "/" },
@@ -22,6 +24,15 @@ export const NAV_ITEMS = [
           href: "/pricing?tab=bounce",
           description: "Weekday and weekend bounce rates.",
         },
+        ...(UNLIMITED_WRISTBAND_SPECIAL.isOffered
+          ? [
+              {
+                label: "Unlimited Wristband",
+                href: "/pricing",
+                description: UNLIMITED_WRISTBAND_SPECIAL.title,
+              },
+            ]
+          : []),
       ],
     },
   },
@@ -32,12 +43,12 @@ export const NAV_ITEMS = [
       links: [
         {
           label: "Birthday Parties",
-          href: "/events",
+          href: "/events#parties",
           description: "Room for 60, twenty wristbands included.",
         },
         {
           label: "Corporate Outings",
-          href: "/contact",
+          href: "/events#groups",
           description: "Private heats, bracket or open format.",
         },
       ],
