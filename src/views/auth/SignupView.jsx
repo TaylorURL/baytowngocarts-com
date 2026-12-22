@@ -86,6 +86,7 @@ const SignupView = () => {
 
   return (
     <AuthShell
+      photo="redKart"
       title="Create your account"
       description="Buy race tickets online and keep your orders in one place."
     >

@@ -69,6 +69,7 @@ const LoginView = () => {
 
   return (
     <AuthShell
+      photo="redKart"
       title="Sign in"
       description="See your orders, or finish paying for your cart."
     >
