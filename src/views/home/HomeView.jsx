@@ -13,6 +13,8 @@ export const metadata = {
     "Outdoor go-kart racing on TX-146 in Baytown. Five-minute heats, bounce houses and party rooms, open Friday through Sunday, walk-ins welcome.",
   canonical: "/",
   heroImage: "/images/14.webp",
+  heroImageTall: "/images/16.webp",
+  heroSizes: "100vw",
   robots: "index, follow",
   crumbs: [],
   openGraph: {
