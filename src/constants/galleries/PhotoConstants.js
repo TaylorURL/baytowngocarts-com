@@ -7,9 +7,9 @@ export const PHOTOS = {
     alt: "Two drivers side by side in blue winged karts on the floodlit track",
   },
   sams: {
-    src: "/images/16.webp",
-    width: 1600,
-    height: 2400,
+    src: "/images/16-phone.webp",
+    width: 1200,
+    height: 1538,
     alt: "A driver grinning over the wheel of a blue winged kart at night",
   },
   crew: {

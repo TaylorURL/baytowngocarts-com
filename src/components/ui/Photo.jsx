@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { TALL_MEDIA, srcSet } from "../../utils/images/ImageUtility.js";
+import {
+  TALL_HERO_SIZES,
+  TALL_MEDIA,
+  srcSet,
+} from "../../utils/images/ImageUtility.js";
 import {
   PHOTO_ATTEMPTS,
   announceRecovered,
@@ -36,7 +40,7 @@ const Photo = ({ src, width, height, tall, ...rest }) => {
       <source
         media={TALL_MEDIA}
         srcSet={misses ? retrySrcSet(tallSet, misses) : tallSet}
-        sizes={rest.sizes}
+        sizes={TALL_HERO_SIZES}
       />
       {image}
     </picture>

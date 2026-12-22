@@ -35,7 +35,9 @@ const Header = () => {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { isStaff } = useAdmin();
-  const { getTotalItems } = useCart();
+  /* Counted from the subscribed items: the store's own getter reads the saved cart mid-hydration,
+     which no longer matches the served header and makes React redraw the page. */
+  const cartItems = useCart((cart) => cart.items);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -80,7 +82,7 @@ const Header = () => {
     setIsUserMenuOpen(false);
     setIsMenuOpen(false);
   };
-  const cartCount = getTotalItems();
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <header
