@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { formatDollars } from "../../utils/format/FormatUtility.js";
 import Button from "../ui/Button.jsx";
-import TotalStatus from "./TotalStatus.jsx";
+import OrderStatus from "./OrderStatus.jsx";
 
 /* Docked to the bottom while something is picked. Its measured height goes out as --docked-reserve,
    which the footer uses as padding. Measured because it changes with width. */
-const SelectionBar = ({ totalItems, totalPrice, onAdd, onCheckout }) => {
+const SelectionBar = ({
+  lines,
+  typedName,
+  totalItems,
+  totalPrice,
+  onAdd,
+  onCheckout,
+}) => {
   const barRef = useRef(null);
   const [barHeight, setBarHeight] = useState(0);
   useEffect(() => {
@@ -31,12 +38,13 @@ const SelectionBar = ({ totalItems, totalPrice, onAdd, onCheckout }) => {
   /* Its content pads off the home indicator; its background reaches the screen edge. */
   return (
     <>
-      <TotalStatus
-        message={
-          isOpen
-            ? `${itemCount} selected, ${formatDollars(totalPrice)}.`
-            : "Nothing selected."
-        }
+      <OrderStatus
+        order={{
+          lines,
+          typedName,
+          itemCount,
+          total: formatDollars(totalPrice),
+        }}
       />
       <div
         ref={barRef}

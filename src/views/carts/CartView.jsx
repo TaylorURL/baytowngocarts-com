@@ -8,8 +8,8 @@ import { formatDollars } from "../../utils/format/FormatUtility.js";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import PageHero from "../../components/layout/PageHero.jsx";
 import OrderLine from "../../components/pricing/OrderLine.jsx";
+import OrderStatus from "../../components/pricing/OrderStatus.jsx";
 import QuantityStepper from "../../components/pricing/QuantityStepper.jsx";
-import TotalStatus from "../../components/pricing/TotalStatus.jsx";
 import Band from "../../components/ui/Band.jsx";
 import Button from "../../components/ui/Button.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
@@ -156,10 +156,10 @@ function CartItemRow({ item, onUpdateQuantity, onRemove }) {
 }
 
 /* `hero` adds to the opening: the empty cart is all opening, beside a photo. */
-const CartPage = ({ status, hero, children }) => (
+const CartPage = ({ order, hero, children }) => (
   <>
     <RouteMeta metadata={metadata} />
-    <TotalStatus message={status} />
+    <OrderStatus order={order} />
     <PageHero
       compact
       surface="concrete"
@@ -242,6 +242,11 @@ function PromoCodeField({ promoCode, promo, onApply, onRemove }) {
   );
 }
 
+const discountName = (fees, promoCode) =>
+  fees.usePromo
+    ? `Promo ${promoCode} (${Math.round(fees.discountPercent * 100)}%)`
+    : `Group Discount (${GROUP_DISCOUNT_DISPLAY})`;
+
 const SummaryRow = ({ label, value, className = "" }) => (
   <div className={`flex items-baseline justify-between gap-4 ${className}`}>
     <dt>{label}</dt>
@@ -258,9 +263,6 @@ function OrderSummary({
   promoCode,
 }) {
   const remainingForDiscount = GROUP_DISCOUNT_THRESHOLD - totalItems;
-  const discountLabel = fees.usePromo
-    ? `Promo ${promoCode} (${Math.round(fees.discountPercent * 100)}%):`
-    : `Group Discount (${GROUP_DISCOUNT_DISPLAY}):`;
   return (
     <section
       data-theme="light"
@@ -275,7 +277,7 @@ function OrderSummary({
         <SummaryRow label="Subtotal:" value={formatDollars(fees.rawSubtotal)} />
         {fees.discount > 0 && (
           <SummaryRow
-            label={discountLabel}
+            label={`${discountName(fees, promoCode)}:`}
             value={`-${formatDollars(fees.discount)}`}
             className="text-green-700"
           />
@@ -415,7 +417,7 @@ export default function CartView() {
     if (!cartReady) return <CartPage />;
     return (
       <CartPage
-        status={isSettled ? "Your cart is empty." : null}
+        order={isSettled ? { lines: [] } : null}
         hero={{
           photo: "redKart",
           children: <EmptyCart promoCode={promoCode} />,
@@ -425,14 +427,18 @@ export default function CartView() {
   }
   const totalItems = getTotalItems();
   const fees = calculateFees(getTotal(), totalItems, promoPercent);
-  const discountNote =
-    fees.discount > 0
-      ? ` ${Math.round(fees.discountPercent * 100)}% discount applied.`
-      : "";
-  const status = `${totalItems} ${totalItems === 1 ? "item" : "items"}.${discountNote} Total ${formatDollars(fees.total)}.`;
+  const order = {
+    lines: items.map(({ product, quantity }) => ({
+      name: product.name,
+      quantity,
+    })),
+    itemCount: `${totalItems} ${totalItems === 1 ? "item" : "items"}`,
+    total: formatDollars(fees.total),
+    discount: fees.discount > 0 ? discountName(fees, promoCode) : undefined,
+  };
   const hasParty = items.some((item) => item.product.isPartyPackage);
   return (
-    <CartPage status={isSettled ? status : null}>
+    <CartPage order={isSettled ? order : null}>
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
         <div className="lg:col-span-7">
           <h2 className="sr-only">Tickets and packages</h2>

@@ -115,6 +115,8 @@ const PricingView = () => {
   const navigate = useNavigate();
   const { addItems } = useCart();
   const [quantities, setQuantities] = useState({});
+  /* The line whose count was last typed, not stepped. */
+  const [typedName, setTypedName] = useState(null);
   const { notify } = useToast();
   /* The tab is in the URL so links can land on it. The served page is on the default tab,
      so the requested tab applies only after hydration. */
@@ -130,17 +132,21 @@ const PricingView = () => {
 
   const getQuantity = (productId) => quantities[productId] || 0;
 
-  const updateQuantity = (productId, delta) =>
+  const updateQuantity = (productId, delta) => {
+    setTypedName(null);
     setQuantities((prev) => ({
       ...prev,
       [productId]: Math.max(0, (prev[productId] || 0) + delta),
     }));
+  };
 
-  const setQuantityDirect = (productId, value) =>
+  const setQuantityDirect = (product, value) => {
+    setTypedName(product.name);
     setQuantities((prev) => ({
       ...prev,
-      [productId]: Math.max(0, parseInt(value) || 0),
+      [product.id]: Math.max(0, parseInt(value) || 0),
     }));
+  };
 
   const totalItems = Object.values(quantities).reduce(
     (sum, qty) => sum + qty,
@@ -190,7 +196,7 @@ const PricingView = () => {
       productName={product.name}
       onDecrement={() => updateQuantity(product.id, -1)}
       onIncrement={() => updateQuantity(product.id, 1)}
-      onChange={(e) => setQuantityDirect(product.id, e.target.value)}
+      onChange={(e) => setQuantityDirect(product, e.target.value)}
     />
   );
 
@@ -241,6 +247,11 @@ const PricingView = () => {
       </div>
 
       <SelectionBar
+        lines={allProducts.map(({ id, name }) => ({
+          name,
+          quantity: getQuantity(id),
+        }))}
+        typedName={typedName}
         totalItems={totalItems}
         totalPrice={totalPrice}
         onAdd={handleAddAllToCart}
