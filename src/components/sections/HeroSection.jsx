@@ -249,22 +249,6 @@ const HeroSection = () => {
                 data-aos="fade"
                 data-aos-delay="500"
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <span
-                    className="block h-[2px] w-10 bg-gradient-to-r from-chalk/0 via-chalk/70 to-chalk/0 rounded-full"
-                    aria-hidden="true"
-                  />
-                  <span className="font-display tracking-speedway text-[10px] text-chalk/60 uppercase">
-                    Track Telemetry
-                  </span>
-                  <span
-                    className="block h-px flex-1 bg-chalk/10"
-                    aria-hidden="true"
-                  />
-                  <span className="inline-flex items-center gap-1.5 font-display tracking-speedway text-[10px] text-race-500 uppercase">
-                    Live
-                  </span>
-                </div>
                 <div className="relative rounded-md border border-chalk/10 bg-asphalt-950/55 backdrop-blur-sm shadow-track overflow-hidden">
                   <span
                     className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-chalk/40 to-transparent"
