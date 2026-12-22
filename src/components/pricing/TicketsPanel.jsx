@@ -33,6 +33,11 @@ const RIDER_FACTS = [
     label: "Double-seater",
     value: "Driver 53 inches or taller, passenger 33 inches or taller.",
   },
+  {
+    label: "Pregnancy and medical conditions",
+    value:
+      "Pregnant women and people with medical conditions cannot race. It is your responsibility to tell our staff about any restriction or concern.",
+  },
   { label: "Safety glasses", value: "Provided for every rider." },
   { label: "Helmets", value: "Recommended. Bring your own." },
   {
@@ -113,7 +118,7 @@ const TicketsPanel = ({ renderStepper }) => (
       </div>
       <div className="page-half py-16 lg:py-24">
         <SectionHeading id="riders" title="Who can drive" className="mb-8">
-          Height is the only limit. Kids race kids, and adults race adults.
+          Karts go by height. Kids race kids, and adults race adults.
         </SectionHeading>
         <FactList items={RIDER_FACTS} />
         <Button to="/faq#rules" variant="secondary" className="mt-6">
