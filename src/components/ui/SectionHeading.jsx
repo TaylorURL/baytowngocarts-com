@@ -4,7 +4,7 @@ const SectionHeading = ({ id, title, children, className = "" }) => (
       {title}
     </h2>
     {children && (
-      <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-[var(--fg-muted)]">
+      <p className="mt-3 lg:mt-5 max-w-[36rem] text-lg leading-relaxed text-[var(--fg-muted)]">
         {children}
       </p>
     )}

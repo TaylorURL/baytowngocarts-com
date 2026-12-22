@@ -71,7 +71,7 @@ const PartySection = () => (
         </Button>
       </div>
     </div>
-    <div className="photo-fill photo-low aspect-square lg:aspect-auto">
+    <div className="photo-fill photo-low aspect-[5/4] lg:aspect-auto">
       <Photo
         {...PHOTOS.crew}
         sizes="(min-width: 1024px) 50vw, 100vw"

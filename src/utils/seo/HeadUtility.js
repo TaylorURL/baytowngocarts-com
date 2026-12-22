@@ -1,6 +1,7 @@
 import { BRAND } from "../../constants/brand/BrandConstants.js";
 import {
   SPLIT_HERO_SIZES,
+  TALL_HERO_SIZES,
   TALL_MEDIA,
   WIDE_MEDIA,
   photoSize,
@@ -16,17 +17,24 @@ import {
 
 /* The hero preloads use the same srcset, sizes and media as the elements, so the browser fetches one file.
    @returns {{href: string, imagesrcset: string, imagesizes: string, media: string|null}[]} */
-function heroPreloads({ heroImage, heroImageTall, heroSizes }) {
+function heroPreloads({
+  heroImage,
+  heroImageTall,
+  heroSizes = SPLIT_HERO_SIZES,
+}) {
   if (!heroImage) return [];
-  const preload = (src, media) => ({
+  const preload = (src, media, sizes) => ({
     href: src,
     imagesrcset: srcSet(src, photoSize(src).width),
-    imagesizes: heroSizes || SPLIT_HERO_SIZES,
+    imagesizes: sizes,
     media,
   });
   return heroImageTall
-    ? [preload(heroImageTall, TALL_MEDIA), preload(heroImage, WIDE_MEDIA)]
-    : [preload(heroImage, null)];
+    ? [
+        preload(heroImageTall, TALL_MEDIA, TALL_HERO_SIZES),
+        preload(heroImage, WIDE_MEDIA, heroSizes),
+      ]
+    : [preload(heroImage, null, heroSizes)];
 }
 
 /* One route's head as data, used both by RouteMeta and the prerender, so crawlers and browsers match.

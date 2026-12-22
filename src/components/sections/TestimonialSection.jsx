@@ -7,7 +7,7 @@ const TestimonialSection = () => (
   <Band surface="concrete" labelledBy="reviews">
     <div className="page-wrap">
       <SectionHeading id="reviews" title="What people say" />
-      <ul className="mt-8 grid gap-10 lg:mt-14 lg:grid-cols-3 lg:gap-12">
+      <ul className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-3 lg:gap-12">
         {TESTIMONIALS.slice(0, 3).map(({ name, rating, text, location }) => (
           <li key={name}>
             <figure className="flex h-full flex-col border-t-4 border-race-600 pt-6">

@@ -45,7 +45,7 @@ const PricesSection = () => (
 
         <div>
           <h3 className="text-block">Buy more, pay less per race</h3>
-          <div className="py-3 lg:py-6">
+          <div className="pb-3 pt-8 lg:py-6">
             <Wing
               size="lg"
               tone="red"

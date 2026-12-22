@@ -307,7 +307,7 @@ export default function StaffPanelView() {
                         className={`h-4 w-4 sm:h-5 sm:w-5 ${trailingColor}`}
                       />
                     </div>
-                    <h2 className="text-asphalt-600 text-sm  font-semibold mb-1">
+                    <h2 className="text-asphalt-600 text-lg  font-semibold mb-1">
                       {label}
                     </h2>
                     <p className="font-display text-3xl sm:text-4xl tracking-wide text-asphalt-900 leading-none tabular-nums">

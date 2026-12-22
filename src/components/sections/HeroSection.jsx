@@ -25,7 +25,7 @@ const HeroSection = () => (
           <span className="whitespace-nowrap">Walk-ins</span> welcome.
         </p>
         <OpenState className="mt-3 lg:mt-4" />
-        <div className="mt-2 flex gap-3 sm:mt-5 lg:mt-7">
+        <div className="mt-4 flex gap-3 sm:mt-5 lg:mt-7">
           <Button to="/pricing" className="flex-1 sm:flex-none">
             See pricing
           </Button>
