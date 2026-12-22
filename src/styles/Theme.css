@@ -103,13 +103,16 @@
 
   /* Fields have their own background, so a text box doesn't look like the page with a border. */
   --field-bg: var(--color-white);
+  --field-fg: var(--color-gray-900);
+  --field-placeholder: var(--color-gray-600);
+  --fg-error: var(--color-race-700);
   --field-bg-dark: color-mix(
     in srgb,
     var(--color-white) 7%,
     var(--color-asphalt-900)
   );
-  --field-border: var(--color-gray-300);
-  --field-border-hv: var(--color-gray-400);
+  --field-border: var(--color-gray-500);
+  --field-border-hv: var(--color-gray-700);
 
   --border-default: var(--color-gray-200);
   --border-strong: var(--color-gray-300);
@@ -204,7 +207,7 @@
   --radius-pill: 9999px;
 
   /* One control height for fields and buttons, at the minimum touch-target size. */
-  --control-height: 44px;
+  --control-height: 48px;
 
   /* Prose line length in ch, so it stays readable at any font size. */
   --measure: 68ch;
@@ -241,8 +244,11 @@
   --border-strong: var(--color-gray-300);
 
   --field-bg: var(--color-white);
-  --field-border: var(--color-gray-300);
-  --field-border-hv: var(--color-gray-400);
+  --field-fg: var(--color-gray-900);
+  --field-placeholder: var(--color-gray-600);
+  --fg-error: var(--color-race-700);
+  --field-border: var(--color-gray-500);
+  --field-border-hv: var(--color-gray-700);
 
   --focus-ring: var(--color-race-500);
 }
@@ -260,8 +266,11 @@
   --border-strong: var(--color-gray-400);
 
   --field-bg: var(--color-white);
-  --field-border: var(--color-gray-400);
-  --field-border-hv: var(--color-gray-500);
+  --field-fg: var(--color-gray-900);
+  --field-placeholder: var(--color-gray-600);
+  --fg-error: var(--color-race-700);
+  --field-border: var(--color-gray-500);
+  --field-border-hv: var(--color-gray-700);
 
   --focus-ring: var(--color-race-600);
 }
@@ -280,8 +289,11 @@
   --border-strong: color-mix(in srgb, var(--color-white) 22%, transparent);
 
   --field-bg: var(--field-bg-dark);
-  --field-border: color-mix(in srgb, var(--color-white) 18%, transparent);
-  --field-border-hv: color-mix(in srgb, var(--color-white) 32%, transparent);
+  --field-fg: var(--color-chalk);
+  --field-placeholder: var(--color-asphalt-300);
+  --fg-error: var(--color-race-300);
+  --field-border: color-mix(in srgb, var(--color-white) 45%, transparent);
+  --field-border-hv: color-mix(in srgb, var(--color-white) 75%, transparent);
 
   --focus-ring: var(--color-race-300);
   --field-invalid-ring: color-mix(
@@ -308,6 +320,13 @@
   --border-strong: color-mix(in srgb, var(--color-black) 45%, transparent);
 
   --focus-ring: var(--color-royal-700);
+
+  --field-bg: var(--color-white);
+  --field-fg: var(--color-gray-900);
+  --field-placeholder: var(--color-gray-600);
+  --field-border: var(--color-gray-600);
+  --field-border-hv: var(--color-gray-900);
+  --fg-error: var(--color-race-700);
 }
 
 [data-theme="royal"] {
@@ -323,6 +342,13 @@
   --border-strong: color-mix(in srgb, var(--color-white) 45%, transparent);
 
   --focus-ring: var(--color-white);
+
+  --field-bg: var(--color-white);
+  --field-fg: var(--color-gray-900);
+  --field-placeholder: var(--color-gray-600);
+  --field-border: var(--color-white);
+  --field-border-hv: var(--color-royal-200);
+  --fg-error: var(--color-race-200);
 }
 
 [data-theme] {

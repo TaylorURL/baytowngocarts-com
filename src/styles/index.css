@@ -168,9 +168,12 @@ body {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
   textarea {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border: 2px solid var(--field-border);
+    border-radius: var(--radius-md);
     background-color: var(--field-bg);
-    border-color: var(--field-border);
-    color: var(--fg-default);
+    color: var(--field-fg);
     /* The focus ring is an outline reserved at rest, so nothing shifts on focus. */
     outline: 2px solid transparent;
     outline-offset: 1px;
@@ -194,7 +197,7 @@ body {
   input[aria-invalid="true"],
   select[aria-invalid="true"],
   textarea[aria-invalid="true"] {
-    border-color: var(--accent-primary);
+    border-color: var(--fg-error);
     /* The ring shows the error as well as the colour, so red isn't the only signal. */
     outline: 3px solid var(--field-invalid-ring);
     outline-offset: 0;
@@ -205,8 +208,8 @@ body {
     appearance: none;
     -webkit-appearance: none;
     background-image:
-      linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%),
-      linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);
+      linear-gradient(45deg, transparent 50%, var(--field-fg) 50%),
+      linear-gradient(135deg, var(--field-fg) 50%, transparent 50%);
     background-position:
       calc(100% - 18px) center,
       calc(100% - 13px) center;
@@ -223,16 +226,16 @@ body {
   input:-webkit-autofill:focus,
   textarea:-webkit-autofill,
   select:-webkit-autofill {
-    -webkit-text-fill-color: var(--fg-default);
+    -webkit-text-fill-color: var(--field-fg);
     -webkit-box-shadow: var(--fill-autofill-mask);
     box-shadow: var(--fill-autofill-mask);
-    caret-color: var(--fg-default);
+    caret-color: var(--field-fg);
     transition: background-color var(--dur-autofill-hold) var(--ease-decel) 0s;
   }
 
   input::placeholder,
   textarea::placeholder {
-    color: var(--fg-subtle);
+    color: var(--field-placeholder);
     opacity: 1;
   }
 
