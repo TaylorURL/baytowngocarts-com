@@ -1,14 +1,10 @@
 import { useState } from "react";
 import {
+  BUSINESS_HOURS,
   CLOSED_DAYS_NOTE,
   CONTACT_INFO,
   HOLIDAY_HOURS_NOTE,
 } from "../../constants/businesses/BusinessConstants.js";
-import {
-  NOVEMBER_PROMO,
-  hoursToPrint,
-} from "../../constants/promos/NovemberPromoConstants.js";
-import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Icon from "../ui/Icon.jsx";
 
 /* The reserved box keeps the section below from moving when the map embed arrives. */
@@ -54,8 +50,6 @@ const ContactRow = ({ icon, label, children }) => (
 );
 
 const LocationsSection = () => {
-  /* One list with November's extra night appended, so there is no second copy of the week to drift. */
-  const novemberOn = useNovemberPromo();
   return (
     <div className="space-y-6">
       <div className="space-y-4">
@@ -92,23 +86,18 @@ const LocationsSection = () => {
         </ContactRow>
         <ContactRow icon="clock" label="Hours">
           <ul className="space-y-1 text-sm tabular-nums">
-            {hoursToPrint(novemberOn).map(({ day, hours, note }) => (
+            {BUSINESS_HOURS.map(({ day, hours }) => (
               <li
                 key={day}
                 className="flex flex-wrap items-baseline justify-between gap-x-4"
               >
                 <span className="font-semibold">{day}</span>
                 <span className="text-asphalt-600">{hours}</span>
-                {note && (
-                  <span className="w-full font-display text-[10px] uppercase not-italic tracking-speedway text-race-600">
-                    {note}
-                  </span>
-                )}
               </li>
             ))}
           </ul>
           <p className="mt-2 text-xs text-asphalt-500 italic">
-            {novemberOn ? NOVEMBER_PROMO.closedDaysNote : CLOSED_DAYS_NOTE}
+            {CLOSED_DAYS_NOTE}
           </p>
           <p className="mt-1 text-xs text-asphalt-500 leading-relaxed">
             {HOLIDAY_HOURS_NOTE}

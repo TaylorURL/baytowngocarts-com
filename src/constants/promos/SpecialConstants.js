@@ -1,6 +1,7 @@
 /* The unlimited wristband: two and a half hours of unlimited racing for one
-   price, on any day the track is open. */
+   price, on any day the track is open. `isOffered` is the one switch that shows or hides it. */
 export const UNLIMITED_WRISTBAND_SPECIAL = {
+  isOffered: false,
   eyebrow: "Unlimited Racing",
   title: "2.5 Hour Unlimited Racing Wristband",
   price: "$49.99",

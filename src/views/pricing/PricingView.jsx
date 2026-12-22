@@ -9,7 +9,6 @@ import {
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import SectionEyebrow from "../../components/ui/SectionEyebrow.jsx";
 import { UNLIMITED_WRISTBAND_SPECIAL } from "../../constants/promos/SpecialConstants.js";
-import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import { parsePriceString } from "../../utils/pricing/PricingUtility.js";
 import { formatDollars } from "../../utils/format/FormatUtility.js";
 import { useCart } from "../../hooks/carts/useCart";
@@ -114,7 +113,6 @@ const PricingView = () => {
      so the requested tab applies only after hydration. */
   const [searchParams, setSearchParams] = useSearchParams();
   const hydrated = useHydrated();
-  const novemberOn = useNovemberPromo();
   const requested = searchParams.get("tab");
   const activeTab =
     hydrated && TABS.includes(requested) ? requested : DEFAULT_TAB;
@@ -648,9 +646,7 @@ const PricingView = () => {
                       </h3>
                       {plan.description && (
                         <p className="text-sm text-asphalt-500">
-                          {novemberOn && plan.novemberDescription
-                            ? plan.novemberDescription
-                            : plan.description}
+                          {plan.description}
                         </p>
                       )}
                     </div>

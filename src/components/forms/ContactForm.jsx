@@ -52,10 +52,12 @@ const ContactForm = () => {
           name="check-circle"
           className="h-12 w-12 text-green-600 mx-auto"
         />
-        <h3 className="text-lg font-bold text-green-900">Request Sent</h3>
+        <h3 className="text-lg font-bold text-green-900">
+          Your email is ready to send
+        </h3>
         <p className="text-green-700 text-sm">
-          Your email client should have opened with the inquiry pre-filled. If
-          it didn't, write directly to{" "}
+          Press send in your mail app to send it to us. If it didn't open, write
+          directly to{" "}
           <a
             href={`mailto:${CONTACT_INFO.email}`}
             className="underline font-medium"
@@ -166,7 +168,6 @@ const ContactForm = () => {
             <option value="">Pick One</option>
             <option value="birthday-party">Birthday Party (Party Room)</option>
             <option value="corporate-event">Corporate / Team Outing</option>
-            <option value="november-special">November $5 Ride Nights</option>
             <option value="unlimited-wristband">
               Unlimited Racing Wristband
             </option>
