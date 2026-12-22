@@ -188,9 +188,9 @@ const EventsView = () => (
           Call to plan an outing
         </Button>
       </div>
-      <div className="photo-fill photo-low aspect-[4/5] lg:aspect-auto">
+      <div className="photo-fill aspect-[4/5] lg:aspect-auto">
         <Photo
-          {...PHOTOS.crew}
+          {...PHOTOS.blueKart}
           sizes="(min-width: 1024px) 50vw, 100vw"
           loading="lazy"
           decoding="async"
