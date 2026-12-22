@@ -1,4 +1,3 @@
-import { useState } from "react";
 import ContactForm from "../../components/forms/ContactForm.jsx";
 import PageHero from "../../components/layout/PageHero.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
@@ -35,33 +34,17 @@ const HOURS = BUSINESS_HOURS.map(({ day, hours }) => ({
   value: hours,
 }));
 
-/* The reserved box keeps the section below from moving when the map embed arrives. */
-const MapPanel = () => {
-  const [loaded, setLoaded] = useState(false);
-  return (
-    <div className="relative h-80 overflow-hidden rounded-md bg-concrete-300 lg:h-96">
-      {!loaded && (
-        <div
-          data-map-placeholder
-          aria-hidden="true"
-          className="placeholder-pulse absolute inset-0 bg-concrete-300"
-        />
-      )}
-      <iframe
-        data-map-frame
-        className={`relative h-full w-full border-0 transition-opacity duration-slow ease-snap ${
-          loaded ? "opacity-100" : "opacity-0"
-        }`}
-        src={`https://www.google.com/maps?q=${encodeURIComponent(CONTACT_INFO.address)}&output=embed`}
-        allowFullScreen
-        loading="lazy"
-        onLoad={() => setLoaded(true)}
-        referrerPolicy="no-referrer-when-downgrade"
-        title={`Speedway 146 map: ${CONTACT_INFO.address}`}
-      />
-    </div>
-  );
-};
+/* The box keeps its size and colour while the map loads. */
+const MapPanel = () => (
+  <iframe
+    className="block h-80 w-full rounded-md border-0 bg-concrete-300 lg:h-96"
+    src={`https://www.google.com/maps?q=${encodeURIComponent(CONTACT_INFO.address)}&output=embed`}
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+    title={`Speedway 146 map: ${CONTACT_INFO.address}`}
+  />
+);
 
 const ContactView = () => (
   <>
