@@ -10,7 +10,7 @@ const PHOTO_SIZES = "(min-width: 1024px) max(50vw, 40rem), 100vw";
 /* Where each photo's driver sits, so the strip is cropped to the face. */
 const STRIP_CROPS = {
   redKart: "object-[50%_63%]",
-  crew: "object-[50%_52%]",
+  sams: "object-[50%_42%]",
   blackKart: "object-[50%_45%]",
 };
 

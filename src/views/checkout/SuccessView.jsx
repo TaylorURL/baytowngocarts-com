@@ -181,7 +181,7 @@ const SuccessView = () => {
   return (
     <AuthShell
       wide
-      photo="crew"
+      photo="sams"
       title={loading ? "One moment." : "You're in."}
       description={
         loading
