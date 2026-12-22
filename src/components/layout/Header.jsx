@@ -142,7 +142,6 @@ const Header = () => {
               {isUserMenuOpen && (
                 <div
                   id="account-panel"
-                  data-nav-dropdown
                   className="absolute right-0 z-drawer mt-3 w-64 border border-white/15 bg-asphalt-900 py-2"
                 >
                   <p className="truncate px-5 py-2 text-[0.9375rem] text-asphalt-300">
