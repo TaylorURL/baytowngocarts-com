@@ -1,3 +1,4 @@
+import { CONTACT_INFO } from "../businesses/BusinessConstants.js";
 import {
   STRIPE_PARTY_PACKAGES,
   STRIPE_PRODUCTS,
@@ -74,8 +75,7 @@ export const FAQS = [
   {
     section: "visiting",
     question: "How do I know the track is open to the public?",
-    answer:
-      "Check our social media or our Google listing before you drive out, or call ahead on (281) 722-4468. A private event can take the track out of public hours.",
+    answer: `Check our social media or our Google listing before you drive out, or call ahead on ${CONTACT_INFO.phone}. A private event can take the track out of public hours.`,
   },
   {
     section: "visiting",
@@ -92,8 +92,7 @@ export const FAQS = [
   {
     section: "visiting",
     question: "Can we bring outside food or drinks?",
-    answer:
-      "Not during public hours. Policies vary for private events, so call (281) 722-4468 to ask about yours.",
+    answer: `Not during public hours. Policies vary for private events, so call ${CONTACT_INFO.phone} to ask about yours.`,
   },
   {
     section: "visiting",
@@ -193,8 +192,7 @@ export const FAQS = [
   {
     section: "events",
     question: "How do I book a private event or party?",
-    answer:
-      "Call (281) 722-4468. That covers birthdays, family outings, corporate events and team-building.",
+    answer: `Call ${CONTACT_INFO.phone}. That covers birthdays, family outings, corporate events and team-building.`,
   },
   {
     section: "events",
@@ -214,8 +212,7 @@ export const FAQS = [
   {
     section: "events",
     question: "Do you offer catering?",
-    answer:
-      "Yes, onsite catering packages. Call (281) 722-4468 for menu options and pricing.",
+    answer: `Yes, onsite catering packages. Call ${CONTACT_INFO.phone} for menu options and pricing.`,
   },
   {
     section: "events",
@@ -226,7 +223,7 @@ export const FAQS = [
   {
     section: "events",
     question: "Do you offer off-site bounce house rentals?",
-    answer: "Yes, including setup. Call (281) 722-4468 for units and pricing.",
+    answer: `Yes, including setup. Call ${CONTACT_INFO.phone} for units and pricing.`,
   },
 
   {

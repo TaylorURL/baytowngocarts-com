@@ -64,12 +64,34 @@ const Search = ({ value, onChange, onClear, inputRef }) => (
   </div>
 );
 
+/* One line, so a number never breaks in the middle. */
+const PhoneLink = () => (
+  <a
+    href={CONTACT_INFO.phoneTel}
+    className="whitespace-nowrap font-semibold text-[var(--fg-default)] underline underline-offset-4 hover:decoration-2"
+  >
+    {CONTACT_INFO.phone}
+  </a>
+);
+
+const Answer = ({ text }) => {
+  const [before, after] = text.split(CONTACT_INFO.phone);
+  if (after === undefined) return text;
+  return (
+    <>
+      {before}
+      <PhoneLink />
+      {after}
+    </>
+  );
+};
+
 const Entry = ({ faq }) => (
   <article className="grid gap-x-12 gap-y-2 border-t border-[var(--border-default)] py-6 xl:grid-cols-[20rem_minmax(0,1fr)]">
     <h3 className="heading-prose text-lg font-semibold">{faq.question}</h3>
     <div className="max-w-[40rem]">
       <p className="text-lg leading-relaxed text-[var(--fg-muted)]">
-        {faq.answer}
+        <Answer text={faq.answer} />
       </p>
       {faq.showsHeights && (
         <div className="mt-6 grid max-w-md grid-cols-2 gap-5 sm:gap-8">
@@ -108,13 +130,7 @@ const NoMatch = ({ searchTerm, onClearSearch }) => (
   <div role="status" className="max-w-xl pt-12 lg:pt-0">
     <h2 className="text-4xl">Nothing matches “{searchTerm}”</h2>
     <p className="mt-4 text-lg leading-relaxed text-[var(--fg-muted)]">
-      Try a single word rather than a phrase, or call the track on{" "}
-      <a
-        href={CONTACT_INFO.phoneTel}
-        className="font-semibold text-[var(--fg-default)] underline underline-offset-4 hover:decoration-2"
-      >
-        {CONTACT_INFO.phone}
-      </a>
+      Try a single word rather than a phrase, or call the track on <PhoneLink />
       .
     </p>
     <Button
