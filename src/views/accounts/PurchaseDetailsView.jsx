@@ -66,7 +66,7 @@ const PAPER_FACTS = [
 const PRINT_STYLE = `
 @page { margin: 16mm; }
 @media print {
-  body > :not(#root), header, footer, a[href="#main"], nav[aria-label] { display: none !important; }
+  body > :not(#root), header, footer, a[href="#main"], nav[aria-label], .photo-fill { display: none !important; }
   main { padding-top: 0 !important; outline: none !important; }
   html { font-size: 13px; }
   dl > div { padding-block: 0.4rem !important; }
@@ -141,6 +141,7 @@ export default function PurchaseDetailsView() {
         {/* As tall as the loaded opening, so the order lands without moving the page. */}
         <PageHero
           compact
+          photo="blueKart"
           heading={
             <h1 className="text-section">
               Order{" "}
@@ -150,7 +151,7 @@ export default function PurchaseDetailsView() {
           crumbs={crumbs}
           description={DESK_LINE}
         />
-        <Band surface="concrete" className="py-12 lg:py-20">
+        <Band surface="concrete" className="min-h-[50rem] py-12 lg:py-20">
           <SkeletonRegion
             label="Loading order"
             className="page-wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-20"
@@ -187,6 +188,7 @@ export default function PurchaseDetailsView() {
       </p>
       <PageHero
         compact
+        photo="blueKart"
         heading={`Order ${purchase.order_number}`}
         crumbs={crumbs}
         description={DESK_LINE}
