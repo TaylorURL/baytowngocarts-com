@@ -41,11 +41,13 @@ const KARTS = [
   },
 ];
 
-/* Read off the karts themselves in the track's photos. */
-const PAINTED_KARTS = [
-  { label: "Kart 41", value: "KV Weld Motorsports" },
-  { label: "Kart 8", value: "Sam’s Express" },
-];
+const KART_41 = {
+  photo: PHOTOS.blackKart,
+  label: "Kart 41",
+  value: "KV Weld Motorsports",
+};
+
+const PAINTED_KARTS = [KART_41, { label: "Kart 8", value: "Sam’s Express" }];
 
 const AboutView = () => (
   <>
@@ -99,7 +101,7 @@ const AboutView = () => (
     >
       <figure className="photo-fill photo-top order-last aspect-[4/5] lg:order-none lg:aspect-[6/5]">
         <Photo
-          {...PHOTOS.blackKart}
+          {...KART_41.photo}
           sizes="(min-width: 1024px) 50vw, 100vw"
           loading="lazy"
           decoding="async"
