@@ -70,7 +70,7 @@ const OrdersPage = ({ children }) => (
       photo="grid"
       heading="My purchases"
       crumbs={metadata.crumbs}
-      description="Race tickets and party packages you have paid for online."
+      description="Race tickets and party packages you ordered online."
     />
     <Band surface="concrete" className="py-12 lg:py-20">
       <div className="page-wrap">{children}</div>
