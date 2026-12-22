@@ -31,7 +31,7 @@ export const metadata = {
 };
 
 const Search = ({ value, onChange }) => (
-  <div className="relative">
+  <div data-theme="concrete" className="relative rounded-md">
     <label htmlFor="faq-search" className="sr-only">
       Search the FAQ
     </label>
@@ -47,7 +47,7 @@ const Search = ({ value, onChange }) => (
       placeholder="Search, for example: rain"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-14 w-full rounded-md border-2 border-white bg-white pl-12 pr-14 text-lg text-asphalt-950 placeholder:text-asphalt-600 [&::-webkit-search-cancel-button]:hidden"
+      className="h-14 !pl-12 !pr-14 [&::-webkit-search-cancel-button]:hidden"
     />
     {value && (
       <button

@@ -4,11 +4,11 @@ import PageHero from "../../components/layout/PageHero.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import Button from "../../components/ui/Button.jsx";
 import FactList from "../../components/ui/FactList.jsx";
+import OpenState from "../../components/ui/OpenState.jsx";
 import {
   BUSINESS_HOURS,
   CLOSED_DAYS_NOTE,
   CONTACT_INFO,
-  HOLIDAY_HOURS_NOTE,
 } from "../../constants/businesses/BusinessConstants.js";
 import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
@@ -83,6 +83,7 @@ const ContactView = () => (
         {CONTACT_INFO.addressLine1}
         <span className="block">{CONTACT_INFO.addressCityState}</span>
       </address>
+      <OpenState className="mt-4" />
     </PageHero>
 
     <div data-theme="concrete">
@@ -98,9 +99,7 @@ const ContactView = () => (
             Hours and map
           </h2>
           <FactList items={HOURS} className="mt-8" />
-          <p className="mb-8 mt-4 text-[var(--fg-muted)]">
-            {CLOSED_DAYS_NOTE}. {HOLIDAY_HOURS_NOTE}
-          </p>
+          <p className="mb-8 mt-4 text-[var(--fg-muted)]">{CLOSED_DAYS_NOTE}</p>
           <MapPanel />
           <Button
             href={CONTACT_INFO.directionsUrl}

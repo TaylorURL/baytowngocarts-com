@@ -10,7 +10,10 @@ const TopicRail = ({ sections, activeId, emptyIds = [] }) => {
   useEffect(() => {
     const list = listRef.current;
     const link = list?.querySelector(`[data-topic="${activeId}"]`);
-    if (!link) return;
+    if (!link) {
+      if (list) list.scrollLeft = 0;
+      return;
+    }
     const bar = list.getBoundingClientRect();
     const box = link.getBoundingClientRect();
     if (box.left < bar.left) list.scrollLeft += box.left - bar.left - 20;
@@ -24,7 +27,7 @@ const TopicRail = ({ sections, activeId, emptyIds = [] }) => {
     >
       <ul
         ref={listRef}
-        className="flex gap-6 overflow-x-auto px-[clamp(1.25rem,4vw,3.5rem)] [scrollbar-width:none] lg:flex-col lg:gap-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
+        className="flex gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,3.5rem)] [scrollbar-width:none] lg:-ml-5 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {sections.map(({ id, label }) => {
           const isActive = activeId === id;
@@ -37,7 +40,7 @@ const TopicRail = ({ sections, activeId, emptyIds = [] }) => {
                 href={isEmpty ? undefined : `#${id}`}
                 data-topic={id}
                 aria-current={isActive ? "true" : undefined}
-                className={`flex h-12 items-center whitespace-nowrap border-b-4 border-transparent pt-1 text-lg font-semibold focus-visible:-outline-offset-2 aria-[current]:border-race-600 lg:border-b-0 lg:border-l-4 lg:pl-4 lg:pt-0 ${
+                className={`flex h-12 items-center whitespace-nowrap border-b-4 border-transparent pt-1 font-semibold focus-visible:-outline-offset-2 aria-[current]:border-race-600 lg:border-b-0 lg:border-l-4 lg:pl-4 lg:pt-0 lg:text-lg ${
                   isEmpty
                     ? "text-[var(--fg-muted)] line-through decoration-1"
                     : "hover:border-asphalt-500"

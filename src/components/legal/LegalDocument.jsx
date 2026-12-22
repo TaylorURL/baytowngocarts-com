@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import PageHero from "../layout/PageHero.jsx";
 import RouteMeta from "../shell/RouteMeta.jsx";
+import Icon from "../ui/Icon.jsx";
 
 /* "4. Data Sharing" is linked as #data-sharing, so renumbering keeps old links working. */
 const anchorOf = (title) =>
@@ -44,9 +45,14 @@ const LegalDocument = ({
     />
     <div data-theme="concrete">
       <div className="page-wrap pb-20 pt-8 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-20 lg:pb-28 lg:pt-14">
-        <details className="mb-10 border-y border-[var(--border-strong)] lg:hidden">
-          <summary className="flex min-h-12 items-center text-lg font-semibold">
+        <details className="group mb-10 border-y border-[var(--border-strong)] lg:hidden">
+          <summary className="flex min-h-12 items-center justify-between text-lg font-semibold">
             Contents
+            <Icon
+              name="chevron-down"
+              aria-hidden="true"
+              className="h-5 w-5 transition-transform duration-base group-open:rotate-180"
+            />
           </summary>
           <nav aria-label="Contents" className="pb-3">
             <Contents sections={sections} />
@@ -54,7 +60,7 @@ const LegalDocument = ({
         </details>
         <nav
           aria-label="Contents"
-          className="sticky top-[calc(var(--header-height)+2.5rem)] hidden max-h-[calc(100dvh-var(--header-height)-5rem)] self-start overflow-y-auto lg:block"
+          className="sticky -mt-2.5 top-[calc(var(--header-height)+2.5rem)] hidden max-h-[calc(100dvh-var(--header-height)-5rem)] self-start overflow-y-auto lg:block"
         >
           <Contents sections={sections} />
         </nav>
