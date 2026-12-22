@@ -85,6 +85,7 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
             <li key={link.label}>
               <Link
                 to={link.href}
+                state={link.state}
                 onClick={close}
                 className="block px-5 py-3 transition-colors duration-base hover:bg-asphalt-800"
               >
