@@ -4,29 +4,25 @@ import { Link } from "react-router-dom";
    the anchor collapses to one text line and the tap target is wrong. */
 
 const BASE =
-  "font-display tracking-speedway rounded-md button-hover inline-flex items-center justify-center gap-2 select-none";
+  "font-sans font-semibold leading-none rounded-md button-hover inline-flex items-center justify-center gap-2 select-none whitespace-nowrap";
 
 const VARIANTS = {
-  primary:
-    "bg-race-600 text-chalk shadow-race hover:bg-race-500 hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-2 focus-visible:ring-race-300",
-  secondary:
-    "bg-asphalt-800 text-chalk shadow-track hover:bg-asphalt-700 hover:-translate-y-0.5",
+  primary: "bg-race-600 text-chalk hover:bg-race-700",
+  secondary: "bg-asphalt-800 text-chalk hover:bg-asphalt-700",
   outline:
-    "border-2 border-race-600 text-race-600 hover:bg-race-600 hover:text-chalk hover:-translate-y-0.5",
-  light:
-    "bg-chalk text-asphalt-900 hover:bg-white hover:-translate-y-0.5 shadow-lift",
+    "border-2 border-race-600 text-race-700 hover:bg-race-600 hover:text-chalk",
+  light: "bg-chalk text-asphalt-950 hover:bg-asphalt-200",
   outlineLight:
-    "border-2 border-chalk/80 text-chalk hover:bg-chalk hover:text-asphalt-900 hover:-translate-y-0.5",
-  ignite:
-    "bg-ignite-500 text-asphalt-950 hover:bg-ignite-400 hover:-translate-y-0.5 shadow-track",
+    "border-2 border-chalk text-chalk hover:bg-chalk hover:text-asphalt-950",
+  ignite: "bg-ignite-500 text-asphalt-950 hover:bg-ignite-400",
   ghost: "text-asphalt-700 hover:bg-asphalt-100/60 hover:text-asphalt-900",
 };
 
 const SIZES = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-6 py-3 text-base",
-  lg: "px-8 py-4 text-lg",
-  xl: "px-10 py-5 text-xl",
+  sm: "min-h-11 px-5 text-base",
+  md: "min-h-[3.25rem] px-6 text-lg",
+  lg: "min-h-14 px-8 text-lg",
+  xl: "min-h-16 px-10 text-xl",
 };
 
 const Button = ({

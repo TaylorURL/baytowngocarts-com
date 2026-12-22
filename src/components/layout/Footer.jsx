@@ -1,16 +1,14 @@
 import { Link } from "react-router-dom";
 import { NAV_ITEMS } from "../../constants/navigation/NavigationConstants.js";
 import {
+  BUSINESS_HOURS,
   CLOSED_DAYS_NOTE,
   CONTACT_INFO,
   HOLIDAY_HOURS_NOTE,
   SOCIAL_URLS,
 } from "../../constants/businesses/BusinessConstants.js";
-import {
-  NOVEMBER_PROMO,
-  hoursToPrint,
-} from "../../constants/promos/NovemberPromoConstants.js";
-import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
+import useOpening from "../../hooks/hours/useOpening.js";
+import Button from "../ui/Button.jsx";
 import Icon from "../ui/Icon.jsx";
 import Wordmark from "./Wordmark.jsx";
 
@@ -20,144 +18,109 @@ const SOCIAL_LINKS = [
   { label: "TikTok", href: SOCIAL_URLS.tiktok, icon: "tiktok" },
 ];
 
-const SocialLink = ({ href, label, icon }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex items-center justify-center h-11 w-11 rounded-md bg-asphalt-800 text-gray-300 hover:bg-race-600 hover:text-chalk hover:-translate-y-0.5 transition-[background-color,color,transform] duration-base ease-snap"
-    aria-label={label}
-  >
-    <Icon name={icon} className="h-4 w-4" />
-  </a>
-);
+const LEGAL_LINKS = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+];
 
-const Fact = ({ icon, label, children }) => (
-  <div className="flex gap-3">
-    <Icon name={icon} className="mt-1 h-4 w-4 flex-shrink-0 text-race-500" />
-    <div>
-      <div className="font-display text-[11px] tracking-speedway uppercase text-gray-500">
-        {label}
+const LINK =
+  "inline-flex min-h-11 items-center text-asphalt-200 transition-colors duration-base hover:text-chalk";
+
+const Visit = () => {
+  const opening = useOpening();
+  return (
+    <section
+      aria-labelledby="visit"
+      className="page-wrap grid gap-12 py-20 lg:grid-cols-2 lg:gap-20 lg:py-28"
+    >
+      <div>
+        <h2 id="visit" className="text-section">
+          {CONTACT_INFO.addressLine1}
+          <span className="block">{CONTACT_INFO.addressCityState}</span>
+        </h2>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button
+            href={CONTACT_INFO.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get directions
+          </Button>
+          <Button href={CONTACT_INFO.phoneTel} variant="outlineLight">
+            Call {CONTACT_INFO.phone}
+          </Button>
+        </div>
+        <a href={CONTACT_INFO.emailMailto} className={`${LINK} mt-4 break-all`}>
+          {CONTACT_INFO.email}
+        </a>
       </div>
-      <div className="mt-1 text-sm text-gray-300">{children}</div>
-    </div>
-  </div>
-);
+      <div>
+        <h3 className="text-block mb-4">Track hours</h3>
+        <dl>
+          {BUSINESS_HOURS.map(({ day, hours }) => (
+            <div
+              key={day}
+              className="flex items-baseline justify-between gap-4 border-t border-white/15 py-4"
+            >
+              <dt className="text-lg font-semibold">
+                {day}
+                {opening?.today === day && (
+                  <span className="ml-2 text-base text-race-300">Today</span>
+                )}
+              </dt>
+              <dd className="text-right tabular-nums text-asphalt-200">
+                {hours}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="border-t border-white/15 pt-4 text-base text-asphalt-300">
+          {CLOSED_DAYS_NOTE}. {HOLIDAY_HOURS_NOTE}
+        </p>
+      </div>
+    </section>
+  );
+};
 
+/* Every page ends with where the track is and when it opens. */
 const Footer = ({ children }) => {
   /* Set at build: the browser's clock can disagree with the prerendered year and break hydration. */
   const currentYear = __BUILD_YEAR__;
-  const novemberOn = useNovemberPromo();
   return (
     /* Carries --docked-reserve, the height of chrome docked to the bottom edge, so that space is footer ground. */
     <footer
-      className="relative bg-asphalt-900 text-chalk"
+      data-theme="dark"
       style={{ paddingBottom: "var(--docked-reserve, 0px)" }}
     >
-      <div className="h-1.5 race-stripe" aria-hidden="true" />
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-sm space-y-5">
-            <Wordmark to={null} size="md" tone="dark" />
-            <p className="text-sm leading-relaxed text-gray-400">
-              Baytown's outdoor speedway on TX-146. Real karts, real racing, and
-              a private party room for 60, all on the same property.
-            </p>
-            <div className="flex gap-2">
-              {SOCIAL_LINKS.map((link) => (
-                <SocialLink key={link.label} {...link} />
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-2 lg:max-w-xl lg:flex-1">
-            <Fact icon="map-pin" label="Find Us">
+      <Visit />
+      <div className="page-wrap pb-8">
+        <div className="flex border-t border-white/15 pt-8 flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <Wordmark />
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
+            {[...NAV_ITEMS, ...LEGAL_LINKS].map(({ label, href }) => (
+              <Link key={label} to={href} className={LINK}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="-ml-3 flex lg:-mr-3 lg:ml-0">
+            {SOCIAL_LINKS.map(({ label, href, icon }) => (
               <a
-                href={CONTACT_INFO.mapsUrl}
+                key={label}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center hover:text-chalk transition-colors duration-base"
+                aria-label={label}
+                className={`${LINK} w-11 justify-center`}
               >
-                {CONTACT_INFO.address}
+                <Icon name={icon} className="h-5 w-5" />
               </a>
-            </Fact>
-            <Fact icon="phone" label="Call or Write">
-              <a
-                href={CONTACT_INFO.phoneTel}
-                className="flex min-h-11 items-center tabular-nums hover:text-chalk transition-colors duration-base"
-              >
-                {CONTACT_INFO.phone}
-              </a>
-              <a
-                href={CONTACT_INFO.emailMailto}
-                className="flex min-h-11 items-center break-all hover:text-chalk transition-colors duration-base"
-              >
-                {CONTACT_INFO.email}
-              </a>
-            </Fact>
-            <Fact icon="clock" label="Track Hours">
-              <ul className="space-y-1 tabular-nums">
-                {hoursToPrint(novemberOn).map(({ day, hours, note }) => (
-                  <li
-                    key={day}
-                    className="flex flex-wrap items-baseline justify-between gap-x-4"
-                  >
-                    <span className="font-semibold text-chalk">{day}</span>
-                    <span className="text-gray-400">{hours}</span>
-                    {note && (
-                      <span className="w-full font-display text-[10px] uppercase tracking-speedway text-caution-400">
-                        {note}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-xs text-gray-500">
-                {novemberOn ? NOVEMBER_PROMO.closedDaysNote : CLOSED_DAYS_NOTE}
-              </p>
-            </Fact>
-            <Fact icon="calendar" label="Holidays">
-              <p className="text-xs leading-relaxed text-gray-400">
-                {HOLIDAY_HOURS_NOTE}
-              </p>
-            </Fact>
+            ))}
           </div>
         </div>
-
-        <nav
-          aria-label="Footer"
-          className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-asphalt-700 pt-6"
-        >
-          {NAV_ITEMS.map(({ label, href }) => (
-            <Link
-              key={label}
-              to={href}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center font-display text-sm tracking-speedway uppercase text-gray-400 hover:text-chalk transition-colors duration-base"
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-500">
-          <p>&copy; {currentYear} Speedway 146. All rights reserved.</p>
-          <div className="flex gap-3">
-            <Link
-              to="/privacy"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-gray-300 transition-colors duration-base"
-            >
-              Privacy
-            </Link>
-            <span className="text-asphalt-600">·</span>
-            <Link
-              to="/terms"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-gray-300 transition-colors duration-base"
-            >
-              Terms
-            </Link>
-          </div>
-        </div>
+        <p className="mt-6 text-sm text-asphalt-300">
+          &copy; {currentYear} Speedway 146. All rights reserved.
+        </p>
       </div>
       {children}
     </footer>

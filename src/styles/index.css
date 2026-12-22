@@ -32,12 +32,12 @@ body {
   h4,
   h5,
   h6 {
-    font-family: "Bebas Neue", "Bebas Neue Fallback", system-ui, sans-serif;
-    letter-spacing: 0.02em;
+    font-family: "Changa One", "Changa One Fallback", system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
     text-wrap: balance;
     overflow-wrap: anywhere;
     min-width: 0;
-    /* All caps have no descenders, so a line-height under 1 still doesn't collide. */
     line-height: 1.02;
   }
 
@@ -416,6 +416,266 @@ main {
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+/* The kart wing: a painted board tilted at --rake with its pale end board showing behind.
+   Wings are the only thing on the site that tilts. */
+@layer components {
+  .wing {
+    --wing-size: 1rem;
+    position: relative;
+    /* Half of sin(--rake) of its width, so the corners never reach the text around it. */
+    margin-block: min(7.6%, 2.6rem);
+    font-size: var(--wing-size);
+    transform: rotate(var(--rake));
+    transform-origin: 50% 50%;
+  }
+  .wing-end {
+    position: absolute;
+    inset: -0.5em 1.1em 0.7em -0.45em;
+    background: linear-gradient(
+      100deg,
+      var(--color-asphalt-200),
+      var(--color-asphalt-300)
+    );
+    transform: skewX(6deg);
+  }
+  .wing-face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    overflow: hidden;
+    padding: 0.7em 1em 1.75em;
+    border: 2px solid var(--color-white);
+    background: var(--wing-field);
+    color: var(--wing-ink);
+  }
+  .wing-paint {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+  }
+  .wing-sweep {
+    fill: var(--wing-sweep);
+  }
+  .wing-line {
+    fill: var(--wing-line);
+  }
+  .wing-base {
+    fill: var(--wing-base);
+  }
+  .wing-figure,
+  .wing-copy {
+    position: relative;
+  }
+  .wing-figure {
+    font-family: theme("fontFamily.display");
+    font-size: 3.6em;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-shadow: 0.045em 0.045em 0 var(--wing-shade);
+  }
+  .wing-unit {
+    margin-left: 0.12em;
+    font-size: 0.45em;
+  }
+  .wing-title,
+  .wing-note {
+    display: block;
+    line-height: 1.15;
+  }
+  .wing-title {
+    font-family: theme("fontFamily.display");
+    font-size: 1.35em;
+  }
+  .wing-note {
+    margin-top: 0.2em;
+    font-size: 1em;
+    font-weight: 600;
+  }
+
+  .wing-red {
+    --wing-field: var(--color-race-600);
+    --wing-ink: var(--color-white);
+    --wing-shade: var(--color-black);
+    --wing-sweep: var(--color-race-800);
+    --wing-line: var(--color-white);
+    --wing-base: var(--color-royal-600);
+  }
+  .wing-blue {
+    --wing-field: var(--color-royal-600);
+    --wing-ink: var(--color-white);
+    --wing-shade: var(--color-black);
+    --wing-sweep: var(--color-royal-800);
+    --wing-line: var(--color-white);
+    --wing-base: var(--color-race-600);
+  }
+  .wing-white {
+    --wing-field: var(--color-white);
+    --wing-ink: var(--color-royal-700);
+    --wing-shade: var(--color-asphalt-200);
+    --wing-sweep: var(--color-asphalt-200);
+    --wing-line: var(--color-race-600);
+    --wing-base: var(--color-royal-700);
+  }
+  .wing-black {
+    --wing-field: var(--color-asphalt-950);
+    --wing-ink: var(--color-white);
+    --wing-shade: var(--color-race-600);
+    --wing-sweep: var(--color-asphalt-700);
+    --wing-line: var(--color-white);
+    --wing-base: var(--color-race-600);
+  }
+
+  /* Stacked while narrow: the figure over its caption. */
+  .wing-hero .wing-face,
+  .wing-md .wing-face {
+    display: block;
+  }
+  .wing-hero .wing-copy,
+  .wing-md .wing-copy {
+    margin-top: 0.4em;
+  }
+  .wing-hero {
+    --wing-size: clamp(0.8rem, 3.6vw, 1.25rem);
+  }
+  .wing-hero .wing-figure {
+    font-size: 2.85em;
+  }
+  .wing-md {
+    --wing-size: clamp(0.85rem, 3.7vw, 1.25rem);
+  }
+  .wing-lg {
+    --wing-size: clamp(0.95rem, 4.3vw, 1.6rem);
+    max-width: 34rem;
+  }
+  @media (min-width: 1024px) {
+    .wing-hero {
+      --wing-size: clamp(1.15rem, 1.65vw, 1.6rem);
+    }
+    .wing-hero .wing-face {
+      display: flex;
+    }
+    .wing-hero .wing-figure {
+      font-size: 3.6em;
+    }
+    .wing-hero .wing-copy {
+      margin-top: 0;
+    }
+  }
+
+  /* The page's one entrance: the hero wings drop from level to the rake. */
+  .wing-settles {
+    animation: wingSettle 700ms var(--ease-snap) 150ms backwards;
+  }
+
+  .page-wrap {
+    margin-inline: auto;
+    max-width: 84rem;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  /* The text half of a split band, lined up with .page-wrap's outer edge. */
+  .page-half {
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  @media (min-width: 1024px) {
+    .page-half {
+      padding-left: 5rem;
+      padding-right: max(3.5rem, calc(50vw - 42rem + 3.5rem));
+    }
+    .page-half-start {
+      padding-left: max(3.5rem, calc(50vw - 42rem + 3.5rem));
+      padding-right: 5rem;
+    }
+  }
+
+  .photo-fill {
+    position: relative;
+    background: var(--color-asphalt-950);
+  }
+  .photo-fill img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .photo-top img {
+    object-position: 50% 0;
+  }
+
+  /* The top edge melts into the sky above it; the karts are left as shot. */
+  .hero-photo {
+    margin-top: -1.5rem;
+    background: var(--color-asphalt-950);
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 26rem;
+    object-fit: cover;
+    object-position: 5% 100%;
+    mask-image: linear-gradient(transparent, black 4rem);
+  }
+  @media (min-width: 640px) {
+    .hero-photo img {
+      height: auto;
+      aspect-ratio: 1800 / 1090;
+      object-position: 50% 100%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-photo {
+      margin-top: -3.75rem;
+    }
+    .hero-photo img {
+      mask-image: linear-gradient(transparent, black 6rem);
+    }
+  }
+
+  .text-hero {
+    font-size: clamp(3.5rem, 17vw, 5.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+  }
+  .text-section {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+  }
+  .text-block {
+    font-size: 1.75rem;
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+  @media (min-width: 1024px) {
+    .text-hero {
+      font-size: clamp(5.5rem, 9.2vw, 9rem);
+    }
+  }
+
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 600;
+    color: var(--color-chalk);
+    text-underline-offset: 0.5em;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--color-race-500);
+  }
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    text-decoration-line: underline;
+  }
+}
+
+@keyframes wingSettle {
+  from {
+    transform: rotate(0deg) translateY(-1rem);
   }
 }
 

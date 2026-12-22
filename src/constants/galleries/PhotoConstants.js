@@ -1,0 +1,33 @@
+/* What each photo shows, so alt text is written once. Sizes reserve the box before the file lands. */
+export const PHOTOS = {
+  grid: {
+    src: "/images/14.webp",
+    width: 1800,
+    height: 1200,
+    alt: "Two drivers side by side in blue winged karts on the floodlit track",
+  },
+  crew: {
+    src: "/images/15.webp",
+    width: 1600,
+    height: 2400,
+    alt: "Two smiling drivers in safety glasses sitting in their karts at night",
+  },
+  redKart: {
+    src: "/images/20.webp",
+    width: 1600,
+    height: 2400,
+    alt: "A girl in safety glasses steering red kart 19, her hair flying back",
+  },
+  blackKart: {
+    src: "/images/19.webp",
+    width: 1200,
+    height: 1800,
+    alt: "A driver at the wheel of black kart 41 under its red and white wing",
+  },
+  blueKart: {
+    src: "/images/21.webp",
+    width: 1600,
+    height: 2400,
+    alt: "A driver leaning into a turn in a blue winged kart",
+  },
+};

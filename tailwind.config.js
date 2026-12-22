@@ -18,8 +18,8 @@ export default {
       maxWidth: { measure: "var(--measure)" },
       fontFamily: {
         display: [
-          '"Bebas Neue"',
-          '"Bebas Neue Fallback"',
+          '"Changa One"',
+          '"Changa One Fallback"',
           "system-ui",
           "sans-serif",
         ],
@@ -96,7 +96,9 @@ export default {
           500: withAlpha("--color-caution-500"),
         },
         turf: ramp("turf", [300, 400, 500, 600, 700]),
-        green: ramp("green", [50, 200, 600, 700]),
+        green: ramp("green", [50, 200, 500, 600, 700]),
+        royal: ramp("royal", [200, 600, 700, 800, 900]),
+        concrete: ramp("concrete", [200, 300]),
         silver: {
           light: withAlpha("--color-silver-light"),
           DEFAULT: withAlpha("--color-silver"),
