@@ -1,3 +1,18 @@
+import {
+  STRIPE_PARTY_PACKAGES,
+  STRIPE_PRODUCTS,
+} from "../checkout/StripeConstants.js";
+import { UNLIMITED_WRISTBAND_SPECIAL } from "../promos/SpecialConstants.js";
+
+const [SINGLE_TICKET] = STRIPE_PRODUCTS;
+const LARGEST_BUNDLE = STRIPE_PRODUCTS.at(-1);
+const [PARTY] = STRIPE_PARTY_PACKAGES;
+
+/* Text that is only true while the unlimited wristband is sold. */
+const { isOffered } = UNLIMITED_WRISTBAND_SPECIAL;
+const ifOffered = (text) => (isOffered ? text : "");
+const entriesIfOffered = (...entries) => (isOffered ? entries : []);
+
 /* FAQ_SECTIONS drives the topic rail, the headings and the anchors. Questions are grouped by
    what the reader is doing (planning a trip, checking a rule), not by who owns the answer. */
 
@@ -6,31 +21,26 @@ export const FAQ_SECTIONS = [
     id: "visiting",
     label: "Visiting",
     heading: "Visiting",
-    blurb: "Hours, directions, and what to bring.",
   },
   {
     id: "racing",
     label: "Racing",
     heading: "Racing",
-    blurb: "How a heat runs, who can drive, and the safety briefing.",
   },
   {
     id: "pricing",
     label: "Pricing",
     heading: "Pricing",
-    blurb: "Tickets, wristbands, discounts and tax.",
   },
   {
     id: "events",
     label: "Events",
     heading: "Parties and events",
-    blurb: "Booking the party room, deposits, catering and cancellations.",
   },
   {
     id: "rules",
     label: "Rules",
     heading: "Rules and policies",
-    blurb: "Waivers, restrictions, rollovers and refunds.",
   },
 ];
 
@@ -54,8 +64,7 @@ export const FAQS = [
   {
     section: "visiting",
     question: "Do I need a reservation?",
-    answer:
-      "No. Walk-ins are welcome, and you can buy race tickets and wristbands at the Ticket House.",
+    answer: `No. Walk-ins are welcome, and you can buy race tickets${ifOffered(" and wristbands")} at the Ticket House.`,
   },
   {
     section: "visiting",
@@ -96,12 +105,12 @@ export const FAQS = [
   {
     section: "racing",
     question: "How long is each race?",
-    answer:
-      "Five minutes, and one race ticket gets you one race. If a kart breaks down or there is a caution, the timer stops, so every racer gets the full five minutes of track time. A wristband is unlimited racing for 2.5 hours from the moment it is issued.",
+    answer: `Five minutes, and one race ticket gets you one race. If a kart breaks down or there is a caution, the timer stops, so every racer gets the full five minutes of track time.${ifOffered(" A wristband is unlimited racing for 2.5 hours from the moment it is issued.")}`,
   },
   {
     section: "racing",
     question: "Is there a minimum age to drive a kart?",
+    showsHeights: true,
     answer:
       "There is no age requirement, but we suggest a minimum of five for anyone riding alone. The limit is height: 53 inches or taller for Adult Karts, 40 inches or taller for Kiddie Karts. On a Double-Seater the driver must be 53 inches or taller and the passenger 33 inches or taller.",
   },
@@ -146,23 +155,24 @@ export const FAQS = [
     question: "Is tax included in your prices?",
     answer: "No. Every price is before tax, which is added at checkout.",
   },
-  {
-    section: "pricing",
-    question: "Do you offer unlimited riding passes?",
-    answer:
-      "Yes, 2.5 hours of unlimited riding. The clock starts when the wristband is issued.",
-  },
-  {
-    section: "pricing",
-    question: "How much is an unlimited racing wristband?",
-    answer:
-      "$49.99 plus tax per person for 2.5 hours of unlimited racing, from the moment your wristband is issued. Any day we are open.",
-  },
+  ...entriesIfOffered(
+    {
+      section: "pricing",
+      question: "Do you offer unlimited riding passes?",
+      answer:
+        "Yes, 2.5 hours of unlimited riding. The clock starts when the wristband is issued.",
+    },
+    {
+      section: "pricing",
+      question: "How much is an unlimited racing wristband?",
+      answer:
+        "$49.99 plus tax per person for 2.5 hours of unlimited racing, from the moment your wristband is issued. Any day we are open.",
+    },
+  ),
   {
     section: "pricing",
     question: "Do you offer family deals or bundle packages?",
-    answer:
-      "Yes. We run packages built for families and groups. The pricing page has the full list.",
+    answer: `Yes. Race tickets cost less each in a bundle, from ${SINGLE_TICKET.perRace} for one down to ${LARGEST_BUNDLE.perRace} each for ${LARGEST_BUNDLE.tickets}. The ${PARTY.name} package is ${PARTY.price} plus tax: 20 racing wristbands, 2 hours of organized racing and 3 hours in the private party room, which fits up to 60 guests.`,
   },
   {
     section: "pricing",
@@ -212,8 +222,7 @@ export const FAQS = [
   {
     section: "events",
     question: "Do you offer off-site bounce house rentals?",
-    answer:
-      "Yes, including setup. The Bounce House page has the available units and pricing.",
+    answer: "Yes, including setup. Call (281) 722-4468 for units and pricing.",
   },
 
   {
@@ -240,15 +249,15 @@ export const FAQS = [
     answer:
       "Yes, within seven days, as long as you speak to the front desk before you leave.",
   },
-  {
+  ...entriesIfOffered({
     section: "rules",
     question: "Can unlimited wristbands be used another day?",
     answer:
       "No. Unlimited passes do not roll over, and the time keeps running if you leave the premises.",
-  },
+  }),
   {
     section: "rules",
     question: "Do you refund weather interruptions?",
-    answer: "No. Unlimited passes also cannot be moved to a different day.",
+    answer: `No.${ifOffered(" Unlimited passes also cannot be moved to a different day.")}`,
   },
 ];
