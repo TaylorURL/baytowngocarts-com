@@ -1,13 +1,37 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button.jsx";
-import Icon from "../ui/Icon.jsx";
+import Field from "../ui/Field.jsx";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
+import { UNLIMITED_WRISTBAND_SPECIAL } from "../../constants/promos/SpecialConstants.js";
 
-const INPUT_CLASS =
-  "w-full px-4 py-3 bg-white border border-asphalt-200 rounded-md text-asphalt-900 focus:outline-none focus:ring-2 focus:ring-race-500 focus:border-race-500 transition-[border-color,box-shadow] duration-base";
+const EMAIL_LINK = (
+  <a
+    href={CONTACT_INFO.emailMailto}
+    className="break-words font-semibold text-[var(--fg-default)] underline underline-offset-4 hover:decoration-2"
+  >
+    {CONTACT_INFO.email}
+  </a>
+);
 
-const LABEL_CLASS =
-  "block text-xs font-display tracking-speedway uppercase text-asphalt-700 mb-2";
+/* Takes focus, because the button that opened it is gone. */
+const Ready = () => {
+  const headingRef = useRef(null);
+  useEffect(() => headingRef.current?.focus(), []);
+  return (
+    <div
+      role="status"
+      className="mt-8 border-t-4 border-race-600 bg-white p-6 sm:p-8"
+    >
+      <h3 ref={headingRef} tabIndex={-1} className="text-block outline-none">
+        Your email is ready to send
+      </h3>
+      <p className="mt-4 text-lg leading-relaxed text-[var(--fg-muted)]">
+        Press send in your mail app to send it to us. If it didn't open, write
+        directly to {EMAIL_LINK}.
+      </p>
+    </div>
+  );
+};
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -45,164 +69,104 @@ const ContactForm = () => {
     setSubmitted(true);
   };
 
-  if (submitted) {
-    return (
-      <div className="bg-green-50 border border-green-200 rounded-md p-8 text-center space-y-4">
-        <Icon
-          name="check-circle"
-          className="h-12 w-12 text-green-600 mx-auto"
-        />
-        <h3 className="text-lg font-bold text-green-900">
-          Your email is ready to send
-        </h3>
-        <p className="text-green-700 text-sm">
-          Press send in your mail app to send it to us. If it didn't open, write
-          directly to{" "}
-          <a
-            href={`mailto:${CONTACT_INFO.email}`}
-            className="underline font-medium"
-          >
-            {CONTACT_INFO.email}
-          </a>
-          .
-        </p>
-      </div>
-    );
-  }
+  if (submitted) return <Ready />;
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-md border border-asphalt-200 bg-asphalt-50 p-6">
-        <h3 className="text-xs font-display tracking-speedway uppercase text-race-600 mb-2">
-          Booking a party room?
-        </h3>
-        <p className="text-asphalt-700 text-sm leading-relaxed">
-          The fastest path is a phone call:{" "}
-          <a
-            href={CONTACT_INFO.phoneTel}
-            className="text-race-600 hover:text-race-700 font-bold tabular-nums"
-          >
-            {CONTACT_INFO.phone}
-          </a>
-          . Or fill this in and we'll reach back the same day.
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label htmlFor="name" className={LABEL_CLASS}>
-              Full Name *
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              autoComplete="name"
-              required
-              value={formData.name}
-              onChange={handleChange}
-              className={INPUT_CLASS}
-            />
-          </div>
-          <div>
-            <label htmlFor="email" className={LABEL_CLASS}>
-              Email *
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              autoComplete="email"
-              required
-              value={formData.email}
-              onChange={handleChange}
-              className={INPUT_CLASS}
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label htmlFor="phone" className={LABEL_CLASS}>
-              Phone *
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              autoComplete="tel"
-              required
-              value={formData.phone}
-              onChange={handleChange}
-              className={INPUT_CLASS}
-            />
-          </div>
-          <div>
-            <label htmlFor="eventDate" className={LABEL_CLASS}>
-              Date in Mind
-            </label>
-            <input
-              type="date"
-              id="eventDate"
-              name="eventDate"
-              value={formData.eventDate}
-              onChange={handleChange}
-              className={INPUT_CLASS}
-            />
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="eventType" className={LABEL_CLASS}>
-            What's It For? *
-          </label>
-          <select
-            id="eventType"
-            name="eventType"
+    <>
+      <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-[var(--fg-muted)]">
+        Send request opens an email in your mail app with these details filled
+        in. You can also write to {EMAIL_LINK}.
+      </p>
+      <form onSubmit={handleSubmit} className="mt-8 grid gap-6 sm:grid-cols-2">
+        <Field id="name" label="Full name">
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autoComplete="name"
             required
-            value={formData.eventType}
+            value={formData.name}
             onChange={handleChange}
-            className={INPUT_CLASS}
-          >
-            <option value="">Pick One</option>
-            <option value="birthday-party">Birthday Party (Party Room)</option>
-            <option value="corporate-event">Corporate / Team Outing</option>
-            <option value="unlimited-wristband">
-              Unlimited Racing Wristband
-            </option>
-            <option value="bounce-rental">Off-Site Bounce House Rental</option>
-            <option value="general">General Question</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="message" className={LABEL_CLASS}>
-            Anything We Should Know
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={5}
-            value={formData.message}
-            onChange={handleChange}
-            className={INPUT_CLASS}
-            placeholder="Guest count, ages, time of day, allergies, special requests…"
           />
+        </Field>
+        <Field id="email" label="Email">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autoComplete="email"
+            required
+            value={formData.email}
+            onChange={handleChange}
+          />
+        </Field>
+        <Field id="phone" label="Phone">
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            autoComplete="tel"
+            required
+            value={formData.phone}
+            onChange={handleChange}
+          />
+        </Field>
+        <Field id="eventDate" label="Date in mind (optional)">
+          <input
+            type="date"
+            id="eventDate"
+            name="eventDate"
+            value={formData.eventDate}
+            onChange={handleChange}
+          />
+        </Field>
+        <div className="sm:col-span-2">
+          <Field id="eventType" label="What's it for?">
+            <select
+              id="eventType"
+              name="eventType"
+              required
+              value={formData.eventType}
+              onChange={handleChange}
+            >
+              <option value="">Pick one</option>
+              <option value="birthday-party">
+                Birthday Party (Party Room)
+              </option>
+              <option value="corporate-event">Corporate / Team Outing</option>
+              {UNLIMITED_WRISTBAND_SPECIAL.isOffered && (
+                <option value="unlimited-wristband">
+                  Unlimited Racing Wristband
+                </option>
+              )}
+              <option value="bounce-rental">
+                Off-Site Bounce House Rental
+              </option>
+              <option value="general">General Question</option>
+              <option value="other">Other</option>
+            </select>
+          </Field>
         </div>
-
-        <Button
-          type="submit"
-          variant="primary"
-          fullWidth
-          className="flex items-center justify-center"
-        >
-          <Icon name="send" className="h-5 w-5" />
-          <span>Send Request</span>
+        <div className="sm:col-span-2">
+          <Field
+            id="message"
+            label="Anything we should know (optional)"
+            hint="Guest count, ages, time of day, allergies, special requests"
+          >
+            <textarea
+              id="message"
+              name="message"
+              rows={5}
+              value={formData.message}
+              onChange={handleChange}
+            />
+          </Field>
+        </div>
+        <Button type="submit" className="sm:col-span-2 sm:justify-self-start">
+          Send request
         </Button>
       </form>
-    </div>
+    </>
   );
 };
 
