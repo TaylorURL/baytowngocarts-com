@@ -38,16 +38,13 @@ const decimalPlaces = (value) => {
 };
 
 /* Shared by the static figure and its count-up animation, so both use the same decimals.
-   Returns (value) => string; `separator` replaces the thousands comma. */
-export const countFormatter = (from, to, separator = "") => {
+   Returns (value) => string. */
+export const countFormatter = (from, to) => {
   const places = Math.max(decimalPlaces(from), decimalPlaces(to));
   const options = {
-    useGrouping: !!separator,
+    useGrouping: false,
     minimumFractionDigits: places,
     maximumFractionDigits: places,
   };
-  return (value) => {
-    const formatted = Intl.NumberFormat("en-US", options).format(value);
-    return separator ? formatted.replace(/,/g, separator) : formatted;
-  };
+  return (value) => Intl.NumberFormat("en-US", options).format(value);
 };

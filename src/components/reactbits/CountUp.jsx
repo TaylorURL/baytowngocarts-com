@@ -9,20 +9,14 @@ const Counter = lazy(withBuildRefresh(() => import("./CountUpMotion.jsx")));
 /* The starting figure ships in the page, so the tile never shows a bare currency sign.
    The count starts once the page has arrived. */
 const CountUp = (props) => {
-  const {
-    to,
-    from = 0,
-    direction = "up",
-    separator = "",
-    className = "",
-  } = props;
+  const { to, from = 0, direction = "up", className = "" } = props;
   const [settled, setSettled] = useState(false);
 
   useEffect(() => whenStill(() => setSettled(true)), []);
 
   const held = (
     <span className={className}>
-      {countFormatter(from, to, separator)(direction === "down" ? to : from)}
+      {countFormatter(from, to)(direction === "down" ? to : from)}
     </span>
   );
 
