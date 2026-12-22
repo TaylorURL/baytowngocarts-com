@@ -14,15 +14,11 @@ const VARIANTS = {
   light: "bg-chalk text-asphalt-950 hover:bg-asphalt-200",
   outlineLight:
     "border-2 border-chalk text-chalk hover:bg-chalk hover:text-asphalt-950",
-  ignite: "bg-ignite-500 text-asphalt-950 hover:bg-ignite-400",
-  ghost: "text-asphalt-700 hover:bg-asphalt-100/60 hover:text-asphalt-900",
 };
 
 const SIZES = {
   sm: "min-h-11 px-5 text-base",
   md: "min-h-[3.25rem] px-6 text-lg",
-  lg: "min-h-14 px-8 text-lg",
-  xl: "min-h-16 px-10 text-xl",
 };
 
 const Button = ({
