@@ -251,28 +251,6 @@
   --focus-ring: var(--color-race-500);
 }
 
-[data-theme="gray"] {
-  --bg-default: var(--color-gray-100);
-  --bg-elevated: var(--color-white);
-  --bg-sunken: var(--color-gray-200);
-
-  --fg-default: var(--color-gray-900);
-  --fg-muted: var(--color-gray-600);
-  --fg-subtle: var(--color-gray-500);
-
-  --border-default: var(--color-gray-300);
-  --border-strong: var(--color-gray-400);
-
-  --field-bg: var(--color-white);
-  --field-fg: var(--color-gray-900);
-  --field-placeholder: var(--color-gray-600);
-  --fg-error: var(--color-race-700);
-  --field-border: var(--color-gray-500);
-  --field-border-hv: var(--color-gray-700);
-
-  --focus-ring: var(--color-race-600);
-}
-
 /* The focus ring is lighter here: race-500 on asphalt-900 doesn't reach 3:1 contrast. */
 [data-theme="dark"] {
   --bg-default: var(--color-asphalt-950);
