@@ -31,8 +31,7 @@ const SelectionBar = ({ totalItems, totalPrice, onAdd, onCheckout }) => {
     <div
       ref={barRef}
       data-theme="light"
-      inert={isOpen ? undefined : ""}
-      className={`fixed bottom-0 left-0 right-0 z-docked border-t-4 border-race-600 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 transition-transform duration-base ${isOpen ? "translate-y-0" : "translate-y-full"}`}
+      className={`fixed bottom-0 left-0 right-0 z-docked border-t-4 border-race-600 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 transition-[transform,visibility] duration-base ${isOpen ? "translate-y-0" : "invisible translate-y-full"}`}
     >
       <div className="page-wrap flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-2xl tabular-nums">

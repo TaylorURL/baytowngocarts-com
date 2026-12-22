@@ -31,11 +31,11 @@ const BouncePanel = () => (
           </h2>
           <PriceTable
             caption="Bounce house pass prices"
-            columns={["Pass", "Days", "Per person"]}
+            columns={["Pass", "Days", "Price"]}
             rows={PASS_ROWS}
           />
           <p className="border-t border-[var(--border-default)] pt-5 text-lg">
-            Buy bounce passes at the track.
+            Prices are per person. Buy bounce passes at the track.
           </p>
         </div>
         <div className="lg:col-span-5">

@@ -77,7 +77,7 @@ const TicketsPanel = ({ renderStepper }) => (
               detail: (
                 <>
                   {product.perRace}
-                  <span className="sm:hidden"> per race</span>
+                  <span className="sm:hidden"> each</span>
                 </>
               ),
               price: product.price,

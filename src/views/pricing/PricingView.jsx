@@ -45,11 +45,15 @@ const BIGGEST_BUNDLE = STRIPE_PRODUCTS.at(-1);
 const [PARTY] = STRIPE_PARTY_PACKAGES;
 const SHORT_BOUNCE = BOUNCE_PRICING[1];
 
+const TAX_LINE = "Prices are before 8.25% Texas sales tax.";
+const DISCOUNT_LINE = "15 or more items in one order: 10% off.";
+
 /* Each tab's panel and the one price painted on its wing. */
 const TABS = [
   {
     key: "individual",
     label: "Race tickets",
+    description: `${TAX_LINE} ${DISCOUNT_LINE}`,
     Panel: TicketsPanel,
     wing: {
       tone: "red",
@@ -61,6 +65,7 @@ const TABS = [
   {
     key: "parties",
     label: "Parties",
+    description: `${TAX_LINE} ${DISCOUNT_LINE}`,
     Panel: PartyPanel,
     wing: {
       tone: "white",
@@ -72,6 +77,7 @@ const TABS = [
   {
     key: "bounce",
     label: "Bounce house",
+    description: TAX_LINE,
     Panel: BouncePanel,
     wing: {
       tone: "blue",
@@ -180,7 +186,7 @@ const PricingView = () => {
     />
   );
 
-  const { Panel, wing } = activeTab;
+  const { Panel, wing, description } = activeTab;
 
   return (
     <>
@@ -189,8 +195,12 @@ const PricingView = () => {
         compact
         heading="Prices"
         crumbs={metadata.crumbs}
-        description="Before 8.25% Texas sales tax. 15 or more items in one order: 10% off."
-        aside={<Wing size="lg" {...wing} />}
+        description={description}
+        aside={
+          <div className="pt-6 lg:pt-0">
+            <Wing size="lg" className="lg:[--wing-size:1.25rem]" {...wing} />
+          </div>
+        }
       />
 
       <div data-theme="dark">

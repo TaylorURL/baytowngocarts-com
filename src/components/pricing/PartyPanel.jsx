@@ -11,6 +11,13 @@ import OrderLine from "./OrderLine.jsx";
 const PACKAGES = STRIPE_PARTY_PACKAGES.filter((p) => !p.isUpgrade);
 const UPGRADES = STRIPE_PARTY_PACKAGES.filter((p) => p.isUpgrade);
 
+const UPGRADE_DETAILS = {
+  prod_party_bounce_upgrade: "A bounce house for the kids, plus game tables.",
+  prod_party_race_together:
+    "Your group races at the same time, not split with the public.",
+  prod_party_private_track: "Two hours of track time with no public riders.",
+};
+
 const INCLUDED = [
   {
     label: "Racing",
@@ -85,7 +92,7 @@ const PartyPanel = ({ renderStepper }) => (
               <PartyLine
                 key={product.id}
                 product={product}
-                detail={`${product.features.slice(0, 2).join(". ")}.`}
+                detail={UPGRADE_DETAILS[product.id]}
                 renderStepper={renderStepper}
               />
             ))}

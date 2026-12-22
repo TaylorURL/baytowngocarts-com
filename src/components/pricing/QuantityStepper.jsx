@@ -1,8 +1,8 @@
 import Icon from "../ui/Icon.jsx";
 
 const STEP =
-  "flex h-11 w-11 items-center justify-center hover:bg-[var(--border-default)]";
-const COUNT = "h-11 w-11 text-center text-lg font-semibold tabular-nums";
+  "flex h-11 w-11 shrink-0 items-center justify-center hover:bg-[var(--border-default)]";
+const COUNT = "h-11 w-9 text-center text-lg font-semibold tabular-nums";
 
 /* Minus, count and plus in one box. With `onChange` the count is a field to type in; without it, it only shows. */
 const QuantityStepper = ({
@@ -30,7 +30,7 @@ const QuantityStepper = ({
         aria-label={`${productName} quantity`}
         value={quantity}
         onChange={onChange}
-        className={`${COUNT} bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
+        className={`${COUNT} !w-9 !min-h-0 !border-0 !bg-transparent !p-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
       />
     ) : (
       <span className={`${COUNT} leading-[2.75rem]`} aria-live="polite">
