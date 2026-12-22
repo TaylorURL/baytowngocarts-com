@@ -12,7 +12,7 @@ import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 export const metadata = {
   title: "About Speedway 146 | Baytown Go-Kart Track",
   description:
-    "Speedway 146 has run outdoor kart racing in Baytown since 2019. The track, the karts, the safety rules and the people running the heats.",
+    "Speedway 146 has run outdoor kart racing in Baytown since 2019. The track, the painted karts, the height each one needs and how a five-minute race is timed.",
   canonical: "/about",
   heroImage: "/images/14.webp",
   robots: "index, follow",
@@ -20,7 +20,7 @@ export const metadata = {
   openGraph: {
     "og:title": "About Speedway 146 | Baytown Go-Kart Track",
     "og:description":
-      "Speedway 146 has run outdoor kart racing in Baytown since 2019. The track, the karts, the safety rules and the people running the heats.",
+      "Speedway 146 has run outdoor kart racing in Baytown since 2019. The track, the painted karts, the height each one needs and how a five-minute race is timed.",
     "og:url": SITE_URL + "/about",
     "og:image": SHARE_IMAGE,
     "og:type": "website",
