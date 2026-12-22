@@ -9,7 +9,7 @@ const OrderLine = ({ name, detail, price, children }) => (
       <p className="min-w-[10rem] flex-1 leading-snug text-[var(--fg-muted)]">
         {detail}
       </p>
-      <div className="flex items-center gap-2">{children}</div>
+      <div className="ml-auto flex items-center gap-2">{children}</div>
     </div>
   </li>
 );

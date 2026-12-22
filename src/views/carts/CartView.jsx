@@ -163,7 +163,7 @@ const CartPage = ({ children }) => (
       heading="Your cart"
       crumbs={metadata.crumbs}
     />
-    <Band surface="concrete" className="min-h-[60vh] pb-20 lg:pb-28">
+    <Band surface="concrete" className="min-h-[45vh] pb-20 lg:pb-28">
       <div className="page-wrap">{children}</div>
     </Band>
   </>

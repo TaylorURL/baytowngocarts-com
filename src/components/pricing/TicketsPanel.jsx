@@ -74,7 +74,12 @@ const TicketsPanel = ({ renderStepper }) => (
             rows={STRIPE_PRODUCTS.map((product) => ({
               key: product.id,
               label: product.name.toLowerCase(),
-              detail: product.perRace,
+              detail: (
+                <>
+                  {product.perRace}
+                  <span className="sm:hidden"> per race</span>
+                </>
+              ),
               price: product.price,
               action: renderStepper(product),
             }))}
