@@ -83,7 +83,7 @@ const Header = () => {
                 to={item.href}
                 onClick={scrollToTop}
                 aria-current={isActive ? "page" : undefined}
-                className="nav-link px-3 xl:px-4"
+                className="nav-link px-2.5 xl:px-4"
               >
                 {item.label}
               </Link>
@@ -91,7 +91,7 @@ const Header = () => {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-1 lg:flex xl:gap-3">
           {user ? (
             <div className="relative" ref={userMenuRef}>
               <button

@@ -38,7 +38,7 @@ const HeroSection = () => (
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-5 lg:mt-0 lg:block">
+      <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-5 lg:mt-0 lg:block">
         <Wing
           settles
           tone="red"

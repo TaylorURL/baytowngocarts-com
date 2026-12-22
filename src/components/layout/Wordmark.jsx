@@ -14,7 +14,7 @@ const Wordmark = ({ to, onNavigate }) => {
         height="560"
         className="h-12 w-auto lg:h-14"
       />
-      <span className="whitespace-nowrap font-display text-xl leading-none text-chalk lg:text-2xl">
+      <span className="whitespace-nowrap font-display text-xl leading-none text-chalk xl:text-2xl">
         Speedway 146
       </span>
     </span>
