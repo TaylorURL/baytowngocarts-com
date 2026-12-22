@@ -7,14 +7,12 @@ import {
   formatCents,
 } from "../../utils/format/FormatUtility.js";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import Icon from "../../components/ui/Icon.jsx";
 import PageHero from "../../components/layout/PageHero.jsx";
+import Band from "../../components/ui/Band.jsx";
+import Button from "../../components/ui/Button.jsx";
+import FactList from "../../components/ui/FactList.jsx";
+import { Skeleton, SkeletonRegion } from "../../components/ui/Skeleton.jsx";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
-import {
-  OrderCardSkeleton,
-  Skeleton,
-  SkeletonRegion,
-} from "../../components/ui/Skeleton.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
@@ -35,181 +33,107 @@ export const metadata = {
   },
 };
 
-const OrdersHero = ({ count }) => (
-  <PageHero
-    badge="Your Account"
-    heading={
-      <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-chalk leading-[0.95] tracking-tight">
-        My <span className="text-race-500">Purchases</span>
-      </h1>
-    }
-    crumbs={metadata.crumbs}
-    description="Race tickets, party packages, and bookings. Anything paid for shows up here."
-    backgroundImage="/images/21.webp"
-  >
-    <div className="mt-8 flex flex-wrap justify-center gap-4">
-      <div className="flex items-center gap-3 bg-asphalt-800/80 px-5 py-2.5 rounded-md border border-race-600/50">
-        <Icon
-          name="shopping-bag"
-          className="h-5 w-5 text-race-400"
-          aria-hidden="true"
-        />
-        <span className="text-chalk font-display tracking-speedway uppercase text-xs">
-          {count === null ? (
-            <Skeleton className="inline-block h-3 w-16 align-middle" />
-          ) : (
-            <>
-              <span className="text-race-400 mr-1 tabular-nums">{count}</span>
-              {count === 1 ? "Order" : "Orders"}
-            </>
-          )}
-        </span>
-      </div>
-    </div>
-  </PageHero>
+const RACE_DAY = [
+  {
+    label: "Check-in",
+    value: "Give the front desk your order number and a valid ID.",
+  },
+  { label: "Waivers", value: "Signed in person at the front desk." },
+  {
+    label: "Tickets",
+    value:
+      "Use them the same day, or within seven days if you speak to the front desk before you leave.",
+  },
+  {
+    label: "Parties",
+    value: (
+      <>
+        Call{" "}
+        <a
+          href={CONTACT_INFO.phoneTel}
+          className="whitespace-nowrap font-semibold underline underline-offset-4"
+        >
+          {CONTACT_INFO.phone}
+        </a>{" "}
+        to set or change your date.
+      </>
+    ),
+  },
+];
+
+const ROW =
+  "grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 border-t border-[var(--border-default)] py-5 sm:grid-cols-[11rem_1fr_7rem] sm:gap-x-8";
+
+const OrdersPage = ({ children }) => (
+  <>
+    <RouteMeta metadata={metadata} />
+    <PageHero
+      compact
+      heading="My purchases"
+      crumbs={metadata.crumbs}
+      description="Race tickets and party packages you have paid for online."
+    />
+    <Band surface="concrete" className="py-12 lg:py-20">
+      <div className="page-wrap">{children}</div>
+    </Band>
+  </>
 );
 
 const LoadingState = () => (
-  <div className="w-full -mt-20">
-    <RouteMeta metadata={metadata} />
-    <OrdersHero count={null} />
-    <section className="py-20 bg-asphalt-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <SkeletonRegion
-            label="Loading orders"
-            className="grid grid-cols-1 gap-6"
-          >
-            <OrderCardSkeleton />
-            <OrderCardSkeleton />
-            <OrderCardSkeleton />
-          </SkeletonRegion>
+  <OrdersPage>
+    <SkeletonRegion label="Loading orders" className="max-w-[52rem]">
+      {[0, 1, 2].map((row) => (
+        <div key={row} className={ROW}>
+          <Skeleton className="h-6 w-28" />
+          <Skeleton className="h-6 w-full max-w-48" />
+          <Skeleton className="h-8 w-24" />
         </div>
-      </div>
-    </section>
-  </div>
+      ))}
+    </SkeletonRegion>
+  </OrdersPage>
 );
 
-const EmptyOrdersState = () => (
-  <div className="max-w-2xl mx-auto" data-aos="fade">
-    <div className="bg-white rounded-lg border border-asphalt-200 shadow-track p-12 text-center">
-      <div className="bg-race-600/10 ring-1 ring-race-500/20 w-20 h-20 rounded-md flex items-center justify-center mx-auto mb-6">
-        <Icon name="package" className="h-10 w-10 text-race-500" />
+const NoticeState = ({ title, children, action }) => (
+  <OrdersPage>
+    <h2 className="text-section">{title}</h2>
+    <p className="mb-8 mt-5 max-w-[36rem] text-lg leading-relaxed text-[var(--fg-muted)]">
+      {children}
+    </p>
+    {action}
+  </OrdersPage>
+);
+
+const OrderRow = ({ order }) => (
+  <li>
+    <Link
+      to={`/purchase/${order.id}`}
+      className={`${ROW} group items-start hover:border-[var(--fg-default)]`}
+    >
+      <div>
+        <p className="font-semibold leading-snug">
+          {formatShortDateTime(order.created_at)}
+        </p>
+        <div className="mt-2">
+          <StatusBadge status={order.status} />
+        </div>
       </div>
-      <h2 className="text-2xl font-bold text-asphalt-900 mb-3">
-        No orders yet.
-      </h2>
-      <p className="text-asphalt-600 mb-8">
-        Once you book race tickets, party packages or unlimited wristbands, they
-        show up here for easy check-in at the front desk.
+      <div className="order-last col-span-2 sm:order-none sm:col-span-1">
+        <ul className="text-lg leading-snug">
+          {order.items.map((item, idx) => (
+            <li key={idx}>
+              {item.quantity} × {item.product_name}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 tabular-nums underline underline-offset-4 group-hover:no-underline">
+          Order {order.order_number}
+        </p>
+      </div>
+      <p className="text-right font-display text-block tabular-nums">
+        {formatCents(order.total_amount)}
       </p>
-      <Link
-        to="/pricing"
-        className="inline-flex bg-race-600 hover:bg-race-500 text-chalk px-8 py-4 rounded-md font-display tracking-speedway uppercase text-sm shadow-race transition duration-base ease-snap active:scale-95"
-      >
-        See Pricing
-      </Link>
-    </div>
-  </div>
-);
-
-const OrderCard = ({ order, index }) => (
-  <Link
-    to={`/purchase/${order.id}`}
-    data-aos="fade"
-    data-aos-delay={index * 50}
-    className="group block bg-white rounded-lg border border-asphalt-200 shadow-track p-6 hover:shadow-lift hover:border-race-300 hover:-translate-y-0.5 transition-[box-shadow,border-color,transform] duration-base ease-snap active:scale-[0.99] cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-race-500"
-  >
-    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-      <div className="flex-1">
-        <div className="flex items-start gap-4 mb-4">
-          <div className="bg-race-50 p-3 rounded-md flex-shrink-0">
-            <Icon name="shopping-bag" className="h-6 w-6 text-race-600" />
-          </div>
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-2 flex-wrap">
-              <h3 className="text-xl font-bold text-asphalt-900 tabular-nums">
-                Order #{order.order_number}
-              </h3>
-            </div>
-            <div className="mb-3 space-y-1">
-              {order.items.map((item, idx) => (
-                <div key={idx} className="text-asphalt-700 text-sm">
-                  · {item.product_name} × {item.quantity}
-                </div>
-              ))}
-              <div className="text-asphalt-600 text-sm font-semibold mt-2 tabular-nums">
-                {order.total_quantity} items
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-4 items-center">
-              <div className="flex items-center gap-2 text-asphalt-600">
-                <Icon name="calendar" className="h-4 w-4" />
-                <span className="text-sm tabular-nums">
-                  {formatShortDateTime(order.created_at)}
-                </span>
-              </div>
-              <StatusBadge status={order.status} size="lg" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="flex items-center justify-between lg:justify-end gap-4">
-        <div className="text-right">
-          <div className="font-display text-4xl text-race-600 tracking-wide tabular-nums">
-            {formatCents(order.total_amount)}
-          </div>
-        </div>
-        <div className="bg-race-50 p-2 rounded-md group-hover:bg-race-600 transition-colors duration-base ease-snap">
-          <Icon
-            name="chevron-right"
-            className="h-6 w-6 text-race-600 group-hover:text-chalk group-hover:translate-x-0.5 transition-[color,transform] duration-base ease-snap"
-          />
-        </div>
-      </div>
-    </div>
-  </Link>
-);
-
-const HelpInfoCards = () => (
-  <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5" data-aos="fade">
-    <div className="bg-asphalt-50 rounded-lg p-6 border border-asphalt-200">
-      <div className="flex items-start gap-4">
-        <div className="bg-race-600 p-3 rounded-md flex-shrink-0">
-          <Icon name="package" className="h-5 w-5 text-chalk" />
-        </div>
-        <div>
-          <h3 className="font-display tracking-speedway uppercase text-sm text-asphalt-900 mb-2">
-            How orders work
-          </h3>
-          <ul className="text-asphalt-700 text-sm space-y-1.5">
-            <li>· Click an order to see the full breakdown.</li>
-            <li>· Order number is what staff scans at check-in.</li>
-            <li>· Bring valid ID. Waivers are signed in person.</li>
-            <li>· Race tickets roll over 7 days if you ask before leaving.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div className="bg-asphalt-50 rounded-lg p-6 border border-asphalt-200">
-      <div className="flex items-start gap-4">
-        <div className="bg-race-600 p-3 rounded-md flex-shrink-0">
-          <Icon name="flag" className="h-5 w-5 text-chalk" />
-        </div>
-        <div>
-          <h3 className="font-display tracking-speedway uppercase text-sm text-asphalt-900 mb-2">
-            Ready to race
-          </h3>
-          <ul className="text-asphalt-700 text-sm space-y-1.5">
-            <li>· Walk-ins welcome any open hour.</li>
-            <li>· 5-minute heats, kids and adults raced separately.</li>
-            <li>· Hair tied back, closed-toe shoes recommended.</li>
-            <li className="tabular-nums">· Call: {CONTACT_INFO.phone}</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
+    </Link>
+  </li>
 );
 
 export default function PurchasesView() {
@@ -218,6 +142,7 @@ export default function PurchasesView() {
   const location = useLocation();
   const [purchases, setPurchases] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -230,6 +155,7 @@ export default function PurchasesView() {
     let cancelled = false;
     const fetchUserData = async () => {
       setIsLoading(true);
+      setFailed(false);
       try {
         const { data, error } = await (
           await supabaseClient()
@@ -242,6 +168,7 @@ export default function PurchasesView() {
         if (!cancelled) setPurchases(data || []);
       } catch (error) {
         console.error("Error fetching user data:", error);
+        if (!cancelled) setFailed(true);
       } finally {
         if (!cancelled) setIsLoading(false);
       }
@@ -254,36 +181,51 @@ export default function PurchasesView() {
 
   if (loading || isLoading) return <LoadingState />;
 
+  if (failed) {
+    return (
+      <NoticeState
+        title="Your orders didn't load"
+        action={
+          <Button onClick={() => window.location.reload()}>Try again</Button>
+        }
+      >
+        Try again, or call {CONTACT_INFO.phone} and we'll look up your order.
+      </NoticeState>
+    );
+  }
+
+  if (purchases.length === 0) {
+    return (
+      <NoticeState
+        title="No orders yet"
+        action={<Button to="/pricing">See pricing</Button>}
+      >
+        Race tickets and party packages you buy online are listed here, with the
+        order number to give the front desk.
+      </NoticeState>
+    );
+  }
+
   return (
-    <div className="w-full -mt-20">
-      <RouteMeta metadata={metadata} />
-      <OrdersHero count={purchases.length} />
-      <section className="py-20 bg-asphalt-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            {purchases.length === 0 ? (
-              <EmptyOrdersState />
-            ) : (
-              <div>
-                <div className="text-center mb-10" data-aos="fade">
-                  <h2 className="text-3xl font-bold text-asphalt-900 mb-2">
-                    Order History
-                  </h2>
-                  <p className="text-asphalt-600">
-                    Newest first. Click any order for the full breakdown.
-                  </p>
-                </div>
-                <div className="grid grid-cols-1 gap-6">
-                  {purchases.map((order, index) => (
-                    <OrderCard key={order.id} order={order} index={index} />
-                  ))}
-                </div>
-                <HelpInfoCards />
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-    </div>
+    <OrdersPage>
+      <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
+        <section aria-labelledby="orders">
+          <h2 id="orders" className="text-block mb-5">
+            Orders
+          </h2>
+          <ul className="border-b border-[var(--border-default)]">
+            {purchases.map((order) => (
+              <OrderRow key={order.id} order={order} />
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="race-day">
+          <h2 id="race-day" className="text-block mb-5">
+            On race day
+          </h2>
+          <FactList items={RACE_DAY} />
+        </section>
+      </div>
+    </OrdersPage>
   );
 }
