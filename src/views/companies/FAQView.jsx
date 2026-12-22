@@ -212,8 +212,9 @@ const FAQView = () => {
   return (
     <>
       <RouteMeta metadata={metadata} />
-      {/* A shallower photo on phones, so the first question stays on the first screen. */}
-      <div className="max-lg:[&_.photo-fill]:aspect-[5/2]">
+      {/* A shallower photo on phones, so the first question stays on the first screen;
+          from lg the short text sits level with the middle of the photo. */}
+      <div className="max-lg:[&_.photo-fill]:aspect-[5/2] lg:[&_.page-half-start]:self-center">
         <PageHero
           compact
           surface="night"
