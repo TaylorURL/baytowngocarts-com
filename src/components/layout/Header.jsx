@@ -194,20 +194,36 @@ const Header = () => {
       >
         <nav aria-label="Menu" className="page-wrap w-full py-4">
           {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.label}
-              to={item.href}
-              aria-current={
-                location.pathname === item.href ? "page" : undefined
-              }
-              className="flex min-h-14 items-center border-b border-white/15 font-display text-3xl text-chalk aria-[current=page]:text-race-400"
-              onClick={() => {
-                closeMenu();
-                scrollToTop();
-              }}
-            >
-              {item.label}
-            </Link>
+            <div key={item.label} className="border-b border-white/15">
+              <Link
+                to={item.href}
+                aria-current={
+                  location.pathname === item.href ? "page" : undefined
+                }
+                className="flex min-h-14 items-center font-display text-3xl text-chalk aria-[current=page]:text-race-400"
+                onClick={() => {
+                  closeMenu();
+                  scrollToTop();
+                }}
+              >
+                {item.label}
+              </Link>
+              {item.panel && (
+                <ul className="-mt-1 grid grid-cols-2 gap-x-4 pb-2">
+                  {item.panel.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        to={link.href}
+                        onClick={closeMenu}
+                        className="flex min-h-11 items-center leading-tight text-asphalt-200"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           ))}
         </nav>
         <div className="page-wrap mt-auto w-full pb-6">
