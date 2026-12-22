@@ -3,6 +3,7 @@ import {
   STRIPE_PARTY_PACKAGES,
   STRIPE_PRODUCTS,
 } from "../../constants/checkout/StripeConstants.js";
+import { FULL_HERO_SIZES } from "../../utils/images/ImageUtility.js";
 import Button from "../ui/Button.jsx";
 import OpenState from "../ui/OpenState.jsx";
 import Photo from "../ui/Photo.jsx";
@@ -64,7 +65,7 @@ const HeroSection = () => (
         {...PHOTOS.grid}
         tall={PHOTOS.sams}
         alt="Drivers in blue winged karts on the floodlit track"
-        sizes="100vw"
+        sizes={FULL_HERO_SIZES}
         loading="eager"
         fetchpriority="high"
         decoding="async"

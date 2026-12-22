@@ -5,6 +5,7 @@ import GallerySection from "../../components/sections/GallerySection.jsx";
 import PartySection from "../../components/sections/PartySection.jsx";
 import TestimonialSection from "../../components/sections/TestimonialSection.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import { FULL_HERO_SIZES } from "../../utils/images/ImageUtility.js";
 import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
@@ -14,7 +15,7 @@ export const metadata = {
   canonical: "/",
   heroImage: "/images/14.webp",
   heroImageTall: "/images/16.webp",
-  heroSizes: "100vw",
+  heroSizes: FULL_HERO_SIZES,
   robots: "index, follow",
   crumbs: [],
   openGraph: {
