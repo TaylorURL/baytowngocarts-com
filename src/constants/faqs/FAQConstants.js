@@ -116,7 +116,7 @@ export const FAQS = [
     question: "Is there a minimum age to drive a kart?",
     showsHeights: true,
     answer:
-      "There is no age requirement, but we suggest a minimum of five for anyone riding alone. The limit is height: 53 inches or taller for Adult Karts, 40 inches or taller for Kiddie Karts. On a Double-Seater the driver must be 53 inches or taller and the passenger 33 inches or taller.",
+      "No, but we suggest a minimum age of five for anyone riding alone. Karts go by height: 53 inches or taller for Adult Karts, 40 inches or taller for Kiddie Karts. On a Double-Seater the driver must be 53 inches or taller and the passenger 33 inches or taller. Pregnant women and people with medical conditions cannot race, whatever their age or height.",
   },
   {
     section: "racing",
