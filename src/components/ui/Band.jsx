@@ -5,7 +5,7 @@ const SURFACES = { night: "dark", concrete: "concrete", royal: "royal" };
 const Band = ({
   surface = "night",
   labelledBy,
-  className = "py-20 lg:py-28",
+  className = "py-14 lg:py-28",
   children,
 }) => (
   <section

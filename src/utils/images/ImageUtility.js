@@ -4,8 +4,14 @@
 const VARIANT_WIDTHS = [480, 720, 768, 960];
 const LOGO_WIDTHS = [128, 256];
 
-/* How wide PageHero paints its photo. HeadUtility preloads with the same string. */
+/* How wide each hero paints its photo: the home page full width, PageHero in a split.
+   The painted photo and its preload both read these, so they ask for the same file. */
+export const FULL_HERO_SIZES = "100vw";
 export const SPLIT_HERO_SIZES = "(min-width: 1024px) 42vw, 100vw";
+
+/* Where an upright photo replaces the wide one, and the rest. */
+export const TALL_MEDIA = "(max-width: 639.98px)";
+export const WIDE_MEDIA = "(min-width: 640px)";
 
 /* The srcset for the wordmark, which ships at its own smaller widths. */
 export function logoSrcSet(src, intrinsicWidth) {

@@ -6,6 +6,12 @@ export const PHOTOS = {
     height: 1200,
     alt: "Two drivers side by side in blue winged karts on the floodlit track",
   },
+  sams: {
+    src: "/images/16.webp",
+    width: 1600,
+    height: 2400,
+    alt: "A driver grinning over the wheel of a blue winged kart at night",
+  },
   crew: {
     src: "/images/15.webp",
     width: 1600,
@@ -23,11 +29,14 @@ export const PHOTOS = {
     width: 1200,
     height: 1800,
     alt: "A driver at the wheel of black kart 41 under its red and white wing",
+    number: "41",
+    sponsor: "KV Weld Motorsports",
   },
   blueKart: {
     src: "/images/21.webp",
     width: 1600,
     height: 2400,
     alt: "A driver leaning into a turn in a blue winged kart",
+    sponsor: "Sam's Express",
   },
 };
