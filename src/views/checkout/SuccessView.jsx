@@ -10,7 +10,6 @@ import { supabaseClient } from "../../services/supabase/SupabaseService";
 import { useCart } from "../../hooks/carts/useCart";
 import { priceStringToCents } from "../../utils/pricing/PricingUtility.js";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Order Confirmed | Speedway 146 Baytown",
@@ -19,14 +18,6 @@ export const metadata = {
   canonical: "/success",
   robots: "noindex, nofollow",
   crumbs: [{ name: "Order Confirmed", path: "/success" }],
-  openGraph: {
-    "og:title": "Order Confirmed | Speedway 146 Baytown",
-    "og:description":
-      "Your Speedway 146 order is confirmed. Bring the receipt and a valid ID to the gate, and sign the waiver in person before you race.",
-    "og:url": SITE_URL + "/success",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const ACTIONS = "mt-6 flex flex-col gap-3";

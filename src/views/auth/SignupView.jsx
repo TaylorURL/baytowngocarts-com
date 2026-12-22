@@ -8,7 +8,6 @@ import Field from "../../components/ui/Field.jsx";
 import PasswordInput from "../../components/auth/PasswordInput.jsx";
 import AuthShell from "../../components/layout/AuthShell.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Create a Speedway 146 Account | Baytown",
@@ -17,14 +16,6 @@ export const metadata = {
   canonical: "/signup",
   robots: "noindex, follow",
   crumbs: [{ name: "Create Account", path: "/signup" }],
-  openGraph: {
-    "og:title": "Create a Speedway 146 Account | Baytown",
-    "og:description":
-      "Create a Speedway 146 account to book racing online, keep your wristbands together in one place, and pull up a receipt at the gate.",
-    "og:url": SITE_URL + "/signup",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 /* The field each refusal from the server is about. Any other shows above the button. */

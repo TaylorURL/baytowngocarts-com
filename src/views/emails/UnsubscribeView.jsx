@@ -5,7 +5,6 @@ import AuthShell from "../../components/layout/AuthShell.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import { supabaseClient } from "../../services/supabase/SupabaseService";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Unsubscribe | Speedway 146",
@@ -14,14 +13,6 @@ export const metadata = {
   canonical: "/unsubscribe",
   robots: "noindex, nofollow",
   crumbs: [{ name: "Unsubscribe", path: "/unsubscribe" }],
-  openGraph: {
-    "og:title": "Unsubscribe | Speedway 146",
-    "og:description":
-      "Stop cart reminders, offers and come-back emails from Speedway 146.",
-    "og:url": SITE_URL + "/unsubscribe",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const TOKEN_PATTERN =

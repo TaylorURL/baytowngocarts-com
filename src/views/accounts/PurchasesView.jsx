@@ -14,7 +14,6 @@ import FactList from "../../components/ui/FactList.jsx";
 import { Skeleton, SkeletonRegion } from "../../components/ui/Skeleton.jsx";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Your Purchases | Speedway 146 Baytown",
@@ -23,14 +22,6 @@ export const metadata = {
   canonical: "/dashboard",
   robots: "noindex, nofollow",
   crumbs: [{ name: "Your Purchases", path: "/dashboard" }],
-  openGraph: {
-    "og:title": "Your Purchases | Speedway 146 Baytown",
-    "og:description":
-      "Every racing wristband and party package you have bought from Speedway 146, with the receipt to show at the gate when you arrive.",
-    "og:url": SITE_URL + "/dashboard",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const PHONE_LINK = (

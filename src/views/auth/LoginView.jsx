@@ -7,7 +7,6 @@ import Field from "../../components/ui/Field.jsx";
 import PasswordInput from "../../components/auth/PasswordInput.jsx";
 import AuthShell from "../../components/layout/AuthShell.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Sign In to Your Speedway 146 Account",
@@ -16,14 +15,6 @@ export const metadata = {
   canonical: "/login",
   robots: "noindex, follow",
   crumbs: [{ name: "Sign In", path: "/login" }],
-  openGraph: {
-    "og:title": "Sign In to Your Speedway 146 Account",
-    "og:description":
-      "Sign in to see your Speedway 146 orders, racing wristbands and party bookings, and to pull up a receipt at the gate in Baytown.",
-    "og:url": SITE_URL + "/login",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const LoginView = () => {

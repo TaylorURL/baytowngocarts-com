@@ -18,7 +18,6 @@ import FactList from "../../components/ui/FactList.jsx";
 import { Skeleton, SkeletonRegion } from "../../components/ui/Skeleton.jsx";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 
 export const metadata = {
   title: "Order Details | Speedway 146 Baytown",
@@ -30,14 +29,6 @@ export const metadata = {
     { name: "Your Purchases", path: "/dashboard" },
     { name: "Order", path: "/dashboard" },
   ],
-  openGraph: {
-    "og:title": "Order Details | Speedway 146 Baytown",
-    "og:description":
-      "The wristbands, party room and receipt on one Speedway 146 order, ready to show at the gate on the day you come out to race.",
-    "og:url": SITE_URL + "/dashboard",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const VISIT_FACTS = [
