@@ -69,6 +69,7 @@ const OrdersPage = ({ children }) => (
     <RouteMeta metadata={metadata} />
     <PageHero
       compact
+      photo="grid"
       heading="My purchases"
       crumbs={metadata.crumbs}
       description="Race tickets and party packages you have paid for online."
