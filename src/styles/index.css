@@ -520,8 +520,7 @@ html[data-filtering] .section-defer {
     object-position: 30% 40%;
   }
 
-  /* Only empty sky fades into the band above. The wide photo stops above the hoods, where one
-     carries another business's phone number. */
+  /* Only empty sky fades into the band above; the karts and their wings are left as shot. */
   .hero-photo {
     background: var(--color-asphalt-950);
   }
@@ -538,9 +537,8 @@ html[data-filtering] .section-defer {
       margin-top: calc(-0.5rem - 6vw);
     }
     .hero-photo img {
-      aspect-ratio: 1800 / 668;
-      object-position: 50% 0;
-      mask-image: linear-gradient(transparent, black 12.6%);
+      aspect-ratio: 1800 / 1200;
+      mask-image: linear-gradient(transparent, black 7%);
     }
   }
   @media (min-width: 1024px) {
