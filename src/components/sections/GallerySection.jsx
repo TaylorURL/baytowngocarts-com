@@ -6,18 +6,23 @@ const PAIR = [PHOTOS.blackKart, PHOTOS.blueKart];
 const GallerySection = () => (
   <section
     data-theme="dark"
-    aria-label="Photos from the track"
-    className="grid gap-1.5 md:grid-cols-2"
+    aria-label="Karts and their sponsors"
+    className="grid grid-cols-2 gap-1.5"
   >
-    {PAIR.map((photo) => (
-      <div key={photo.src} className="photo-fill photo-top aspect-[4/5]">
-        <Photo
-          {...photo}
-          sizes="(min-width: 768px) 50vw, 100vw"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
+    {PAIR.map(({ number, sponsor, ...photo }) => (
+      <figure key={photo.src}>
+        <div className="photo-fill photo-top aspect-[3/4] md:aspect-[4/5]">
+          <Photo {...photo} sizes="50vw" loading="lazy" decoding="async" />
+        </div>
+        <figcaption className="flex min-h-16 items-center gap-3 px-4 py-3 leading-tight md:px-8 md:py-5 md:text-lg">
+          {number && (
+            <span className="font-display text-3xl leading-none md:text-5xl">
+              {number}
+            </span>
+          )}
+          <span className="font-semibold">{sponsor}</span>
+        </figcaption>
+      </figure>
     ))}
   </section>
 );

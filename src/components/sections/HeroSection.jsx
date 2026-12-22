@@ -24,7 +24,7 @@ const HeroSection = () => (
           <span className="whitespace-nowrap">Walk-ins</span> welcome.
         </p>
         <OpenState className="mt-3 lg:mt-4" />
-        <div className="mt-5 flex gap-3 lg:mt-7">
+        <div className="mt-2 flex gap-3 sm:mt-5 lg:mt-7">
           <Button to="/pricing" className="flex-1 sm:flex-none">
             See pricing
           </Button>
@@ -62,6 +62,8 @@ const HeroSection = () => (
     <div className="hero-photo">
       <Photo
         {...PHOTOS.grid}
+        tall={PHOTOS.sams}
+        alt="Drivers in blue winged karts on the floodlit track"
         sizes="100vw"
         loading="eager"
         fetchpriority="high"
