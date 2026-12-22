@@ -18,6 +18,7 @@ export const metadata = {
   description:
     "Height and age limits, what to wear, how long a heat runs, whether you can bring your own food, and the rest of what people ask first.",
   canonical: "/faq",
+  heroImage: "/images/21.webp",
   robots: "index, follow",
   crumbs: [{ name: "FAQ", path: "/faq" }],
   openGraph: {
@@ -169,20 +170,24 @@ const FAQView = () => {
   return (
     <>
       <RouteMeta metadata={metadata} />
-      <PageHero
-        compact
-        surface="night"
-        heading="Go-kart questions, answered"
-        crumbs={metadata.crumbs}
-        description="Hours, heights, prices, weather and waivers."
-        aside={
-          <Search
-            value={searchTerm}
-            onChange={setEnteredSearch}
-            inputRef={keepTyped}
-          />
-        }
-      />
+      {/* A shallower photo on phones, so the first question stays on the first screen. */}
+      <div className="max-lg:[&_.photo-fill]:aspect-[5/2]">
+        <PageHero
+          compact
+          surface="night"
+          heading="Go-kart questions, answered"
+          crumbs={metadata.crumbs}
+          photo="blueKart"
+        >
+          <div className="max-w-[28rem]">
+            <Search
+              value={searchTerm}
+              onChange={setEnteredSearch}
+              inputRef={keepTyped}
+            />
+          </div>
+        </PageHero>
+      </div>
       <div data-theme="concrete">
         <div className="page-wrap pb-20 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-16 lg:pb-28 lg:pt-14">
           <TopicRail
