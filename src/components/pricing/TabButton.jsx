@@ -1,18 +1,13 @@
-import Icon from "../ui/Icon.jsx";
-
-const TabButton = ({ iconName, label, isActive, onSelect }) => (
+const TabButton = ({ id, label, panelId, isActive, onSelect }) => (
   <button
     type="button"
     role="tab"
+    id={id}
     aria-selected={isActive}
+    aria-controls={isActive ? panelId : undefined}
     onClick={onSelect}
-    className={`px-6 py-3 rounded-md font-display tracking-speedway uppercase text-sm md:text-base transition duration-base ease-snap active:scale-95 ${
-      isActive
-        ? "bg-race-600 text-chalk shadow-race"
-        : "text-gray-300 hover:text-chalk hover:bg-white/5"
-    }`}
+    className="min-h-14 flex-1 whitespace-nowrap border-b-4 border-transparent px-1 text-base font-semibold text-[var(--fg-muted)] hover:text-chalk aria-selected:border-race-600 aria-selected:text-chalk sm:flex-none sm:px-6 sm:text-lg"
   >
-    <Icon name={iconName} className="h-4 w-4 inline mr-2" aria-hidden="true" />
     {label}
   </button>
 );
