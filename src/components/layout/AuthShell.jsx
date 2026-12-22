@@ -7,9 +7,15 @@ import Wordmark from "./Wordmark.jsx";
 /* The upright photo is cropped by height in the half, so it is asked for wider than half a small laptop. */
 const PHOTO_SIZES = "(min-width: 1024px) max(50vw, 40rem), 100vw";
 
+/* Where each photo's driver sits, so the strip is cropped to the face. */
+const STRIP_CROPS = {
+  redKart: "object-[50%_63%]",
+  crew: "object-[50%_52%]",
+  blackKart: "object-[50%_45%]",
+};
+
 /* The pages outside the site's header and footer: sign in, sign up, order placed, unsubscribe.
-   `photo` is a key of PHOTOS: a strip above the card on phones, the right half of the page from lg.
-   The strip is cropped to the driver, who sits a little below the middle of every upright photo. */
+   `photo` is a key of STRIP_CROPS: a strip above the card on phones, the right side of the page from lg. */
 const AuthShell = ({ title, description, children, photo, wide = false }) => {
   const shot = PHOTOS[photo];
   const width = wide ? "max-w-2xl" : "max-w-md";
@@ -27,7 +33,7 @@ const AuthShell = ({ title, description, children, photo, wide = false }) => {
       <main
         id="main"
         tabIndex={-1}
-        className={`flex flex-1 flex-col !pt-0 ${shot ? "lg:grid lg:grid-cols-2" : ""}`}
+        className={`flex flex-1 flex-col !pt-0 ${shot ? `lg:grid ${wide ? "lg:grid-cols-[3fr_2fr]" : "lg:grid-cols-2"}` : ""}`}
       >
         {shot && (
           <div className="photo-fill h-[7.5rem] shrink-0 sm:h-56 lg:order-last lg:h-auto">
@@ -35,14 +41,14 @@ const AuthShell = ({ title, description, children, photo, wide = false }) => {
               {...shot}
               sizes={PHOTO_SIZES}
               loading="eager"
-              className="object-[50%_63%] lg:object-[50%_45%]"
+              className={`${STRIP_CROPS[photo]} lg:object-[50%_45%]`}
             />
           </div>
         )}
         <div
           className={
             shot
-              ? "page-half-start pb-12 pt-6 max-lg:px-4 lg:py-14"
+              ? "page-half-start pb-12 pt-6 max-lg:px-4 lg:py-14 lg:pr-10"
               : `mx-auto w-full px-4 pb-12 pt-8 lg:pt-14 ${width}`
           }
         >

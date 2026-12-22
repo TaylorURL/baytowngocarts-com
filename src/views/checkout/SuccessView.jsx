@@ -167,7 +167,7 @@ const SuccessView = () => {
 
   if (loading) {
     return (
-      <AuthShell wide title="Processing your payment…">
+      <AuthShell wide photo="crew" title="Processing your payment…">
         <SkeletonRegion
           label="Processing your payment…"
           className="space-y-5 py-2"
@@ -184,6 +184,7 @@ const SuccessView = () => {
   return (
     <AuthShell
       wide
+      photo="crew"
       title="You're in."
       description="Payment confirmed. We'll see you trackside."
     >

@@ -63,6 +63,7 @@ const UnsubscribeView = () => {
   if (state.status === "done") {
     return (
       <AuthShell
+        photo="blackKart"
         title="You're unsubscribed"
         description="Speedway 146 won't send you any more deals, cart reminders or come-back emails."
       >
@@ -76,7 +77,7 @@ const UnsubscribeView = () => {
 
   if (!validToken) {
     return (
-      <AuthShell title="This link isn't complete">
+      <AuthShell photo="blackKart" title="This link isn't complete">
         <RouteMeta metadata={metadata} />
         <p className="mb-6 text-lg leading-relaxed">
           Use the unsubscribe link at the bottom of any Speedway 146 email, or
@@ -98,6 +99,7 @@ const UnsubscribeView = () => {
 
   return (
     <AuthShell
+      photo="blackKart"
       title="Unsubscribe from Speedway 146 emails?"
       description="This stops deals, cart reminders and come-back emails for your email address."
     >
