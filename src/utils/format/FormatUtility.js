@@ -31,20 +31,3 @@ export const formatShortDateTime = (dateString) =>
 /* "June 15, 2026, 02:30 PM" */
 export const formatLongDateTime = (dateString) =>
   new Date(dateString).toLocaleDateString("en-US", LONG_DATETIME_OPTIONS);
-
-const decimalPlaces = (value) => {
-  const digits = String(value).split(".")[1];
-  return digits && parseInt(digits, 10) !== 0 ? digits.length : 0;
-};
-
-/* Shared by the static figure and its count-up animation, so both use the same decimals.
-   Returns (value) => string. */
-export const countFormatter = (from, to) => {
-  const places = Math.max(decimalPlaces(from), decimalPlaces(to));
-  const options = {
-    useGrouping: false,
-    minimumFractionDigits: places,
-    maximumFractionDigits: places,
-  };
-  return (value) => Intl.NumberFormat("en-US", options).format(value);
-};
