@@ -29,7 +29,7 @@ The functions in `supabase/functions` read their Stripe and Resend keys from the
 
 - Every photo is an entry in `PHOTOS` (`src/constants/galleries/PhotoConstants.js`) with 480, 720, 768 and 960 wide copies beside the file. Images are cached for a year, so a changed photo needs a new file name.
 - A page's `metadata.heroImage` must be the photo its hero paints, or the preload fetches a second file. Its size must be in `PHOTO_SIZES` (`src/utils/images/ImageUtility.js`) unless it is 1600 by 2400.
-- `grid` and `crew` show another business's phone number on a kart. The home hero crops `grid` above the hoods and `.photo-crew` crops `crew` below the board. Keep the number out of frame wherever they are used, and never put either beside the track's own number.
+- `grid` and `crew` show another business's phone number on a kart. `.photo-crew` crops `crew` below the board, so use that class with it. `grid` is for the home hero only, where the lettering is small and low. Never put it beside the track's own number.
 
 ## Switches and dates
 
