@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import Button from "../../components/ui/Button.jsx";
 import Icon from "../../components/ui/Icon.jsx";
@@ -30,7 +30,7 @@ export const metadata = {
   },
 };
 
-const Search = ({ value, onChange }) => (
+const Search = ({ value, onChange, inputRef }) => (
   <div data-theme="concrete" className="relative rounded-md">
     <label htmlFor="faq-search" className="sr-only">
       Search the FAQ
@@ -41,6 +41,7 @@ const Search = ({ value, onChange }) => (
       className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-asphalt-600"
     />
     <input
+      ref={inputRef}
       id="faq-search"
       type="search"
       autoComplete="off"
@@ -135,8 +136,15 @@ const FAQView = () => {
   const [enteredSearch, setEnteredSearch] = useState(urlSearchTerm);
   const searchTerm = hydrated ? enteredSearch : "";
 
+  /* Read as the field attaches, before the first re-render would clear a search typed ahead of the scripts. */
+  const typedRef = useRef("");
+  const keepTyped = useCallback((input) => {
+    if (input) typedRef.current = input.value;
+  }, []);
+
   useEffect(() => {
-    setEnteredSearch(urlSearchTerm);
+    setEnteredSearch(typedRef.current || urlSearchTerm);
+    typedRef.current = "";
   }, [urlSearchTerm]);
 
   const matches = useMemo(() => {
@@ -167,7 +175,13 @@ const FAQView = () => {
         heading="Go-kart questions, answered"
         crumbs={metadata.crumbs}
         description="Hours, heights, prices, weather and waivers."
-        aside={<Search value={searchTerm} onChange={setEnteredSearch} />}
+        aside={
+          <Search
+            value={searchTerm}
+            onChange={setEnteredSearch}
+            inputRef={keepTyped}
+          />
+        }
       />
       <div data-theme="concrete">
         <div className="page-wrap pb-20 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-16 lg:pb-28 lg:pt-14">
