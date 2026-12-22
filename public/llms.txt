@@ -13,7 +13,7 @@ booked by phone: (281) 722-4468.
 
 ## Pages
 
-- [Home](https://baytowngokarts.com/): the track and what is on this weekend.
+- [Home](https://baytowngokarts.com/): racing facts, race ticket and bounce house prices, the race party, reviews, address and opening hours.
 - [Pricing](https://baytowngokarts.com/pricing): race ticket prices, bounce house prices, group rates and party packages.
 - [Events and parties](https://baytowngokarts.com/events): birthdays, corporate outings and how a booked party runs.
 - [About](https://baytowngokarts.com/about): the venue, the karts and the safety rules.
