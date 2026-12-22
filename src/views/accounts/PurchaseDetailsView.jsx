@@ -67,7 +67,9 @@ const PRINT_STYLE = `
 @media print {
   body > :not(#root), header, footer, a[href="#main"], nav[aria-label] { display: none !important; }
   main { padding-top: 0 !important; outline: none !important; }
+  html { font-size: 13px; }
   dl > div { padding-block: 0.4rem !important; }
+  dl > div, li { break-inside: avoid; }
   html, body, [data-theme], [data-theme] * {
     background: none !important; color: #000 !important; box-shadow: none !important;
     --fg-default: #000; --fg-muted: #000; --border-default: #000;
