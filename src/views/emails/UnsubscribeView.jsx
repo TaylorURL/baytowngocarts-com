@@ -84,7 +84,7 @@ const UnsubscribeView = () => {
           email{" "}
           <a
             href={CONTACT_INFO.emailMailto}
-            className="break-all font-semibold underline underline-offset-4"
+            className="[overflow-wrap:anywhere] font-semibold underline underline-offset-4"
           >
             {CONTACT_INFO.email}
           </a>{" "}
