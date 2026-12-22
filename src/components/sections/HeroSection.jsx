@@ -3,8 +3,6 @@ import Button from "../ui/Button.jsx";
 import Icon from "../ui/Icon.jsx";
 import StatTile from "../ui/StatTile.jsx";
 import TrackDivider from "../decor/TrackDivider.jsx";
-import { NOVEMBER_PROMO } from "../../constants/promos/NovemberPromoConstants.js";
-import useNovemberPromo from "../../hooks/promos/useNovemberPromo.js";
 import Pill from "../ui/Pill.jsx";
 import ParticleField from "../reactbits/ParticleField.jsx";
 /* Errors in the rotating line stop here and leave the written phrase, not the app-wide error screen. */
@@ -28,8 +26,6 @@ import {
 } from "../../services/images/PhotoRecoveryService.js";
 
 const HeroSection = () => {
-  /* The first hours claim on the page, so it shows the November exception. */
-  const novemberOn = useNovemberPromo();
   const [currentImageIndex, setCurrentImageIndex] = useImageSlideshow(
     HERO_BACKGROUND_IMAGES,
     SLIDESHOW_INTERVAL_MS,
@@ -153,10 +149,7 @@ const HeroSection = () => {
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3 mb-5" data-aos="fade">
                 <Pill variant="race" size="sm">
-                  Outdoor Speedway ·{" "}
-                  {novemberOn
-                    ? NOVEMBER_PROMO.shortHoursNote
-                    : "Open Fri to Sun"}
+                  Outdoor Speedway · Open Fri to Sun
                 </Pill>
               </div>
               <h1
