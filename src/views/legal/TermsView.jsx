@@ -1,10 +1,6 @@
 import { Link } from "react-router-dom";
-import TrackDivider from "../../components/decor/TrackDivider.jsx";
-import TurfFringe from "../../components/decor/TurfFringe.jsx";
-import Icon from "../../components/ui/Icon.jsx";
-import Pill from "../../components/ui/Pill.jsx";
+import LegalDocument from "../../components/legal/LegalDocument.jsx";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import {
   SHARE_IMAGE,
   SITE_URL,
@@ -77,7 +73,7 @@ const SECTIONS = [
   {
     title: "4. Purchases and Payments",
     body: (
-      <ul className="list-disc pl-6 space-y-2 marker:text-race-500">
+      <ul>
         <li>
           All prices are listed in US dollars and are subject to change without
           notice.
@@ -125,7 +121,7 @@ const SECTIONS = [
           storage, and use of your personal data by both Speedway 146 and
           TaylorURL (the website developer and operator).
         </p>
-        <ul className="list-disc pl-6 space-y-2 marker:text-race-500">
+        <ul>
           <li>
             Speedway 146 and TaylorURL each have the unrestricted right to use,
             analyze, share, and retain any data collected through this website
@@ -145,13 +141,7 @@ const SECTIONS = [
         </ul>
         <p>
           For more details, please review our{" "}
-          <Link
-            to="/privacy"
-            className="text-race-600 hover:text-race-700 font-bold underline decoration-race-300 decoration-2 underline-offset-2 transition-colors duration-base ease-snap"
-          >
-            Privacy Policy
-          </Link>
-          .
+          <Link to="/privacy">Privacy Policy</Link>.
         </p>
       </>
     ),
@@ -173,7 +163,7 @@ const SECTIONS = [
     body: (
       <>
         <p>You agree not to:</p>
-        <ul className="list-disc pl-6 space-y-2 marker:text-race-500">
+        <ul>
           <li>
             Use the website for any unlawful purpose or in violation of these
             terms
@@ -277,7 +267,7 @@ const SECTIONS = [
         <p>
           If you have questions about these Terms of Service, please contact us:
         </p>
-        <ul className="list-disc pl-6 space-y-2 marker:text-race-500">
+        <ul>
           <li>Email: {CONTACT_INFO.email}</li>
           <li>Phone: {CONTACT_INFO.phone}</li>
           <li>Address: {CONTACT_INFO.address}</li>
@@ -288,57 +278,14 @@ const SECTIONS = [
 ];
 
 const TermsView = () => (
-  <div className="w-full -mt-20">
-    <RouteMeta metadata={metadata} schema={SCHEMA} />
-    <section className="relative overflow-hidden pt-32 pb-44 md:pb-56 min-h-[var(--hero-height)] flex items-center bg-asphalt-900">
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center" data-aos="fade">
-          <div className="inline-flex items-center justify-center h-16 w-16 mx-auto mb-6 rounded-md bg-race-600/15 ring-1 ring-race-500/30">
-            <Icon name="file-text" className="h-8 w-8 text-race-500" />
-          </div>
-          <div className="mb-6">
-            <Pill>Legal</Pill>
-          </div>
-          <h1 className="text-5xl lg:text-7xl font-bold mb-6 text-chalk leading-tight">
-            Terms of <span className="text-race-500">Service</span>
-          </h1>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto tabular-nums">
-            Last updated: {UPDATED_LABEL}
-          </p>
-        </div>
-      </div>
-      <TrackDivider className="absolute bottom-0 left-0 right-0 z-20" />
-    </section>
-    <div className="relative z-20 h-0">
-      <TurfFringe className="absolute inset-x-0 top-0" />
-    </div>
-    <section className="py-20 bg-chalk">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-measure mx-auto text-asphalt-700 leading-relaxed space-y-12">
-          {SECTIONS.map(({ title, body }) => (
-            <div key={title}>
-              <h2 className="text-2xl lg:text-3xl font-bold text-asphalt-900 mb-4 pl-4 border-l-4 border-race-600">
-                {title}
-              </h2>
-              {body}
-            </div>
-          ))}
-          <div className="pt-10 mt-4 border-t border-asphalt-200 text-center">
-            <Link
-              to="/privacy"
-              className="group inline-flex items-center gap-2 text-race-600 hover:text-race-700 font-bold transition-colors"
-            >
-              View Privacy Policy
-              <Icon
-                name="arrow-right"
-                className="h-4 w-4 transition-transform duration-base ease-snap group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+  <LegalDocument
+    heading="Terms of Service"
+    updated={UPDATED_LABEL}
+    metadata={metadata}
+    schema={SCHEMA}
+    sections={SECTIONS}
+    related={{ to: "/privacy", label: "Privacy Policy" }}
+  />
 );
 
 export default TermsView;
