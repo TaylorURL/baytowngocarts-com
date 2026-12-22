@@ -1,4 +1,5 @@
 import { BUSINESS_HOURS } from "../../constants/businesses/BusinessConstants.js";
+import { daysOn, isHolidayDate } from "./HolidayUtility.js";
 import { partsAt } from "./TimeZoneUtility.js";
 
 const WEEK = [
@@ -24,10 +25,19 @@ const scheduleFor = (day) => {
   return { opens, closes };
 };
 
-/* Where an instant falls in the standing week, on the track's clock.
-   @returns {{today: string, isOpen: boolean, text: string}} */
+const HOLIDAY = {
+  today: null,
+  isOpen: false,
+  text: "Open Friday to Sunday. Holiday hours vary. Call before you drive out.",
+};
+
+/* Where an instant falls in the standing week, on the track's clock. Around a holiday, or when
+   the next opening lands on one, it gives the standing days and no time.
+   @returns {{today: string|null, isOpen: boolean, text: string}} */
 export const openingAt = (now) => {
   const { year, month, day, hour, minute } = partsAt(now);
+  const date = { year, month, day };
+  if (isHolidayDate(date)) return HOLIDAY;
   const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
   const today = WEEK[weekday];
   const clock = hour * 60 + minute;
@@ -41,6 +51,7 @@ export const openingAt = (now) => {
   const ahead = [1, 2, 3, 4, 5, 6, 7].find((days) =>
     scheduleFor(WEEK[(weekday + days) % 7]),
   );
+  if (isHolidayDate(daysOn(date, ahead))) return { ...HOLIDAY, today };
   const next = WEEK[(weekday + ahead) % 7];
   return {
     today,

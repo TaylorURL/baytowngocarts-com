@@ -22,7 +22,10 @@ const PriceTable = ({ caption, columns, rows }) => {
       <tbody>
         {rows.map(({ key, label, detail, price, action }) => (
           <tr key={key} className="border-t border-[var(--border-default)]">
-            <th scope="row" className="py-3 pr-3 text-lg font-semibold">
+            <th
+              scope="row"
+              className="py-2.5 pr-3 font-semibold sm:py-3 sm:text-lg"
+            >
               {label}
               {hasActions && (
                 <span className="block text-[0.9375rem] font-normal text-[var(--fg-muted)] sm:hidden">
@@ -31,11 +34,11 @@ const PriceTable = ({ caption, columns, rows }) => {
               )}
             </th>
             <td
-              className={`py-3 text-right tabular-nums text-[var(--fg-muted)] ${detailCell}`}
+              className={`py-2.5 text-right text-[0.9375rem] tabular-nums sm:py-3 sm:text-base text-[var(--fg-muted)] ${detailCell}`}
             >
               {detail}
             </td>
-            <td className="whitespace-nowrap py-3 pl-4 text-right font-display text-2xl leading-none sm:pl-8">
+            <td className="whitespace-nowrap py-2.5 pl-4 sm:py-3 text-right font-display text-2xl leading-none sm:pl-8">
               {price}
             </td>
             {hasActions && (

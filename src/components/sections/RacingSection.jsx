@@ -15,7 +15,7 @@ const RacingSection = () => (
     labelledBy="racing"
     className="lg:grid lg:grid-cols-2"
   >
-    <div className="photo-fill aspect-[4/5] lg:aspect-auto">
+    <div className="photo-fill hidden lg:block">
       <Photo
         {...PHOTOS.redKart}
         sizes="(min-width: 1024px) 50vw, 100vw"
@@ -23,7 +23,7 @@ const RacingSection = () => (
         decoding="async"
       />
     </div>
-    <div className="page-half py-16 lg:py-24">
+    <div className="page-half py-12 lg:py-24">
       <SectionHeading id="racing" title="Five full minutes, every race">
         If a kart breaks down or there is a caution, the timer stops. You get
         all five minutes on the track.
@@ -42,7 +42,7 @@ const RacingSection = () => (
         ))}
       </div>
 
-      <FactList items={RACING_FACTS} className="mt-10" />
+      <FactList items={RACING_FACTS} className="mt-8 lg:mt-10" />
     </div>
   </Band>
 );

@@ -14,7 +14,7 @@ const StatTile = ({
   }[accent];
 
   const labelColor = tone === "dark" ? "text-gray-400" : "text-asphalt-600";
-  const hintColor = tone === "dark" ? "text-gray-500" : "text-asphalt-500";
+  const hintColor = tone === "dark" ? "text-gray-500" : "text-asphalt-600";
 
   return (
     <div
@@ -25,12 +25,10 @@ const StatTile = ({
       >
         {value}
       </div>
-      <div
-        className={`text-xs md:text-sm font-display tracking-speedway uppercase ${labelColor}`}
-      >
+      <div className={`text-sm md:text-sm font-semibold ${labelColor}`}>
         {label}
       </div>
-      {hint && <div className={`text-xs ${hintColor}`}>{hint}</div>}
+      {hint && <div className={`text-sm ${hintColor}`}>{hint}</div>}
     </div>
   );
 };

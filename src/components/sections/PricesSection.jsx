@@ -30,7 +30,7 @@ const PricesSection = () => (
         before tax.
       </SectionHeading>
 
-      <div className="mt-10 grid gap-16 lg:mt-14 lg:grid-cols-2 lg:gap-20">
+      <div className="mt-8 grid gap-10 lg:mt-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <h3 className="text-block mb-5">Race tickets</h3>
           <PriceTable
@@ -45,7 +45,7 @@ const PricesSection = () => (
 
         <div>
           <h3 className="text-block">Buy more, pay less per race</h3>
-          <div className="py-6">
+          <div className="py-3 lg:py-6">
             <Wing
               size="lg"
               tone="red"
@@ -59,7 +59,9 @@ const PricesSection = () => (
             front desk before you leave.
           </p>
 
-          <h3 className="text-block mb-5 mt-14">Bounce house</h3>
+          <h3 className="text-block mb-3 mt-10 lg:mb-5 lg:mt-14">
+            Bounce house
+          </h3>
           <PriceTable
             caption="Bounce house prices"
             columns={["Pass", "Days", "Price"]}
