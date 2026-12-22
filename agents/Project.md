@@ -18,6 +18,24 @@ npm run lint
 
 The functions in `supabase/functions` read their Stripe and Resend keys from the Supabase project, not from `.env`.
 
+## Look
+
+- `src/styles/Theme.css` holds every colour, radius, shadow and duration. `tailwind.config.js` maps class names to those variables and lists only the colour stops in use, so add a stop there before using a new one.
+- A `data-theme` on an element (`light`, `dark`, `concrete`, `royal`) recolours everything inside it. Read `--bg-default`, `--fg-default`, `--border-default` and the `--field-*` variables rather than a fixed colour.
+- Shared pieces, before writing a new one: `Band` (a full-width section on one of three surfaces), `PageHero` (every inner page's opening), `SectionHeading`, `Wing` (the tilted price board, the only thing that tilts), `FactList`, `PriceTable`, `Photo`, `Button`, `Field` and `Icon`. Layout classes such as `.page-wrap`, `.page-half` and `.photo-fill`, and the heading sizes `.text-hero`, `.text-page`, `.text-section` and `.text-block`, are in `src/styles/index.css`.
+- `SelectionBar` publishes its height as `--docked-reserve`. The footer pads by it and the page keeps a focused control above it.
+
+## Photos
+
+- Every photo is an entry in `PHOTOS` (`src/constants/galleries/PhotoConstants.js`) with 480, 720, 768 and 960 wide copies beside the file. Images are cached for a year, so a changed photo needs a new file name.
+- A page's `metadata.heroImage` must be the photo its hero paints, or the preload fetches a second file. Its size must be in `PHOTO_SIZES` (`src/utils/images/ImageUtility.js`) unless it is 1600 by 2400.
+- `grid` and `crew` show another business's phone number on a kart. The home hero crops `grid` above the hoods and `.photo-crew` crops `crew` below the board. Keep the number out of frame wherever they are used, and never put either beside the track's own number.
+
+## Switches and dates
+
+- `isOffered` in `src/constants/promos/SpecialConstants.js` turns the unlimited wristband on or off everywhere: pricing, the menu, the FAQ and the contact form.
+- `src/utils/dates/OpeningUtility.js` works out tonight's open state in Baytown time. On the holidays in `HolidayUtility.js` (New Year's Day, Easter, July 4, Thanksgiving and the day after, December 24 to 26 and 31) the usual hours may not hold, so the site gives the usual days and says to call, never that it is open.
+
 ## Caching
 
 `/assets` and `/images` are served immutable for a year, so any failure sticks. Keep these guards:
@@ -34,5 +52,5 @@ The functions in `supabase/functions` read their Stripe and Resend keys from the
 
 - First-paint CSS is inlined with Beasties, keeping rules keyed on `data-` and `aria-` attributes, since those states only show after load.
 - The Supabase SDK is imported on first use, so a visitor with no account and no cart never downloads it.
-- Ambient motion waits until the page has arrived and gone idle. The WebGL particles stay still on a software renderer.
+- On a software renderer the head probe sets `data-gpu="software"` and the page paints flat, without gradients, shadows or blur.
 - Page views go to the `site_traffic` table, minus crawlers and PageSpeed runs.
