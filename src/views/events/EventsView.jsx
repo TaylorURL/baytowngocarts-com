@@ -87,9 +87,9 @@ const EventsView = () => (
       surface="royal"
       heading="Parties and group events"
       crumbs={metadata.crumbs}
-      description="Birthdays and company outings, with the races run by our staff. Book by phone."
+      description="Birthdays and corporate outings, with the races run by our staff. Book by phone."
       aside={
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:block">
+        <div className="grid grid-cols-2 gap-4 pt-3 sm:gap-6 lg:block lg:pt-0">
           <Wing
             settles
             tone="white"
@@ -110,7 +110,7 @@ const EventsView = () => (
         </div>
       }
     >
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <Button href={CONTACT_INFO.phoneTel} variant="light">
           Call {CONTACT_INFO.phone}
         </Button>
@@ -154,7 +154,7 @@ const EventsView = () => (
               Onsite catering packages are available. Call for the menu and
               prices. All prices are before tax.
             </p>
-            <Button to="/pricing?tab=parties" className="mt-8">
+            <Button to="/pricing?tab=parties" className="mt-8 w-full sm:w-auto">
               See party packages
             </Button>
           </div>
@@ -184,7 +184,7 @@ const EventsView = () => (
           lineups.
         </SectionHeading>
         <FactList items={OUTING_FACTS} className="mt-10" />
-        <Button href={CONTACT_INFO.phoneTel} className="mt-10">
+        <Button href={CONTACT_INFO.phoneTel} className="mt-10 w-full sm:w-auto">
           Call to plan an outing
         </Button>
       </div>
@@ -205,7 +205,10 @@ const EventsView = () => (
             Give us seven business days&rsquo; notice if you cancel, and we
             refund the deposit.
           </SectionHeading>
-          <Button href={CONTACT_INFO.phoneTel} className="mt-8">
+          <Button
+            href={CONTACT_INFO.phoneTel}
+            className="mt-8 w-full sm:w-auto"
+          >
             Call {CONTACT_INFO.phone}
           </Button>
         </div>

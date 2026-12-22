@@ -41,6 +41,12 @@ const KARTS = [
   },
 ];
 
+/* Read off the karts themselves in the track's photos. */
+const PAINTED_KARTS = [
+  { label: "Kart 41", value: "KV Weld Motorsports" },
+  { label: "Kart 8", value: "Sam’s Express" },
+];
+
 const AboutView = () => (
   <>
     <RouteMeta metadata={metadata} />
@@ -86,8 +92,12 @@ const AboutView = () => (
       </figure>
     </Band>
 
-    <Band surface="royal" labelledBy="wings" className="lg:grid lg:grid-cols-2">
-      <figure className="photo-fill photo-top aspect-[4/5]">
+    <Band
+      surface="royal"
+      labelledBy="wings"
+      className="flex flex-col lg:grid lg:grid-cols-2"
+    >
+      <figure className="photo-fill photo-top order-last aspect-[4/5] lg:order-none lg:aspect-[6/5]">
         <Photo
           {...PHOTOS.blackKart}
           sizes="(min-width: 1024px) 50vw, 100vw"
@@ -97,9 +107,9 @@ const AboutView = () => (
       </figure>
       <div className="page-half flex flex-col justify-center py-16 lg:py-28">
         <SectionHeading id="wings" title="Painted like race cars">
-          The karts wear big painted wings with a number and a sponsor. Black
-          kart 41 carries KV Weld Motorsports.
+          The karts wear big painted wings with a number and a sponsor.
         </SectionHeading>
+        <FactList items={PAINTED_KARTS} className="mt-10" />
       </div>
     </Band>
   </>
