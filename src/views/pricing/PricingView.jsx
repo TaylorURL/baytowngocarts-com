@@ -45,7 +45,7 @@ const BIGGEST_BUNDLE = STRIPE_PRODUCTS.at(-1);
 const [PARTY] = STRIPE_PARTY_PACKAGES;
 const SHORT_BOUNCE = BOUNCE_PRICING[1];
 
-const TAX_LINE = "Prices are before 8.25% Texas sales tax.";
+const TAX_LINE = "Before 8.25% Texas sales tax.";
 const DISCOUNT_LINE = "15 or more items in one order: 10% off.";
 
 /* Each tab's panel and the one price painted on its wing. */
