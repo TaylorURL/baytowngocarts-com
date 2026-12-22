@@ -33,6 +33,15 @@ export const metadata = {
   },
 };
 
+const PHONE_LINK = (
+  <a
+    href={CONTACT_INFO.phoneTel}
+    className="whitespace-nowrap font-semibold underline underline-offset-4"
+  >
+    {CONTACT_INFO.phone}
+  </a>
+);
+
 const RACE_DAY = [
   {
     label: "Check-in",
@@ -46,18 +55,7 @@ const RACE_DAY = [
   },
   {
     label: "Parties",
-    value: (
-      <>
-        Call{" "}
-        <a
-          href={CONTACT_INFO.phoneTel}
-          className="whitespace-nowrap font-semibold underline underline-offset-4"
-        >
-          {CONTACT_INFO.phone}
-        </a>{" "}
-        to set or change your date.
-      </>
-    ),
+    value: <>Call {PHONE_LINK} to set or change your date.</>,
   },
 ];
 
@@ -94,12 +92,14 @@ const LoadingState = () => (
   </OrdersPage>
 );
 
-const NoticeState = ({ title, children, action }) => (
+const NoticeState = ({ title, children, action, role }) => (
   <OrdersPage>
-    <h2 className="text-section">{title}</h2>
-    <p className="mb-8 mt-5 max-w-[36rem] text-lg leading-relaxed text-[var(--fg-muted)]">
-      {children}
-    </p>
+    <div role={role}>
+      <h2 className="text-section">{title}</h2>
+      <p className="mb-8 mt-5 max-w-[36rem] text-lg leading-relaxed text-[var(--fg-muted)]">
+        {children}
+      </p>
+    </div>
     {action}
   </OrdersPage>
 );
@@ -180,22 +180,27 @@ export default function PurchasesView() {
     };
   }, [user]);
 
-  if (loading || isLoading) return <LoadingState />;
+  /* The orders load again when the visitor comes back to the tab. The ones on screen stay up
+     through that, and if it fails, unless someone else has signed in. */
+  const orders = purchases.filter((order) => order.user_id === user?.id);
 
-  if (failed) {
+  if (loading || (isLoading && orders.length === 0)) return <LoadingState />;
+
+  if (failed && orders.length === 0) {
     return (
       <NoticeState
+        role="alert"
         title="Your orders didn't load"
         action={
           <Button onClick={() => window.location.reload()}>Try again</Button>
         }
       >
-        Try again, or call {CONTACT_INFO.phone} and we'll look up your order.
+        Try again, or call {PHONE_LINK} and we'll look up your order.
       </NoticeState>
     );
   }
 
-  if (purchases.length === 0) {
+  if (orders.length === 0) {
     return (
       <NoticeState
         title="No orders yet"
@@ -215,7 +220,7 @@ export default function PurchasesView() {
             Orders
           </h2>
           <ul className="border-b border-[var(--border-default)]">
-            {purchases.map((order) => (
+            {orders.map((order) => (
               <OrderRow key={order.id} order={order} />
             ))}
           </ul>
