@@ -52,32 +52,15 @@ export default {
       colors: {
         asphalt: ramp(
           "asphalt",
-          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
+          [50, 100, 200, 300, 500, 600, 700, 800, 900, 950],
         ),
-        race: ramp(
-          "race",
-          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
-        ),
-        ignite: ramp("ignite", [100, 300, 400, 500, 600, 700]),
-        caution: ramp("caution", [100, 300, 400, 500, 700]),
+        race: ramp("race", [50, 100, 300, 400, 500, 600, 700]),
+        ignite: ramp("ignite", [100, 400, 500, 600, 700]),
+        caution: ramp("caution", [100, 700]),
 
-        gray: ramp(
-          "gray",
-          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
-        ),
-        amber: {
-          400: withAlpha("--color-caution-400"),
-          500: withAlpha("--color-caution-500"),
-        },
-        turf: ramp("turf", [300, 400, 500, 600, 700]),
-        green: ramp("green", [50, 200, 500, 600, 700]),
-        royal: ramp("royal", [200, 600, 700, 800, 900]),
-        concrete: ramp("concrete", [200, 300]),
-        silver: {
-          light: withAlpha("--color-silver-light"),
-          DEFAULT: withAlpha("--color-silver"),
-          dark: withAlpha("--color-silver-dark"),
-        },
+        gray: ramp("gray", [300, 400]),
+        green: ramp("green", [50, 500, 600, 700]),
+        concrete: ramp("concrete", [300]),
         chalk: withAlpha("--color-chalk"),
         white: withAlpha("--color-white"),
         black: withAlpha("--color-black"),
