@@ -79,6 +79,8 @@ const PRINT_STYLE = `
   [data-theme] { padding-block: 0 1rem !important; min-height: 0 !important; }
 }`;
 
+const DESK_LINE = "Give this number to the front desk when you arrive.";
+
 const PANEL =
   "rounded-md bg-white p-6 sm:p-8 print:border print:border-black print:p-4";
 
@@ -126,10 +128,28 @@ export default function PurchaseDetailsView() {
     };
   }, [user, orderId, staffLoading, isStaff, navigate]);
 
+  const crumbs = [
+    isStaff
+      ? { name: "Staff Panel", path: "/staff" }
+      : { name: "Your Purchases", path: "/dashboard" },
+    { name: "Order", path: `/purchase/${orderId}` },
+  ];
+
   if (loading || authLoading) {
     return (
       <>
-        <PageHero compact heading="Your order" />
+        {/* As tall as the loaded opening, so the order lands without moving the page. */}
+        <PageHero
+          compact
+          heading={
+            <h1 className="text-section">
+              Order{" "}
+              <Skeleton className="!inline-block h-[0.75em] w-[6em] max-w-full opacity-30" />
+            </h1>
+          }
+          crumbs={crumbs}
+          description={DESK_LINE}
+        />
         <Band surface="concrete" className="py-12 lg:py-20">
           <SkeletonRegion
             label="Loading order"
@@ -154,12 +174,6 @@ export default function PurchaseDetailsView() {
 
   if (!purchase) return null;
 
-  const crumbs = [
-    isStaff
-      ? { name: "Staff Panel", path: "/staff" }
-      : { name: "Your Purchases", path: "/dashboard" },
-    { name: "Order", path: `/purchase/${orderId}` },
-  ];
   const payment = purchase.stripe_session_id?.startsWith("debug_")
     ? "Debug / Test"
     : "Card, through Stripe";
@@ -175,7 +189,7 @@ export default function PurchaseDetailsView() {
         compact
         heading={`Order ${purchase.order_number}`}
         crumbs={crumbs}
-        description="Give this number to the front desk when you arrive."
+        description={DESK_LINE}
       />
       <Band surface="concrete" className="py-12 lg:py-20">
         <div className="page-wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-20 print:block">
