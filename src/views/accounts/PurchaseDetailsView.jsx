@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import TrackDivider from "../../components/decor/TrackDivider.jsx";
-import TurfFringe from "../../components/decor/TurfFringe.jsx";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../../hooks/auth/useAuth";
 import { useAdmin } from "../../hooks/auth/useAdmin";
@@ -9,8 +7,15 @@ import {
   formatLongDateTime,
   formatCents,
 } from "../../utils/format/FormatUtility.js";
-import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import Icon from "../../components/ui/Icon.jsx";
+import {
+  BUSINESS_HOURS,
+  CONTACT_INFO,
+} from "../../constants/businesses/BusinessConstants.js";
+import PageHero from "../../components/layout/PageHero.jsx";
+import Band from "../../components/ui/Band.jsx";
+import Button from "../../components/ui/Button.jsx";
+import FactList from "../../components/ui/FactList.jsx";
+import { Skeleton, SkeletonRegion } from "../../components/ui/Skeleton.jsx";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
@@ -35,26 +40,58 @@ export const metadata = {
   },
 };
 
-const VISIT_NOTES = [
-  "Government-issued ID for waiver",
-  "Closed-toe shoes, the track is outdoor",
-  "Hair tied back (ties at front desk)",
-  "This order number or screenshot",
-  "Each race ticket = one 5-minute heat",
+const VISIT_FACTS = [
+  { label: "Photo ID", value: "Bring government-issued ID for the waiver." },
+  { label: "Shoes", value: "Closed-toe. The track is outdoors." },
+  { label: "Hair", value: "Tied back. The front desk has ties." },
+  { label: "Tickets", value: "Each race ticket is one five-minute race." },
 ];
 
-const MetaTile = ({ icon, label, value }) => (
-  <div className="flex items-start gap-3">
-    <div className="bg-asphalt-100 p-2 rounded-md text-race-600 shrink-0">
-      <Icon name={icon} className="h-5 w-5" />
-    </div>
-    <div>
-      <p className="text-[10px] font-display tracking-speedway uppercase text-asphalt-500 mb-1">
-        {label}
-      </p>
-      <p className="font-semibold text-asphalt-900">{value}</p>
-    </div>
-  </div>
+/* On screen the footer says these; paper has no footer. */
+const PAPER_FACTS = [
+  { label: "Track", value: CONTACT_INFO.address },
+  { label: "Phone", value: CONTACT_INFO.phone },
+  { label: "Email", value: CONTACT_INFO.email },
+  {
+    label: "Hours",
+    value: BUSINESS_HOURS.map(({ day, hours }) => (
+      <span key={day} className="block">
+        {day}, {hours}
+      </span>
+    )),
+  },
+];
+
+/* Paper gets the order and the visit facts in black on white, without the site around them. */
+const PRINT_STYLE = `
+@page { margin: 16mm; }
+@media print {
+  body > :not(#root), header, footer, a[href="#main"], nav[aria-label], .photo-fill { display: none !important; }
+  main { padding-top: 0 !important; outline: none !important; }
+  html { font-size: 13px; }
+  dl > div { padding-block: 0.4rem !important; }
+  li { padding-block: 0.4rem !important; }
+  dl > div, li { break-inside: avoid; }
+  html, body, [data-theme], [data-theme] * {
+    background: none !important; color: #000 !important; box-shadow: none !important;
+    --fg-default: #000; --fg-muted: #000; --border-default: #000;
+  }
+  [data-theme] { padding-block: 0 1rem !important; min-height: 0 !important; }
+}`;
+
+const DESK_LINE = "Give this number to the front desk when you arrive.";
+
+const PANEL =
+  "rounded-md bg-white p-6 sm:p-8 print:border print:border-black print:p-4";
+
+/* The number is read out at the desk, so it stays on one line at every width. */
+const OrderHeading = ({ children }) => (
+  <h1 className="text-section">
+    <span className="mb-1 block text-block">Order</span>{" "}
+    <span className="block whitespace-nowrap text-[length:min(1em,8.4vw)] lg:text-[length:min(1em,4.1vw)]">
+      {children}
+    </span>
+  </h1>
 );
 
 export default function PurchaseDetailsView() {
@@ -101,248 +138,157 @@ export default function PurchaseDetailsView() {
     };
   }, [user, orderId, staffLoading, isStaff, navigate]);
 
+  const crumbs = [
+    isStaff
+      ? { name: "Staff Panel", path: "/staff" }
+      : { name: "Your Purchases", path: "/dashboard" },
+    { name: "Order", path: `/purchase/${orderId}` },
+  ];
+
   if (loading || authLoading) {
     return (
-      <div className="min-h-dvh bg-asphalt-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="h-16 w-16 rounded-full border-4 border-asphalt-200 border-t-race-600 animate-spin mx-auto mb-4" />
-          <p className="text-asphalt-600 text-lg">Loading order…</p>
-        </div>
-      </div>
+      <>
+        {/* As tall as the loaded opening, so the order lands without moving the page. */}
+        <PageHero
+          compact
+          photo="blueKart"
+          heading={
+            <OrderHeading>
+              <Skeleton className="!inline-block h-[0.75em] w-[9em] opacity-30" />
+            </OrderHeading>
+          }
+          crumbs={crumbs}
+          description={DESK_LINE}
+        />
+        <Band surface="concrete" className="min-h-[50rem] py-12 lg:py-20">
+          <SkeletonRegion
+            label="Loading order"
+            className="page-wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-20"
+          >
+            <div className={`${PANEL} space-y-6`}>
+              <Skeleton className="h-8 w-40" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-12 w-full" />
+            </div>
+            <div className="space-y-6">
+              <Skeleton className="h-8 w-48" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+            </div>
+          </SkeletonRegion>
+        </Band>
+      </>
     );
   }
 
   if (!purchase) return null;
 
-  const isStaffSession = isStaff;
-  const backHref = isStaffSession ? "/staff" : "/dashboard";
-  const backLabel = isStaffSession
-    ? "Back to Staff Panel"
-    : "Back to Purchases";
+  const payment = purchase.stripe_session_id?.startsWith("debug_")
+    ? "Debug / Test"
+    : "Card, through Stripe";
 
   return (
-    <div className="w-full -mt-20">
+    <>
       <RouteMeta metadata={metadata} />
-      <section className="relative bg-asphalt-900 overflow-hidden pt-32 pb-44 md:pb-56 min-h-[var(--hero-height)] flex items-center">
-        <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-30"
-            style={{ backgroundImage: "url(/images/19.webp)" }}
-          />
-        </div>
-        <div
-          className="absolute inset-0 pointer-events-none asphalt-grain opacity-70"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute top-0 left-0 right-0 h-1.5 race-stripe"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <button
-              onClick={() => navigate(backHref)}
-              className="flex items-center gap-2 text-chalk hover:text-race-500 transition-colors mb-6 font-display tracking-speedway uppercase text-xs"
-            >
-              <Icon name="arrow-left" className="h-4 w-4" />
-              {backLabel}
-            </button>
-            <div className="text-center">
-              <div className="inline-block mb-6 px-4 py-1.5 bg-race-600 text-chalk rounded-full text-xs font-display tracking-speedway uppercase">
-                Order Details
-              </div>
-              <h1 className="text-4xl lg:text-6xl font-bold mb-4 text-chalk leading-tight tabular-nums">
-                Order{" "}
-                <span className="text-race-500">#{purchase.order_number}</span>
-              </h1>
-              <div className="flex items-center justify-center gap-2">
-                <StatusBadge status={purchase.status} size="lg" />
-              </div>
-            </div>
-          </div>
-        </div>
-        <TrackDivider className="absolute bottom-0 left-0 right-0 z-20" />
-      </section>
-      <div className="relative z-20 h-0">
-        <TurfFringe className="absolute inset-x-0 top-0" />
-      </div>
-
-      <section className="py-20 bg-asphalt-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-white rounded-lg border border-asphalt-200 shadow-track p-8">
-              <h2 className="text-xl font-display tracking-speedway uppercase text-asphalt-900 mb-6 flex items-center gap-3">
-                <Icon name="package" className="h-5 w-5 text-race-600" />
-                Order Summary
-              </h2>
-              <div className="space-y-6">
-                <div className="border-b border-asphalt-200 pb-6">
-                  <h3 className="text-xs font-display tracking-speedway uppercase text-asphalt-500 mb-4">
-                    Items
-                  </h3>
-                  <div className="space-y-3">
-                    {purchase.items.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="flex justify-between items-center py-2 border-b border-asphalt-100 last:border-0"
-                      >
-                        <div>
-                          <p className="font-semibold text-asphalt-900">
-                            {item.product_name}
-                          </p>
-                          <p className="text-sm text-asphalt-600 tabular-nums">
-                            {item.quantity} × {formatCents(item.price)}
-                          </p>
-                        </div>
-                        <p className="font-bold text-asphalt-900 tabular-nums">
-                          {formatCents(item.subtotal)}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-4 pt-4 border-t-2 border-asphalt-300 flex justify-between items-center">
-                    <div>
-                      <p className="text-xs font-display tracking-speedway uppercase text-asphalt-500">
-                        Order Total
-                      </p>
-                      <p className="text-sm text-asphalt-600 tabular-nums">
-                        {purchase.total_quantity}{" "}
-                        {purchase.total_quantity > 1 ? "people" : "person"}
-                      </p>
-                    </div>
-                    <div className="font-display text-4xl text-race-600 tracking-wide tabular-nums">
-                      {formatCents(purchase.total_amount)}
-                    </div>
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <MetaTile
-                    icon="calendar"
-                    label="Order Date"
-                    value={formatLongDateTime(purchase.created_at)}
-                  />
-                  <MetaTile
-                    icon="credit-card"
-                    label="Payment"
-                    value={
-                      purchase.stripe_session_id?.startsWith("debug_")
-                        ? "Debug / Test"
-                        : "Stripe (Card)"
-                    }
-                  />
-                  <MetaTile
-                    icon="package"
-                    label="Order Number"
-                    value={purchase.order_number}
-                  />
-                  <MetaTile
-                    icon="check-circle"
-                    label="Status"
-                    value={
-                      <span className="capitalize">{purchase.status}</span>
-                    }
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-asphalt-900 text-chalk rounded-lg p-8 shadow-track">
-              <h2 className="text-xl font-display tracking-speedway uppercase mb-6 flex items-center gap-3">
-                <Icon name="map-pin" className="h-5 w-5 text-race-400" />
-                Visit Info
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="font-bold mb-2">Speedway 146</h3>
-                  <p className="text-chalk/80 mb-3 text-sm">
-                    {CONTACT_INFO.address}
-                  </p>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex items-center gap-2 text-chalk/80">
-                      <Icon name="phone" className="h-4 w-4 text-race-400" />
-                      <a
-                        href={CONTACT_INFO.phoneTel}
-                        className="hover:text-race-400 transition-colors font-semibold tabular-nums"
-                      >
-                        {CONTACT_INFO.phone}
-                      </a>
-                    </div>
-                    <div className="flex items-center gap-2 text-chalk/80">
-                      <Icon name="mail" className="h-4 w-4 text-race-400" />
-                      <a
-                        href={CONTACT_INFO.emailMailto}
-                        className="hover:text-race-400 transition-colors"
-                      >
-                        {CONTACT_INFO.email}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <h4 className="font-display tracking-speedway uppercase text-xs text-race-400 mb-2">
-                    What to bring
-                  </h4>
-                  <ul className="space-y-1.5 text-chalk/80 text-sm">
-                    {VISIT_NOTES.map((note) => (
-                      <li key={note}>· {note}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-lg border border-asphalt-200 shadow-track p-6">
-              <button
-                onClick={() => window.print()}
-                className="w-full flex items-center justify-between p-4 bg-asphalt-50 hover:bg-race-50 rounded-md transition-colors duration-base ease-snap active:scale-[0.99] border border-asphalt-200 hover:border-race-300 group"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="bg-race-600 p-2.5 rounded-md text-chalk">
-                    <Icon name="download" className="h-5 w-5" />
-                  </div>
-                  <div className="text-left">
-                    <p className="font-bold text-asphalt-900">
-                      Print Confirmation
-                    </p>
-                    <p className="text-sm text-asphalt-600">
-                      Front desk scans this at check-in.
-                    </p>
-                  </div>
-                </div>
-                <span className="text-race-600 font-display tracking-speedway uppercase text-xs">
-                  Print
+      <style>{PRINT_STYLE}</style>
+      <p className="page-wrap mb-4 hidden font-display text-block print:block">
+        Speedway 146
+      </p>
+      <PageHero
+        compact
+        photo="blueKart"
+        heading={<OrderHeading>{purchase.order_number}</OrderHeading>}
+        crumbs={crumbs}
+        description={DESK_LINE}
+      />
+      <Band surface="concrete" className="py-12 lg:py-20">
+        <div className="page-wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-20 print:block">
+          <div>
+            <section aria-labelledby="order" className={PANEL}>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <h2 id="order" className="text-block">
+                  Your order
+                </h2>
+                <span className="capitalize">
+                  <StatusBadge status={purchase.status} />
                 </span>
-              </button>
-            </div>
-
-            <div className="bg-white rounded-lg border border-asphalt-200 shadow-track p-8">
-              <h2 className="text-xl font-display tracking-speedway uppercase text-asphalt-900 mb-3">
+              </div>
+              <ul>
+                {purchase.items.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-baseline justify-between gap-6 border-t border-[var(--border-default)] py-4"
+                  >
+                    <div>
+                      <p className="text-lg font-semibold leading-snug">
+                        {item.product_name}
+                      </p>
+                      <p className="tabular-nums text-[var(--fg-muted)]">
+                        {item.quantity} × {formatCents(item.price)}
+                      </p>
+                    </div>
+                    <p className="text-lg tabular-nums">
+                      {formatCents(item.subtotal)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex items-end justify-between gap-6 border-t-2 border-[var(--fg-default)] pt-5">
+                <div>
+                  <p className="text-lg font-semibold">Total</p>
+                  <p className="text-[var(--fg-muted)]">With tax and fees</p>
+                </div>
+                <p className="font-display text-section tabular-nums">
+                  {formatCents(purchase.total_amount)}
+                </p>
+              </div>
+              <p className="mt-5 text-[var(--fg-muted)]">
+                Ordered {formatLongDateTime(purchase.created_at)}. {payment}.
+                {purchase.customer_email && (
+                  <span className="hidden print:block">
+                    Ordered by {purchase.customer_email}
+                  </span>
+                )}
+              </p>
+            </section>
+            <Button
+              onClick={() => window.print()}
+              fullWidth
+              className="mt-4 print:hidden sm:w-auto"
+            >
+              Print confirmation
+            </Button>
+            <section aria-labelledby="change" className="mt-12 print:hidden">
+              <h2 id="change" className="text-block">
                 Need to change something?
               </h2>
-              <p className="text-asphalt-600 mb-6 text-sm">
-                Date changes, group size, allergies, refunds: call the track
-                directly.
+              <p className="mb-5 mt-3 text-lg leading-relaxed text-[var(--fg-muted)]">
+                Call the track about date changes, group size, allergies or
+                refunds.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={CONTACT_INFO.phoneTel}
-                  className="flex-1 flex items-center justify-center gap-2 bg-race-600 hover:bg-race-500 text-chalk px-6 py-3 rounded-md font-display tracking-speedway uppercase text-sm shadow-race transition duration-base ease-snap active:scale-95 tabular-nums"
-                >
-                  <Icon name="phone" className="h-5 w-5" />
-                  Call
-                </a>
-                <a
-                  href="/contact"
-                  className="flex-1 flex items-center justify-center gap-2 border-2 border-race-600 text-race-600 hover:bg-race-600 hover:text-chalk px-6 py-3 rounded-md font-display tracking-speedway uppercase text-sm transition-colors duration-base ease-snap active:scale-95"
-                >
-                  <Icon name="mail" className="h-5 w-5" />
-                  Email
-                </a>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button href={CONTACT_INFO.phoneTel} variant="secondary">
+                  Call the track
+                </Button>
+                <Button to="/contact" variant="outline">
+                  Send a message
+                </Button>
               </div>
-            </div>
+            </section>
+          </div>
+
+          <div>
+            <section aria-labelledby="visit-facts" className="print:mt-8">
+              <h2 id="visit-facts" className="text-block mb-5">
+                Before you come
+              </h2>
+              <FactList items={VISIT_FACTS} />
+              <FactList items={PAPER_FACTS} className="hidden print:block" />
+            </section>
           </div>
         </div>
-      </section>
-    </div>
+      </Band>
+    </>
   );
 }
