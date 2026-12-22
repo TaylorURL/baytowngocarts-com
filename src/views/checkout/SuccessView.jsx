@@ -185,7 +185,7 @@ const SuccessView = () => {
       title={loading ? "One moment." : "You're in."}
       description={
         loading
-          ? "Processing your payment. Stay on this page."
+          ? "Processing your payment. Stay on the page."
           : "Payment confirmed. We'll see you trackside."
       }
     >
