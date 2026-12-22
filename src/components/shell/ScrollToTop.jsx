@@ -16,9 +16,13 @@ const nextFrame = () => new Promise((done) => requestAnimationFrame(done));
    Nothing moves after the visitor's own input, which index.html records from the first byte. */
 const land = async (section) => {
   const input = window.visitorInput;
+  const list = section?.parentElement;
+  /* A search in the address can empty the linked topic, and then the list it stood in is the target. */
   const place = () => {
     if (landing && !input?.seen)
-      section.scrollIntoView({ behavior: "instant" });
+      (section.isConnected ? section : list).scrollIntoView({
+        behavior: "instant",
+      });
   };
   if (section) {
     place();

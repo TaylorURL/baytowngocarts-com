@@ -181,7 +181,8 @@ const FAQView = () => {
   );
 
   /* The served page holds every answer, so filtering it shortens the page under whoever is already
-     further down: they go to the topic in the address, or else to the top of the answers. */
+     further down: they go to the topic in the address, or to the top of the answers when that is
+     empty or the answers now start behind the header. */
   const answersRef = useRef(null);
   const filteredRef = useRef(false);
   useEffect(() => {
@@ -190,11 +191,18 @@ const FAQView = () => {
     filteredRef.current = true;
     const isTyping = document.activeElement?.id === "faq-search";
     const answers = answersRef.current;
-    const topic =
-      isFirst && !isTyping && document.getElementById(location.hash.slice(1));
+    const linkedId = isFirst && !isTyping && location.hash.slice(1);
+    const topic = linkedId && document.getElementById(linkedId);
+    const headerHeight = parseFloat(
+      getComputedStyle(document.documentElement).scrollPaddingTop,
+    );
     if (topic && answers.contains(topic))
       topic.scrollIntoView({ behavior: "instant" });
-    else if (answers.getBoundingClientRect().top < 0)
+    else if (
+      (FAQ_SECTIONS.some(({ id }) => id === linkedId) &&
+        !window.visitorInput?.seen) ||
+      answers.getBoundingClientRect().top < headerHeight
+    )
       answers.scrollIntoView({ behavior: "instant" });
   }, [searchTerm]);
 
