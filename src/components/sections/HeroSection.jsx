@@ -14,7 +14,7 @@ const [PARTY] = STRIPE_PARTY_PACKAGES;
 
 /* The headline and the price wings hang in the photo's own black sky, so nothing covers the karts. */
 const HeroSection = () => (
-  <section data-hero data-theme="dark" className="relative overflow-hidden">
+  <section data-theme="dark" className="relative overflow-hidden">
     <div className="page-wrap relative z-raised pt-7 lg:grid lg:grid-cols-12 lg:gap-8 lg:pt-10">
       <div className="lg:col-span-7">
         <h1 className="text-hero">

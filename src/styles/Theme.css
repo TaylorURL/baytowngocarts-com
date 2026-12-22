@@ -193,8 +193,6 @@
   --dur-slow: 250ms;
   /* Ambient loops aren't responses to the user, so they sit outside the 300ms interface budget. */
   --dur-ambient: 1800ms;
-  /* Scroll reveals aren't responses either; at interface speed they look like a flicker. */
-  --dur-reveal: 700ms;
   /* Long enough that the browser never repaints the field in its autofill colour. */
   --dur-autofill-hold: 5000s;
   --dur-none: 0.01ms;

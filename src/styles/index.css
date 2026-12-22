@@ -266,24 +266,6 @@ main {
     line-height: 1.35;
     text-wrap: pretty;
   }
-
-  /* Hidden only under `js-reveal`, which utils/motion/RevealUtility.js sets, so without script everything shows.
-     `data-aos-shown` marks sections already on screen, which stay visible. */
-  .js-reveal [data-aos="fade"] {
-    opacity: 0;
-    transition: opacity var(--dur-reveal) var(--ease-snap);
-  }
-
-  .js-reveal [data-aos="fade"].aos-animate,
-  .js-reveal [data-aos="fade"][data-aos-shown] {
-    opacity: 1;
-  }
-
-  /* The hero is always on the first screen, so it is never hidden, whatever order the script runs in. */
-  .js-reveal [data-hero] [data-aos="fade"] {
-    opacity: 1;
-    transition: none;
-  }
 }
 
 @layer utilities {
