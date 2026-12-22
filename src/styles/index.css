@@ -255,7 +255,7 @@ main {
 
 /* Set in index.html while a search link's answers are still unfiltered. */
 html[data-filtering] .faq-answers,
-html[data-filtering] footer {
+html[data-filtering] .section-defer {
   visibility: hidden;
 }
 
@@ -540,7 +540,7 @@ html[data-filtering] footer {
     .hero-photo img {
       aspect-ratio: 1800 / 668;
       object-position: 50% 0;
-      mask-image: linear-gradient(transparent, black 7%);
+      mask-image: linear-gradient(transparent, black 12.6%);
     }
   }
   @media (min-width: 1024px) {
