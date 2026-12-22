@@ -11,6 +11,10 @@ import OrderLine from "./OrderLine.jsx";
 const PACKAGES = STRIPE_PARTY_PACKAGES.filter((p) => !p.isUpgrade);
 const UPGRADES = STRIPE_PARTY_PACKAGES.filter((p) => p.isUpgrade);
 
+const [, ROOM_HOURS, ROOM_GUESTS] = PACKAGES[0].description.match(
+  /(\d+)hr party room \(fits (\d+)\)/,
+);
+
 const UPGRADE_DETAILS = {
   prod_party_bounce_upgrade: "A bounce house for the kids, plus game tables.",
   prod_party_race_together:
@@ -27,7 +31,10 @@ const INCLUDED = [
     label: "Track",
     value: "Shared with public riders. Our staff runs the heats.",
   },
-  { label: "Party room", value: "3 hours in private, for up to 60 guests." },
+  {
+    label: "Party room",
+    value: `Private party room for ${ROOM_HOURS} hours, for up to ${ROOM_GUESTS} guests.`,
+  },
   {
     label: "Seating",
     value:
