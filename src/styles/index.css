@@ -253,6 +253,12 @@ main {
   padding-top: var(--header-height);
 }
 
+/* Set in index.html while a search link's answers are still unfiltered. */
+html[data-filtering] .faq-answers,
+html[data-filtering] footer {
+  visibility: hidden;
+}
+
 @layer components {
   /* For headings that are sentences, like FAQ questions: the display face is all caps and hard to read in sentences.
      One class, because mixing the text face with display spacing reads worse than either. */

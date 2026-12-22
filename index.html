@@ -804,6 +804,17 @@
       })();
     </script>
     <script>
+      // A search link to /faq is served with every answer. They stay unseen until FAQView.jsx has
+      // filtered them, so nothing jumps, or until the app has had time enough and hasn't come.
+      if (
+        location.pathname === "/faq" &&
+        /[?&]search=[^&]/.test(location.search)
+      ) {
+        document.documentElement.setAttribute("data-filtering", "");
+        setTimeout(function () {
+          document.documentElement.removeAttribute("data-filtering");
+        }, 8000);
+      }
       // Notes a visitor's own scrolling or typing before the app runs. ScrollToTop.jsx reads it,
       // then stops it.
       (function () {

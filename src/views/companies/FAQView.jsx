@@ -204,6 +204,7 @@ const FAQView = () => {
       answers.getBoundingClientRect().top < headerHeight
     )
       answers.scrollIntoView({ behavior: "instant" });
+    document.documentElement.removeAttribute("data-filtering");
   }, [searchTerm]);
 
   const activeId = useSectionSpy(presentSections.map((s) => s.id));
@@ -238,7 +239,10 @@ const FAQView = () => {
             activeId={activeId}
             emptyIds={emptyIds}
           />
-          <div ref={answersRef} className="scroll-mt-14 lg:scroll-mt-10">
+          <div
+            ref={answersRef}
+            className="faq-answers scroll-mt-14 lg:scroll-mt-10"
+          >
             {searchTerm && matches.length > 0 && (
               <p className="pt-8 text-lg lg:pb-8 lg:pt-0" role="status">
                 {matches.length === 1
