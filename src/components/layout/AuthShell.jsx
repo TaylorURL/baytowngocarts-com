@@ -42,7 +42,7 @@ const AuthShell = ({ title, description, children, photo, wide = false }) => {
         <div
           className={
             shot
-              ? "page-half-start px-4 pb-12 pt-6 lg:py-14"
+              ? "page-half-start pb-12 pt-6 max-lg:px-4 lg:py-14"
               : `mx-auto w-full px-4 pb-12 pt-8 lg:pt-14 ${width}`
           }
         >
