@@ -6,19 +6,19 @@ export const KART_CLASSES = [
 
 export const RACING_FACTS = [
   {
-    term: "Who you race",
-    detail: "Kids race kids. Adults race adults.",
+    label: "Who you race",
+    value: "Kids race kids. Adults race adults.",
   },
   {
-    term: "Safety glasses",
-    detail: "Provided for every rider.",
+    label: "Safety glasses",
+    value: "Provided for every rider.",
   },
   {
-    term: "Helmets",
-    detail: "Recommended. Bring your own.",
+    label: "Helmets",
+    value: "Recommended. Bring your own.",
   },
   {
-    term: "Reservations",
-    detail: "None needed. Buy tickets at the Ticket House.",
+    label: "Reservations",
+    value: "None needed. Buy tickets at the Ticket House.",
   },
 ];

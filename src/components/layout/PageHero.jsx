@@ -1,115 +1,61 @@
-import Pill from "../ui/Pill.jsx";
-import TrackDivider from "../decor/TrackDivider.jsx";
-import TurfFringe from "../decor/TurfFringe.jsx";
+import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
+import { SPLIT_HERO_SIZES } from "../../utils/images/ImageUtility.js";
+import Band from "../ui/Band.jsx";
+import Photo from "../ui/Photo.jsx";
 import Breadcrumbs from "./Breadcrumbs.jsx";
-import ParticleField from "../reactbits/ParticleField.jsx";
-import { photoSize, srcSet } from "../../utils/images/ImageUtility.js";
 
+/* Every inner page's opening: short, so what the visitor came for starts on the first screen.
+   `photo` is a key of PHOTOS and fills the right side; `aside` takes that side when there is no photo. */
 const PageHero = ({
-  badge,
-  badgeVariant = "race",
   heading,
-  crumbs,
   description,
-  backgroundImage,
-  backgroundOpacityClass = "opacity-25",
-  showDivider = true,
-  showStripe = true,
-  align = "center",
+  crumbs,
+  surface = "night",
+  photo,
+  aside,
   children,
-  contentClassName = "",
+  compact = false,
 }) => {
-  const alignClass =
-    align === "left" ? "text-left mr-auto" : "text-center mx-auto";
+  const shot = PHOTOS[photo];
+  const split = shot
+    ? "lg:grid lg:min-h-[26rem] lg:grid-cols-[minmax(0,1fr)_42%]"
+    : "";
   return (
-    <>
-      <section className="relative flex min-h-[var(--hero-height)] items-center overflow-hidden bg-asphalt-900 pt-32 pb-44 md:pb-56">
-        <div
-          className="absolute inset-0 z-0 pointer-events-none asphalt-grain"
-          aria-hidden="true"
-        />
-        {/* An element, not a background, so the preload scanner can fetch the route's largest paint early. */}
-        {backgroundImage && (
-          <img
-            src={backgroundImage}
-            srcSet={srcSet(backgroundImage, photoSize(backgroundImage).width)}
-            sizes="100vw"
-            width={photoSize(backgroundImage).width}
-            height={photoSize(backgroundImage).height}
-            alt=""
+    <Band surface={surface} className={split}>
+      <div
+        className={`page-wrap w-full ${shot ? "page-half-start lg:mx-0 lg:max-w-none" : ""} ${
+          compact ? "py-8 lg:py-10" : "py-10 lg:py-14"
+        } ${aside && !shot ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center lg:gap-16" : ""}`}
+      >
+        <div>
+          <Breadcrumbs crumbs={crumbs} className="mb-4" />
+          {typeof heading === "string" ? (
+            <h1 className={compact ? "text-section" : "text-page"}>
+              {heading}
+            </h1>
+          ) : (
+            heading
+          )}
+          {description && (
+            <p className="mt-4 max-w-[36rem] text-lg leading-relaxed text-[var(--fg-muted)]">
+              {description}
+            </p>
+          )}
+          {children && <div className="mt-6">{children}</div>}
+        </div>
+        {aside && <div className="mt-6 lg:mt-0">{aside}</div>}
+      </div>
+      {shot && (
+        <div className="photo-fill aspect-[16/9] lg:aspect-auto">
+          <Photo
+            {...shot}
+            sizes={SPLIT_HERO_SIZES}
             loading="eager"
             fetchpriority="high"
-            className={`absolute inset-0 z-[1] h-full w-full object-cover object-center ${backgroundOpacityClass}`}
-            aria-hidden="true"
           />
-        )}
-        {/* Kept faint: any stronger and it fights the headline. */}
-        <div
-          className="absolute inset-0 z-[2] opacity-[0.06] checker-overlay"
-          aria-hidden="true"
-        />
-
-        <div
-          className="absolute inset-0 z-[3] bg-hero-vignette"
-          aria-hidden="true"
-        />
-        <ParticleField
-          layer="absolute inset-0 z-[4] pointer-events-none opacity-60"
-          particleCount={140}
-          particleSpread={12}
-          speed={0.06}
-          particleBaseSize={70}
-          alphaParticles
-          disableRotation
-        />
-        {showStripe && (
-          <div
-            className="absolute top-0 left-0 right-0 h-1.5 z-[5] race-stripe"
-            aria-hidden="true"
-          />
-        )}
-        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-          <div
-            className={`max-w-4xl ${alignClass} ${contentClassName}`}
-            data-aos="fade"
-          >
-            {badge && (
-              <div
-                className={
-                  align === "left" ? "mb-6" : "mb-6 flex justify-center"
-                }
-              >
-                <Pill variant={badgeVariant}>{badge}</Pill>
-              </div>
-            )}
-            {crumbs && (
-              <Breadcrumbs
-                crumbs={crumbs}
-                className={
-                  align === "left" ? "mb-5" : "mb-5 flex justify-center"
-                }
-              />
-            )}
-            {heading}
-            {description && (
-              <p className="text-lg lg:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                {description}
-              </p>
-            )}
-            {children}
-          </div>
-        </div>
-        {showDivider && (
-          <TrackDivider className="absolute bottom-0 left-0 right-0 z-20" />
-        )}
-      </section>
-      {/* Zero height, so it changes no layout; it only paints across the join. */}
-      {showDivider && (
-        <div className="relative z-20 h-0">
-          <TurfFringe className="absolute inset-x-0 top-0" />
         </div>
       )}
-    </>
+    </Band>
   );
 };
 

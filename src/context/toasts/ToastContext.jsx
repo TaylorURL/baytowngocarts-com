@@ -20,8 +20,8 @@ const TONES = {
   success: {
     icon: "check",
     ground: "bg-asphalt-900",
-    accent: "text-green-400",
-    edge: "border-green-500/40",
+    accent: "text-green-500",
+    edge: "border-green-500",
     life: 4000,
     live: "polite",
     role: "status",
@@ -30,7 +30,7 @@ const TONES = {
     icon: "alert-circle",
     ground: "bg-asphalt-900",
     accent: "text-race-400",
-    edge: "border-race-500/50",
+    edge: "border-race-500",
     life: 6500,
     live: "assertive",
     role: "alert",
@@ -67,7 +67,7 @@ const ToastRow = ({ toast, onDone }) => {
     <div
       role={tone.role}
       aria-live={tone.live}
-      className={`pointer-events-auto flex items-start gap-3 rounded-md border ${tone.edge} ${tone.ground} px-4 py-3 shadow-lift transition-[transform,opacity] duration-base ease-snap motion-reduce:transition-none ${
+      className={`pointer-events-auto flex items-start gap-3 rounded-md border-2 ${tone.edge} ${tone.ground} px-4 py-3 shadow-lift transition-[transform,opacity] duration-base ease-snap motion-reduce:transition-none ${
         leaving
           ? "translate-y-2 opacity-0"
           : "translate-y-0 opacity-100 toast-in"
@@ -77,14 +77,14 @@ const ToastRow = ({ toast, onDone }) => {
         name={tone.icon}
         className={`mt-0.5 h-5 w-5 flex-none ${tone.accent}`}
       />
-      <p className="text-sm leading-snug text-chalk">{toast.text}</p>
+      <p className="text-base leading-snug text-chalk">{toast.text}</p>
       <button
         type="button"
         onClick={leave}
         aria-label="Dismiss"
-        className="-mr-1 ml-1 flex-none rounded p-1 text-gray-500 transition-colors duration-base ease-snap hover:text-chalk"
+        className="-my-1 -mr-2 ml-auto flex h-8 w-8 flex-none items-center justify-center text-asphalt-300 transition-colors duration-base hover:text-chalk"
       >
-        <Icon name="close" className="h-3.5 w-3.5" />
+        <Icon name="close" className="h-4 w-4" />
       </button>
     </div>
   );
