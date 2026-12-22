@@ -33,7 +33,9 @@ export const getTrafficStats = async (timeRange = "today") => {
       await supabaseClient()
     )
       .from("site_traffic")
-      .select("*")
+      .select(
+        "timestamp, page_path, user_agent, referrer, city, region, country",
+      )
       .gte("timestamp", startDate.toISOString())
       .neq("page_path", "/traffic")
       .neq("page_path", "/staff")
