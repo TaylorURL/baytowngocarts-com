@@ -87,8 +87,8 @@ const PANEL =
 /* The number is read out at the desk, so it stays on one line at every width. */
 const OrderHeading = ({ children }) => (
   <h1 className="text-section">
-    <span className="block text-block">Order</span>{" "}
-    <span className="block whitespace-nowrap text-[length:min(1em,8.4vw)]">
+    <span className="mb-1 block text-block">Order</span>{" "}
+    <span className="block whitespace-nowrap text-[length:min(1em,8.4vw)] lg:text-[length:min(1em,4.1vw)]">
       {children}
     </span>
   </h1>
