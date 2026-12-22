@@ -276,19 +276,6 @@ main {
     animation: slideUp var(--dur-slow) var(--ease-snap) both;
   }
 
-  /* Only with (hover: hover), so touch devices never stick in the lifted state. */
-  .hover-lift {
-    transition:
-      transform var(--dur-slow) var(--ease-snap),
-      box-shadow var(--dur-slow) var(--ease-snap);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .hover-lift:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lift);
-    }
-  }
-
   .button-hover {
     transition:
       transform var(--dur-fast) var(--ease-snap),
@@ -299,36 +286,11 @@ main {
     transform: scale(0.97);
   }
 
-  .touch-target {
-    min-height: 44px;
-    min-width: 44px;
-  }
-
   /* `auto` skips layout for sections nobody has reached and remembers their real height afterwards.
      The placeholder height only applies before the first pass. */
   .section-defer {
     content-visibility: auto;
     contain-intrinsic-size: auto 720px;
-  }
-
-  .image-hover {
-    overflow: hidden;
-  }
-  .image-hover img {
-    transition: transform var(--dur-slow) var(--ease-snap);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .image-hover:hover img {
-      transform: scale(1.08);
-    }
-  }
-
-  /* Three shadows: one isn't enough over busy photos. */
-  .hero-text-shadow {
-    text-shadow:
-      2px 2px 12px var(--ink-veil-strong),
-      0 0 24px var(--ink-veil),
-      4px 4px 18px var(--ink-veil-soft);
   }
 
   /* On software rendering (set by the head probe) the page paints flat: each gradient, shadow and blur
@@ -343,62 +305,6 @@ main {
     backdrop-filter: none !important;
     filter: none !important;
     mix-blend-mode: normal !important;
-  }
-
-  /* Removes the hero's empty overlay layers too; compositing them alone held the first frame for a second. */
-  html[data-gpu="software"] .hero-overlay {
-    display: none;
-  }
-
-  .asphalt-grain {
-    pointer-events: none;
-    background-image:
-      radial-gradient(
-        circle at 18% 22%,
-        color-mix(in srgb, var(--color-asphalt-700) 60%, transparent) 0,
-        transparent 38%
-      ),
-      radial-gradient(
-        circle at 78% 65%,
-        color-mix(in srgb, var(--color-asphalt-700) 55%, transparent) 0,
-        transparent 42%
-      ),
-      linear-gradient(
-        180deg,
-        var(--color-asphalt-900),
-        var(--color-asphalt-950)
-      );
-  }
-
-  /* Keep the contrast low; as a foreground pattern it overwhelms everything. */
-  .checker-overlay {
-    background-image:
-      linear-gradient(45deg, var(--color-black) 25%, transparent 25%),
-      linear-gradient(-45deg, var(--color-black) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, var(--color-black) 75%),
-      linear-gradient(-45deg, transparent 75%, var(--color-black) 75%);
-    background-size: 20px 20px;
-    background-position:
-      0 0,
-      0 10px,
-      10px -10px,
-      -10px 0;
-  }
-
-  .caution-tape {
-    background-image: repeating-linear-gradient(
-      135deg,
-      var(--color-caution-500) 0 14px,
-      var(--color-asphalt-900) 14px 28px
-    );
-  }
-
-  .race-stripe {
-    background-image: repeating-linear-gradient(
-      135deg,
-      var(--color-race-600) 0 12px,
-      var(--color-race-700) 12px 24px
-    );
   }
 
   .tabular-nums {
@@ -748,12 +654,6 @@ main {
     animation-iteration-count: 1 !important;
     transition-duration: var(--dur-none) !important;
     scroll-behavior: auto !important;
-  }
-  .hover-lift:hover {
-    transform: none;
-  }
-  .image-hover:hover img {
-    transform: none;
   }
   a:active,
   button:active,
