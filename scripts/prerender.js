@@ -132,9 +132,15 @@ function paintFirst(html) {
   );
   if (!entry) throw new Error("the shell carries no module entry");
   const [tag, src] = entry;
-  const preload = `    <link rel="modulepreload" crossorigin href="${src}" />\n`;
+  const preload = `    <link rel="modulepreload" fetchpriority="low" crossorigin href="${src}" />\n`;
   const boot = `    <script type="module">${bootScript(src)}</script>\n`;
-  return html.replace(tag, () => `${preload}${boot}`);
+  /* Scripts load at low priority, so the hero photo comes down ahead of them. */
+  return html
+    .replaceAll(
+      '<link rel="modulepreload" crossorigin',
+      () => '<link rel="modulepreload" fetchpriority="low" crossorigin',
+    )
+    .replace(tag, () => `${preload}${boot}`);
 }
 
 const renderTag = (tag) => {
