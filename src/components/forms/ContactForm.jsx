@@ -33,10 +33,32 @@ const Ready = () => {
   );
 };
 
+/* Runs from the served page, so a send works before the app's scripts arrive. The mail is built here
+   because Chromium turns "+" and "&" into spaces and line breaks when it sends a form to a mailto address.
+   `live` hands the form over to React; `sent` tells it that the mail app was already opened. */
+const EARLY_SEND = `(function (form) {
+  form.addEventListener("submit", function (event) {
+    if (form.live) return;
+    event.preventDefault();
+    form.sent = true;
+    var lines = [];
+    new FormData(form).forEach(function (value, name) {
+      if (value) lines.push(name + ": " + value);
+    });
+    location.href = form.action + "&body=" + encodeURIComponent(lines.join("\\n"));
+  });
+})(document.currentScript.previousElementSibling);`;
+
 /* The fields hold their own values, so what is typed before the scripts arrive is kept.
-   Sent that early, the form's own mailto action opens the same email app. */
+   The action is for a browser that runs no scripts at all. */
 const ContactForm = () => {
   const [submitted, setSubmitted] = useState(false);
+  const formRef = useRef(null);
+
+  useEffect(() => {
+    formRef.current.live = true;
+    if (formRef.current.sent) setSubmitted(true);
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -69,6 +91,7 @@ const ContactForm = () => {
         in. You can also write to {EMAIL_LINK}.
       </p>
       <form
+        ref={formRef}
         action={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent("Speedway 146 Inquiry")}`}
         method="post"
         encType="text/plain"
@@ -139,6 +162,7 @@ const ContactForm = () => {
           Send request
         </Button>
       </form>
+      <script dangerouslySetInnerHTML={{ __html: EARLY_SEND }} />
     </>
   );
 };
