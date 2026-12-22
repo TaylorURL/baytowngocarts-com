@@ -119,10 +119,11 @@ const notice = [
   `</div>`,
 ].join("");
 
+/* Replacements are functions throughout: in a plain string `$$` and `$&` are codes, and prices hold `$`. */
 function offerRetry(html) {
   if (!html.includes("</body>"))
     throw new Error("the shell has no closing body for the notice");
-  return html.replace("</body>", `  ${notice}\n  </body>`);
+  return html.replace("</body>", () => `  ${notice}\n  </body>`);
 }
 
 function paintFirst(html) {
@@ -131,9 +132,15 @@ function paintFirst(html) {
   );
   if (!entry) throw new Error("the shell carries no module entry");
   const [tag, src] = entry;
-  const preload = `    <link rel="modulepreload" crossorigin href="${src}" />\n`;
+  const preload = `    <link rel="modulepreload" fetchpriority="low" crossorigin href="${src}" />\n`;
   const boot = `    <script type="module">${bootScript(src)}</script>\n`;
-  return html.replace(tag, `${preload}${boot}`);
+  /* Scripts load at low priority, so the hero photo comes down ahead of them. */
+  return html
+    .replaceAll(
+      '<link rel="modulepreload" crossorigin',
+      () => '<link rel="modulepreload" fetchpriority="low" crossorigin',
+    )
+    .replace(tag, () => `${preload}${boot}`);
 }
 
 const renderTag = (tag) => {
@@ -155,7 +162,7 @@ const patternFor = (tag) =>
 function applyHead(html, head) {
   let out = html.replace(
     /<title>[\s\S]*?<\/title>/,
-    `<title>${escape(head.title)}</title>`,
+    () => `<title>${escape(head.title)}</title>`,
   );
   for (const tag of head.tags) out = out.replace(patternFor(tag), "");
   out = out.replace(
@@ -170,7 +177,7 @@ function applyHead(html, head) {
     ...head.tags.map(renderTag),
     `    <script type="application/ld+json" ${MANAGED}>${graph}</script>`,
   ].join("\n");
-  out = out.replace("</head>", `${block}\n  </head>`);
+  out = out.replace("</head>", () => `${block}\n  </head>`);
   /* Placed right under the viewport tag: a preload higher up measures 100vw against the
      980px fallback, and one lower waits on render-blocking files. */
   if (!head.heroes.length) return out;
@@ -201,7 +208,7 @@ for (const path of [...PRERENDER_PATHS, "/404"]) {
   if (!markup.trim()) throw new Error(`${path} rendered no markup`);
   const rendered = paintFirst(offerRetry(applyHead(shell, head))).replace(
     '<div id="root"></div>',
-    `<div id="root">${rawText(markup)}</div>`,
+    () => `<div id="root">${rawText(markup)}</div>`,
   );
   const document = (await inline.process(rendered)).replace(
     CONTAINER_STAMP,

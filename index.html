@@ -379,6 +379,12 @@
             "",
           );
           if (!src && !set) return false;
+          // Inside a <picture> the browser may be showing a <source>, so each one moves to the new URL too.
+          var picture = element.parentNode;
+          var sources =
+            picture && picture.nodeName === "PICTURE"
+              ? picture.getElementsByTagName("source")
+              : [];
           try {
             element.setAttribute("data-retried", String(attempt));
           } catch (ignored) {
@@ -401,6 +407,13 @@
             if (issued) return;
             issued = true;
             try {
+              for (var i = 0; i < sources.length; i += 1)
+                sources[i].setAttribute(
+                  "srcset",
+                  (sources[i].getAttribute("srcset") || "")
+                    .replace(ATTEMPTS, "")
+                    .replace(/\.webp /g, ".webp?attempt=" + attempt + " "),
+                );
               if (set)
                 element.setAttribute(
                   "srcset",
@@ -793,6 +806,38 @@
     <!-- TaylorURL console analytics, added after load. The site key is public by design;
          staff and purchase pages are skipped, as in the site's own counter. -->
     <script>
+      // Notes a visitor's own scrolling or typing before the app runs. ScrollToTop.jsx reads it,
+      // then stops it.
+      (function () {
+        var kinds = ["wheel", "touchmove", "keydown", "pointerdown", "focusin"];
+        var quiet = { capture: true, passive: true };
+        function isOwn(event) {
+          if (event.type === "keydown")
+            return /^(Arrow|Page|Home$|End$| $)/.test(event.key);
+          // Only a press on the scrollbar, which sits outside the page's own width.
+          if (event.type === "pointerdown")
+            return event.clientX >= document.documentElement.clientWidth;
+          if (event.type === "focusin")
+            return event.target.matches(
+              "input, select, textarea, [contenteditable]",
+            );
+          return true;
+        }
+        function note(event) {
+          if (isOwn(event)) window.visitorInput.seen = true;
+        }
+        window.visitorInput = {
+          seen: false,
+          stop: function () {
+            kinds.forEach(function (kind) {
+              removeEventListener(kind, note, quiet);
+            });
+          },
+        };
+        kinds.forEach(function (kind) {
+          addEventListener(kind, note, quiet);
+        });
+      })();
       addEventListener("load", function () {
         var tracker = document.createElement("script");
         tracker.src =

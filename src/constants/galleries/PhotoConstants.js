@@ -29,14 +29,11 @@ export const PHOTOS = {
     width: 1200,
     height: 1800,
     alt: "A driver at the wheel of black kart 41 under its red and white wing",
-    number: "41",
-    sponsor: "KV Weld Motorsports",
   },
   blueKart: {
     src: "/images/21.webp",
     width: 1600,
     height: 2400,
     alt: "A driver leaning into a turn in a blue winged kart",
-    sponsor: "Sam's Express",
   },
 };
