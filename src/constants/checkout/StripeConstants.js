@@ -38,6 +38,9 @@ const LIVE_PRODUCTS = SINGLE_KART_TIERS.map((tier) => ({
   features: SINGLE_KART_FEATURES,
 }));
 
+/* The private room that comes with the all-access party. */
+export const PARTY_ROOM = { hours: 3, guests: 60 };
+
 const PARTY_PACKAGES = [
   {
     id: "prod_party_all_access",

@@ -1,5 +1,8 @@
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import { STRIPE_PARTY_PACKAGES } from "../../constants/checkout/StripeConstants.js";
+import {
+  PARTY_ROOM,
+  STRIPE_PARTY_PACKAGES,
+} from "../../constants/checkout/StripeConstants.js";
 import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
 import Band from "../ui/Band.jsx";
 import Button from "../ui/Button.jsx";
@@ -10,10 +13,6 @@ import OrderLine from "./OrderLine.jsx";
 
 const PACKAGES = STRIPE_PARTY_PACKAGES.filter((p) => !p.isUpgrade);
 const UPGRADES = STRIPE_PARTY_PACKAGES.filter((p) => p.isUpgrade);
-
-const [, ROOM_HOURS, ROOM_GUESTS] = PACKAGES[0].description.match(
-  /(\d+)hr party room \(fits (\d+)\)/,
-);
 
 const UPGRADE_DETAILS = {
   prod_party_bounce_upgrade: "A bounce house for the kids, plus game tables.",
@@ -33,7 +32,7 @@ const INCLUDED = [
   },
   {
     label: "Party room",
-    value: `Private party room for ${ROOM_HOURS} hours, for up to ${ROOM_GUESTS} guests.`,
+    value: `Private party room for ${PARTY_ROOM.hours} hours, for up to ${PARTY_ROOM.guests} guests.`,
   },
   {
     label: "Seating",
