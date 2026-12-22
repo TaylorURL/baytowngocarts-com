@@ -161,12 +161,13 @@ body {
     transform: none;
   }
 
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  input:where(:not([type="checkbox"], [type="radio"], [type="range"])),
   select {
     min-height: var(--control-height);
   }
 
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  /* Kept this light so a padding class still wins on a field with an icon or button inside. */
+  input:where(:not([type="checkbox"], [type="radio"], [type="range"])),
   select,
   textarea {
     width: 100%;
@@ -631,7 +632,7 @@ main {
   }
   @media (min-width: 640px) {
     .hero-photo {
-      margin-top: calc(-1.5rem - 6vw);
+      margin-top: calc(-0.5rem - 6vw);
     }
     .hero-photo img {
       aspect-ratio: 1800 / 1200;
@@ -640,7 +641,7 @@ main {
   }
   @media (min-width: 1024px) {
     .hero-photo {
-      margin-top: calc(-3.75rem - 6vw);
+      margin-top: calc(-1.25rem - 6vw);
     }
   }
 
@@ -780,5 +781,25 @@ main {
   [role="menuitem"]:active,
   [role="link"]:active {
     transform: none;
+  }
+}
+
+/* The credit line ships dimmer than small text can be read on night, with links under 24px high. */
+footer [data-taylorurl-bar] [data-tu-right] {
+  opacity: 1;
+}
+footer [data-taylorurl-bar] a,
+footer [data-taylorurl-bar] span {
+  opacity: 0.8;
+}
+footer [data-taylorurl-bar] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 24px;
+}
+@media (pointer: coarse) {
+  footer [data-taylorurl-bar] a {
+    min-height: 44px;
   }
 }

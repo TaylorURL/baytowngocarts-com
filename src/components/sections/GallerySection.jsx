@@ -10,11 +10,11 @@ const GallerySection = () => (
     className="grid grid-cols-2 gap-1.5"
   >
     {PAIR.map(({ number, sponsor, ...photo }) => (
-      <figure key={photo.src}>
+      <figure key={photo.src} className="flex flex-col">
         <div className="photo-fill photo-top aspect-[3/4] md:aspect-[4/5]">
           <Photo {...photo} sizes="50vw" loading="lazy" decoding="async" />
         </div>
-        <figcaption className="flex min-h-16 items-center gap-3 px-4 py-3 leading-tight md:px-8 md:py-5 md:text-lg">
+        <figcaption className="flex min-h-16 flex-1 items-center gap-3 px-4 py-3 leading-tight md:px-8 md:py-5 md:text-lg">
           {number && (
             <span className="font-display text-3xl leading-none md:text-5xl">
               {number}

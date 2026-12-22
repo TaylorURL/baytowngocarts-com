@@ -87,7 +87,7 @@ const countByKey = (traffic, keyFn, limit = 10) => {
 
 const RankedList = ({ icon, title, entries, total, barColor, emptyText }) => (
   <div className="bg-white rounded-lg p-6 shadow-track border border-asphalt-200">
-    <h2 className="font-semibold text-sm text-asphalt-900 mb-4 flex items-center gap-2">
+    <h2 className="font-semibold text-lg text-asphalt-900 mb-4 flex items-center gap-2">
       <Icon name={icon} className="h-4 w-4 text-race-600" />
       {title}
     </h2>
@@ -298,7 +298,7 @@ export default function TrafficView() {
                 />
               </div>
               <div className="bg-white rounded-lg p-6 shadow-track border border-asphalt-200 mb-8">
-                <h2 className="font-semibold text-sm text-asphalt-900 mb-4 flex items-center gap-2">
+                <h2 className="font-semibold text-lg text-asphalt-900 mb-4 flex items-center gap-2">
                   <Icon name="clock" className="h-4 w-4 text-race-600" />
                   Traffic by Hour
                 </h2>
@@ -366,7 +366,7 @@ export default function TrafficView() {
                 />
               </div>
               <div className="bg-white rounded-lg p-6 shadow-track border border-asphalt-200">
-                <h2 className="font-semibold text-sm text-asphalt-900 mb-4 flex items-center gap-2">
+                <h2 className="font-semibold text-lg text-asphalt-900 mb-4 flex items-center gap-2">
                   <Icon name="trending-up" className="h-4 w-4 text-race-600" />
                   Recent Activity
                 </h2>

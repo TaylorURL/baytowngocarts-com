@@ -15,7 +15,7 @@ const RacingSection = () => (
     labelledBy="racing"
     className="lg:grid lg:grid-cols-2"
   >
-    <div className="photo-fill aspect-square lg:aspect-auto">
+    <div className="photo-fill hidden lg:block">
       <Photo
         {...PHOTOS.redKart}
         sizes="(min-width: 1024px) 50vw, 100vw"
