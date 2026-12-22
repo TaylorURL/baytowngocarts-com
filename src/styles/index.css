@@ -32,7 +32,8 @@ body {
   h4,
   h5,
   h6 {
-    font-family: "Changa One", "Changa One Fallback", system-ui, sans-serif;
+    font-family:
+      "Speedway Display", "Speedway Display Fallback", system-ui, sans-serif;
     font-weight: 400;
     letter-spacing: 0;
     text-wrap: balance;
