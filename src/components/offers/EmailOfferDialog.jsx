@@ -205,15 +205,19 @@ const EmailOfferDialog = ({ page, onClose, onClaimed }) => {
               {state.status === "sent" ? (
                 <>
                   Your 10% off code is on its way to{" "}
-                  <strong className="break-all">{state.email}</strong>. It comes
-                  from {FROM_ADDRESS}, so check spam or promotions if it isn't
-                  there in a few minutes.
+                  <strong className="[overflow-wrap:anywhere]">
+                    {state.email}
+                  </strong>
+                  . It comes from {FROM_ADDRESS}, so check spam or promotions if
+                  it isn't there in a few minutes.
                 </>
               ) : (
                 <>
-                  <strong className="break-all">{state.email}</strong> already
-                  has its code. Look for the email from {FROM_ADDRESS}. Each
-                  address gets one code.
+                  <strong className="[overflow-wrap:anywhere]">
+                    {state.email}
+                  </strong>{" "}
+                  already has its code. Look for the email from {FROM_ADDRESS}.
+                  Each address gets one code.
                 </>
               )}
             </p>
@@ -243,6 +247,7 @@ const EmailOfferDialog = ({ page, onClose, onClaimed }) => {
                 title="Your races"
                 note="Parties too"
                 size="lg"
+                className="sm:[--wing-size:1.05rem]"
               />
             </div>
             <p id={descriptionId} className="mt-3 leading-normal sm:mt-4">

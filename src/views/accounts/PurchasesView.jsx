@@ -113,7 +113,7 @@ const OrderRow = ({ order }) => (
         <p className="font-semibold leading-snug">
           {formatShortDateTime(order.created_at)}
         </p>
-        <div className="mt-2">
+        <div className="mt-2 capitalize">
           <StatusBadge status={order.status} />
         </div>
       </div>

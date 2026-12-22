@@ -41,7 +41,16 @@ export const metadata = {
 };
 
 const VISIT_FACTS = [
+  { label: "Photo ID", value: "Bring government-issued ID for the waiver." },
+  { label: "Shoes", value: "Closed-toe. The track is outdoors." },
+  { label: "Hair", value: "Tied back. The front desk has ties." },
+  { label: "Tickets", value: "Each race ticket is one five-minute race." },
+];
+
+/* On screen the footer says these; paper has no footer. */
+const PAPER_FACTS = [
   { label: "Track", value: CONTACT_INFO.address },
+  { label: "Phone", value: CONTACT_INFO.phone },
   {
     label: "Hours",
     value: BUSINESS_HOURS.map(({ day, hours }) => (
@@ -50,29 +59,15 @@ const VISIT_FACTS = [
       </span>
     )),
   },
-  {
-    label: "Phone",
-    value: (
-      <a
-        href={CONTACT_INFO.phoneTel}
-        className="whitespace-nowrap font-semibold underline underline-offset-4"
-      >
-        {CONTACT_INFO.phone}
-      </a>
-    ),
-  },
-  { label: "Photo ID", value: "Bring government-issued ID for the waiver." },
-  { label: "Shoes", value: "Closed-toe. The track is outdoors." },
-  { label: "Hair", value: "Tied back. The front desk has ties." },
-  { label: "Tickets", value: "Each race ticket is one five-minute race." },
 ];
 
 /* Paper gets the order and the visit facts in black on white, without the site around them. */
 const PRINT_STYLE = `
 @page { margin: 16mm; }
 @media print {
-  body > :not(#root), header, main ~ footer, a[href="#main"], nav[aria-label] { display: none !important; }
-  main { padding-top: 0 !important; }
+  body > :not(#root), header, footer, a[href="#main"], nav[aria-label] { display: none !important; }
+  main { padding-top: 0 !important; outline: none !important; }
+  dl > div { padding-block: 0.4rem !important; }
   html, body, [data-theme], [data-theme] * {
     background: none !important; color: #000 !important; box-shadow: none !important;
     --fg-default: #000; --fg-muted: #000; --border-default: #000;
@@ -183,7 +178,9 @@ export default function PurchaseDetailsView() {
                 <h2 id="order" className="text-block">
                   Your order
                 </h2>
-                <StatusBadge status={purchase.status} />
+                <span className="capitalize">
+                  <StatusBadge status={purchase.status} />
+                </span>
               </div>
               <ul>
                 {purchase.items.map((item, idx) => (
@@ -225,15 +222,6 @@ export default function PurchaseDetailsView() {
             >
               Print confirmation
             </Button>
-          </div>
-
-          <div>
-            <section aria-labelledby="visit-facts" className="print:mt-8">
-              <h2 id="visit-facts" className="text-block mb-5">
-                Before you come
-              </h2>
-              <FactList items={VISIT_FACTS} />
-            </section>
             <section aria-labelledby="change" className="mt-12 print:hidden">
               <h2 id="change" className="text-block">
                 Need to change something?
@@ -250,6 +238,16 @@ export default function PurchaseDetailsView() {
                   Send a message
                 </Button>
               </div>
+            </section>
+          </div>
+
+          <div>
+            <section aria-labelledby="visit-facts" className="print:mt-8">
+              <h2 id="visit-facts" className="text-block mb-5">
+                Before you come
+              </h2>
+              <FactList items={VISIT_FACTS} />
+              <FactList items={PAPER_FACTS} className="hidden print:block" />
             </section>
           </div>
         </div>
