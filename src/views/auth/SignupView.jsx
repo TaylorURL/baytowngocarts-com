@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/auth/useAuth";
 import { useToast } from "../../hooks/toasts/useToast.js";
@@ -39,21 +40,18 @@ const SignupView = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState(null);
-  const formRef = useRef(null);
   const [marketingOptIn, setMarketingOptIn] = useState(true);
   const [loading, setLoading] = useState(false);
   const { notify } = useToast();
   const { signUp } = useAuth();
   const navigate = useNavigate();
 
-  const refuse = (message, field) => {
-    setError({ message, field });
-    if (field) formRef.current?.elements[field]?.focus();
-  };
+  const refuse = (message, field) => setError({ message, field });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(null);
+    /* Cleared on its own, so the same mistake twice is a new alert and is read out again. */
+    flushSync(() => setError(null));
     setLoading(true);
     if (password !== confirmPassword) {
       refuse("Passwords do not match", "confirmPassword");
@@ -91,7 +89,7 @@ const SignupView = () => {
       description="Buy race tickets online and keep your orders in one place."
     >
       <RouteMeta metadata={metadata} />
-      <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <Field
           id="email"
           label="Email"

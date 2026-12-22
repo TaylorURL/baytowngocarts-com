@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/auth/useAuth";
 import { useToast } from "../../hooks/toasts/useToast.js";
@@ -30,7 +30,6 @@ const LoginView = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
-  const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const { notify } = useToast();
   const { signIn } = useAuth();
@@ -39,10 +38,7 @@ const LoginView = () => {
   const from = location.state?.from?.pathname || "/";
 
   /* A refused password is told at its field; anything else, above the button. */
-  const refuse = (message, field) => {
-    setError({ message, field });
-    if (field) formRef.current?.elements[field]?.focus();
-  };
+  const refuse = (message, field) => setError({ message, field });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -74,7 +70,7 @@ const LoginView = () => {
       description="See your orders, or finish paying for your cart."
     >
       <RouteMeta metadata={metadata} />
-      <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <Field id="email" label="Email">
           <input
             id="email"
