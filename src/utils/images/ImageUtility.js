@@ -28,10 +28,8 @@ export function logoSrcSet(src, intrinsicWidth) {
 /* Photo sizes, so a component given only a path can reserve the right box. */
 const PHOTO_SIZES = {
   "/images/14.webp": { width: 1800, height: 1200 },
-  "/images/15.webp": { width: 1600, height: 2400 },
   "/images/16-phone.webp": { width: 1200, height: 1538 },
   "/images/19.webp": { width: 1200, height: 1800 },
-  "/images/20.webp": { width: 1600, height: 2400 },
   "/images/21.webp": { width: 1600, height: 2400 },
 };
 

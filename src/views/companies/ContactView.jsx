@@ -15,7 +15,7 @@ export const metadata = {
   description:
     "Call, email or drive out to 6750 TX-146 in Baytown. Opening hours, directions and an email form for Speedway 146 go-karts.",
   canonical: "/contact",
-  heroImage: "/images/14.webp",
+  heroImage: "/images/19.webp",
   robots: "index, follow",
   crumbs: [{ name: "Contact", path: "/contact" }],
 };
@@ -45,7 +45,7 @@ const ContactView = () => (
       heading="Call the track"
       crumbs={metadata.crumbs}
       description="Parties and group bookings are made by phone. Walk-ins are welcome whenever the track is open."
-      photo="grid"
+      photo="blackKart"
     >
       <a
         href={CONTACT_INFO.phoneTel}

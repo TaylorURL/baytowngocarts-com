@@ -13,7 +13,7 @@ export const metadata = {
   description:
     "Speedway 146 has run outdoor kart racing in Baytown since 2019. The track, the painted karts, the height each one needs and how a five-minute race is timed.",
   canonical: "/about",
-  heroImage: "/images/14.webp",
+  heroImage: "/images/16-phone.webp",
   robots: "index, follow",
   crumbs: [{ name: "About", path: "/about" }],
 };
@@ -55,7 +55,7 @@ const AboutView = () => (
       heading="Racing in Baytown since 2019"
       crumbs={metadata.crumbs}
       description={`Speedway 146 is an outdoor go-kart track at ${CONTACT_INFO.address}. Open Friday through Sunday, no reservation needed.`}
-      photo="grid"
+      photo="sams"
     >
       <div className="flex flex-wrap gap-3">
         <Button to="/pricing">See pricing</Button>

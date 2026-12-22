@@ -112,10 +112,10 @@ const PartyPanel = ({ renderStepper }) => (
       labelledBy="booking"
       className="lg:grid lg:grid-cols-2"
     >
-      <div className="photo-fill photo-low aspect-[4/5] lg:aspect-auto">
+      <div className="photo-fill photo-crew aspect-[4/5] lg:aspect-auto">
         <Photo
           {...PHOTOS.crew}
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 75vw, 130vw"
           loading="lazy"
           decoding="async"
         />

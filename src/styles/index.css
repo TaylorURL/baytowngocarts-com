@@ -504,11 +504,18 @@ main {
     object-position: 50% 0;
   }
 
-  .photo-low img {
-    object-position: 50% 75%;
+  /* The crew photo from its sponsor board down: that carries another business's phone number. */
+  .photo-crew {
+    overflow: hidden;
+  }
+  .photo-crew img {
+    inset: auto 0 0;
+    height: 157%;
+    object-position: 30% 40%;
   }
 
-  /* Only empty sky fades into the band above; the karts and their wings are left as shot. */
+  /* Only empty sky fades into the band above. The wide photo stops above the hoods, where one
+     carries another business's phone number. */
   .hero-photo {
     background: var(--color-asphalt-950);
   }
@@ -525,7 +532,8 @@ main {
       margin-top: calc(-0.5rem - 6vw);
     }
     .hero-photo img {
-      aspect-ratio: 1800 / 1200;
+      aspect-ratio: 1800 / 668;
+      object-position: 50% 0;
       mask-image: linear-gradient(transparent, black 7%);
     }
   }
