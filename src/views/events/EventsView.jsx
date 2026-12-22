@@ -118,64 +118,72 @@ const EventsView = () => (
       </div>
     </PageHero>
 
-    <Band surface="concrete" labelledBy="parties-title">
-      <div id="parties" className="page-wrap scroll-mt-20">
-        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHeading id="parties-title" title="The race party">
-              Your group shares the track with public riders. To race together,
-              or have the track to yourselves, add it on.
-            </SectionHeading>
-            <FactList items={INCLUDED} className="mt-10" />
-          </div>
-          <div>
-            <h3 className="text-block">Add to the party</h3>
-            <ul className="mt-6">
-              {ADD_ONS.map(({ id, name, price }) => (
-                <li
-                  key={id}
-                  className="flex items-start justify-between gap-6 border-t border-[var(--border-default)] py-5"
-                >
-                  <div>
-                    <p className="text-lg font-semibold">{name}</p>
-                    <p className="mt-1 text-[var(--fg-muted)]">
-                      {ADD_ON_DETAILS[id]}
+    <div id="parties" className="scroll-mt-0">
+      <Band surface="concrete" labelledBy="parties-title">
+        <div className="page-wrap">
+          <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <SectionHeading id="parties-title" title="The race party">
+                Your group shares the track with public riders. To race
+                together, or have the track to yourselves, add it on.
+              </SectionHeading>
+              <FactList items={INCLUDED} className="mt-10" />
+            </div>
+            <div>
+              <h3 className="text-block">Add to the party</h3>
+              <ul className="mt-6">
+                {ADD_ONS.map(({ id, name, price }) => (
+                  <li
+                    key={id}
+                    className="flex items-start justify-between gap-6 border-t border-[var(--border-default)] py-5"
+                  >
+                    <div>
+                      <p className="text-lg font-semibold">{name}</p>
+                      <p className="mt-1 text-[var(--fg-muted)]">
+                        {ADD_ON_DETAILS[id]}
+                      </p>
+                    </div>
+                    <p className="font-display text-3xl leading-none">
+                      {dollars(price)}
                     </p>
-                  </div>
-                  <p className="font-display text-3xl leading-none">
-                    {dollars(price)}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <p className="border-t border-[var(--border-default)] pt-5 text-[var(--fg-muted)]">
-              All prices are before tax.
-            </p>
-            <Button to="/pricing?tab=parties" className="mt-8 w-full sm:w-auto">
-              See party packages
-            </Button>
+                  </li>
+                ))}
+              </ul>
+              <p className="border-t border-[var(--border-default)] pt-5 text-[var(--fg-muted)]">
+                All prices are before tax.
+              </p>
+              <Button
+                to="/pricing?tab=parties"
+                className="mt-8 w-full sm:w-auto"
+              >
+                See party packages
+              </Button>
+            </div>
           </div>
-        </div>
 
-        <h3 className="text-block mt-20">Time included</h3>
-        <ul className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-3">
-          {PARTY_TIME.map(({ time, what }) => (
-            <li
-              key={time}
-              className="border-t-4 border-[var(--fg-default)] pt-5"
-            >
-              <span className="block font-display text-5xl leading-none lg:text-6xl">
-                {time}
-              </span>
-              <span className="mt-2 block text-lg">{what}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Band>
+          <h3 className="text-block mt-20">Time included</h3>
+          <ul className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+            {PARTY_TIME.map(({ time, what }) => (
+              <li
+                key={time}
+                className="border-t-4 border-[var(--fg-default)] pt-5"
+              >
+                <span className="block font-display text-5xl leading-none lg:text-6xl">
+                  {time}
+                </span>
+                <span className="mt-2 block text-lg">{what}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Band>
+    </div>
 
     <Band labelledBy="groups-title" className="lg:grid lg:grid-cols-2">
-      <div id="groups" className="page-half page-half-start py-16 lg:py-28">
+      <div
+        id="groups"
+        className="page-half page-half-start scroll-mt-0 py-16 lg:py-28"
+      >
         <SectionHeading id="groups-title" title="Corporate outings">
           Bring the team out and race each other.
         </SectionHeading>
