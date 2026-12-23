@@ -6,7 +6,6 @@ import "./styles/Theme.css";
 import "./styles/index.css";
 import ErrorBoundary from "./components/shell/ErrorBoundary.jsx";
 import { startFontWeights } from "./services/fonts/FontService.js";
-import { startReveals } from "./utils/motion/RevealUtility.js";
 import { PRERENDER_PATHS } from "./constants/routes/RouteConstants.js";
 const root = document.getElementById("root");
 
@@ -49,4 +48,3 @@ if (isPrerendered && root.firstChild && !rewritesMarkup) {
 }
 
 startFontWeights();
-startReveals();

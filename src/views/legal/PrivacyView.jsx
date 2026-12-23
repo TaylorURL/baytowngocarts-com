@@ -1,15 +1,6 @@
-import { Link } from "react-router-dom";
-import TrackDivider from "../../components/decor/TrackDivider.jsx";
-import TurfFringe from "../../components/decor/TurfFringe.jsx";
-import Icon from "../../components/ui/Icon.jsx";
-import Pill from "../../components/ui/Pill.jsx";
+import LegalDocument from "../../components/legal/LegalDocument.jsx";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import {
-  SHARE_IMAGE,
-  SITE_URL,
-  articleSchema,
-} from "../../utils/seo/SchemaUtility.js";
+import { articleSchema } from "../../utils/seo/SchemaUtility.js";
 
 const UPDATED = "2026-11-18";
 const UPDATED_LABEL = "November 18, 2026";
@@ -21,14 +12,6 @@ export const metadata = {
   canonical: "/privacy",
   robots: "index, follow",
   crumbs: [{ name: "Privacy Policy", path: "/privacy" }],
-  openGraph: {
-    "og:title": "Privacy Policy | Speedway 146 Baytown",
-    "og:description":
-      "What Speedway 146 collects when you browse or book, how long it is kept, who it is shared with, and how to ask for it to be deleted.",
-    "og:url": SITE_URL + "/privacy",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const SCHEMA = [
@@ -64,7 +47,7 @@ const SECTIONS = [
     body: (
       <>
         <p>We may collect the following types of information:</p>
-        <ul className="list-disc pl-6 space-y-2 marker:text-race-500">
+        <ul>
           <li>
             <strong>Personal Information:</strong> Name, email address, phone
             number, mailing address, and payment information when you make a
@@ -113,7 +96,7 @@ const SECTIONS = [
           Speedway 146 and TaylorURL may use your information for any lawful
           purpose, including but not limited to:
         </p>
-        <ul className="list-disc pl-6 space-y-2 marker:text-race-500">
+        <ul>
           <li>Processing transactions and managing your account</li>
           <li>Providing, maintaining, and improving our services</li>
           <li>
@@ -136,7 +119,7 @@ const SECTIONS = [
     body: (
       <>
         <p>We may share your information with:</p>
-        <ul className="list-disc pl-6 space-y-2 marker:text-race-500">
+        <ul>
           <li>
             <strong>Speedway 146:</strong> As the business operator, Speedway
             146 has full access to and rights over all data collected through
@@ -255,7 +238,7 @@ const SECTIONS = [
         <p>
           If you have questions about this Privacy Policy, please contact us:
         </p>
-        <ul className="list-disc pl-6 space-y-2 marker:text-race-500">
+        <ul>
           <li>Email: {CONTACT_INFO.email}</li>
           <li>Phone: {CONTACT_INFO.phone}</li>
           <li>Address: {CONTACT_INFO.address}</li>
@@ -266,57 +249,14 @@ const SECTIONS = [
 ];
 
 const PrivacyView = () => (
-  <div className="w-full -mt-20">
-    <RouteMeta metadata={metadata} schema={SCHEMA} />
-    <section className="relative overflow-hidden pt-32 pb-44 md:pb-56 min-h-[var(--hero-height)] flex items-center bg-asphalt-900">
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center" data-aos="fade">
-          <div className="inline-flex items-center justify-center h-16 w-16 mx-auto mb-6 rounded-md bg-race-600/15 ring-1 ring-race-500/30">
-            <Icon name="shield" className="h-8 w-8 text-race-500" />
-          </div>
-          <div className="mb-6">
-            <Pill>Legal</Pill>
-          </div>
-          <h1 className="text-5xl lg:text-7xl font-bold mb-6 text-chalk leading-tight">
-            Privacy <span className="text-race-500">Policy</span>
-          </h1>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto tabular-nums">
-            Last updated: {UPDATED_LABEL}
-          </p>
-        </div>
-      </div>
-      <TrackDivider className="absolute bottom-0 left-0 right-0 z-20" />
-    </section>
-    <div className="relative z-20 h-0">
-      <TurfFringe className="absolute inset-x-0 top-0" />
-    </div>
-    <section className="py-20 bg-chalk">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-measure mx-auto text-asphalt-700 leading-relaxed space-y-12">
-          {SECTIONS.map(({ title, body }) => (
-            <div key={title}>
-              <h2 className="text-2xl lg:text-3xl font-bold text-asphalt-900 mb-4 pl-4 border-l-4 border-race-600">
-                {title}
-              </h2>
-              {body}
-            </div>
-          ))}
-          <div className="pt-10 mt-4 border-t border-asphalt-200 text-center">
-            <Link
-              to="/terms"
-              className="group inline-flex items-center gap-2 text-race-600 hover:text-race-700 font-bold transition-colors"
-            >
-              View Terms of Service
-              <Icon
-                name="arrow-right"
-                className="h-4 w-4 transition-transform duration-base ease-snap group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+  <LegalDocument
+    heading="Privacy Policy"
+    updated={UPDATED_LABEL}
+    metadata={metadata}
+    schema={SCHEMA}
+    sections={SECTIONS}
+    related={{ to: "/terms", label: "Terms of Service" }}
+  />
 );
 
 export default PrivacyView;

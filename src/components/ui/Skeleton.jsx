@@ -4,7 +4,7 @@
 export const Skeleton = ({ className = "" }) => (
   <span
     aria-hidden="true"
-    className={`block rounded-sm bg-asphalt-200 placeholder-pulse ${className}`}
+    className={`skeleton block rounded-sm placeholder-pulse ${className}`}
   />
 );
 
@@ -12,35 +12,6 @@ export const SkeletonRegion = ({ label, children, className = "" }) => (
   <div role="status" aria-busy="true" aria-live="polite" className={className}>
     <span className="sr-only">{label}</span>
     {children}
-  </div>
-);
-
-/* Same box as OrderCard. */
-export const OrderCardSkeleton = () => (
-  <div className="bg-white rounded-lg border border-asphalt-200 shadow-track p-6">
-    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-      <div className="flex-1">
-        <div className="flex items-start gap-4 mb-4">
-          <Skeleton className="h-12 w-12 rounded-md flex-shrink-0" />
-          <div className="flex-1">
-            <Skeleton className="h-7 w-52 mb-2" />
-            <div className="mb-3 space-y-1">
-              <Skeleton className="h-4 w-64" />
-              <Skeleton className="h-4 w-44" />
-              <Skeleton className="h-4 w-24 mt-2" />
-            </div>
-            <div className="flex flex-wrap gap-4 items-center">
-              <Skeleton className="h-5 w-40" />
-              <Skeleton className="h-6 w-24 rounded-pill" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="flex items-center justify-between lg:justify-end gap-4">
-        <Skeleton className="h-10 w-28" />
-        <Skeleton className="h-10 w-10 rounded-md" />
-      </div>
-    </div>
   </div>
 );
 

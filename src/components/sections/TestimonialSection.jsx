@@ -1,98 +1,34 @@
-import Icon from "../ui/Icon.jsx";
 import { TESTIMONIALS } from "../../constants/testimonials/TestimonialConstants.js";
+import Band from "../ui/Band.jsx";
+import Stars from "../ui/Stars.jsx";
+import SectionHeading from "../ui/SectionHeading.jsx";
 
 const TestimonialSection = () => (
-  <section className="relative py-24 bg-chalk">
-    <div
-      aria-hidden="true"
-      className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-asphalt-300 to-transparent"
-    />
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto text-center mb-16" data-aos="fade">
-        <div className="flex justify-center mb-6" aria-hidden="true">
-          <span className="block h-[3px] w-10 bg-asphalt-300 rounded-full" />
-        </div>
-        <h2 className="text-4xl lg:text-5xl font-bold text-asphalt-900 leading-[1.05] tracking-tight">
-          What Regulars Say
-        </h2>
-        <p className="mt-4 text-lg text-asphalt-600">
-          Reviews from Baytown, Houston, and Pasadena families who keep coming
-          back.
-        </p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {TESTIMONIALS.map(({ name, rating, text, location }, index) => (
-          <figure
-            key={name}
-            className="relative bg-white rounded-lg p-8 border border-asphalt-200 hover:border-asphalt-300 shadow-track hover:shadow-lift hover:-translate-y-1 transition-[border-color,box-shadow,transform] duration-base ease-snap overflow-hidden"
-            data-aos="fade"
-            data-aos-delay={index * 80}
-          >
-            <Icon
-              name="quote"
-              className="absolute -top-2 -right-2 h-16 w-16 text-race-200 -rotate-12 pointer-events-none"
-            />
-
-            {/* The explicit "/ 5" is there because stars alone get skimmed. */}
-            <div
-              className="relative flex items-center gap-2 mb-5"
-              role="img"
-              aria-label={`${rating} out of 5 stars`}
-            >
-              <div className="flex items-center gap-0.5">
-                {Array.from({ length: rating }).map((_, i) => (
-                  <Icon
-                    key={i}
-                    name="star"
-                    className="h-4 w-4 text-caution-500 fill-caution-500"
-                  />
-                ))}
-                {Array.from({ length: 5 - rating }).map((_, i) => (
-                  <Icon
-                    key={`empty-${i}`}
-                    name="star"
-                    className="h-4 w-4 text-asphalt-200"
-                  />
-                ))}
-              </div>
-              <span
-                aria-hidden="true"
-                className="font-display tracking-speedway text-[11px] text-asphalt-500 tabular-nums pl-1 border-l border-asphalt-200"
-              >
-                {rating}.0 / 5
+  <Band surface="concrete" labelledBy="reviews">
+    <div className="page-wrap">
+      <SectionHeading id="reviews" title="What people say" />
+      <ul className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-3 lg:gap-12">
+        {TESTIMONIALS.map(({ name, rating, text, location }) => (
+          <li key={name}>
+            <figure className="flex h-full flex-col border-t-4 border-race-600 pt-6">
+              <span className="mb-4 text-race-600">
+                <Stars value={rating} />
               </span>
-            </div>
-
-            <blockquote className="relative text-base text-asphalt-800 leading-[1.6]">
-              <span
-                aria-hidden="true"
-                className="font-display text-race-300 text-2xl leading-none mr-0.5 align-[-2px]"
-              >
-                &ldquo;
-              </span>
-              {text}
-              <span
-                aria-hidden="true"
-                className="font-display text-race-300 text-2xl leading-none ml-0.5 align-[-2px]"
-              >
-                &rdquo;
-              </span>
-            </blockquote>
-
-            <figcaption className="mt-6 pt-5 border-t border-asphalt-100 min-w-0">
-              <div className="font-display tracking-tight text-base text-asphalt-900 truncate">
-                {name}
-              </div>
-              <div className="text-xs text-asphalt-500 mt-0.5 flex items-center gap-1">
-                <Icon name="map-pin" className="h-3 w-3 text-asphalt-400" />
-                <span className="truncate">{location}</span>
-              </div>
-            </figcaption>
-          </figure>
+              <blockquote className="text-lg leading-relaxed">
+                {text}
+              </blockquote>
+              <figcaption className="mt-4 text-base text-[var(--fg-muted)] lg:mt-auto lg:pt-8">
+                <span className="font-semibold text-[var(--fg-default)]">
+                  {name}
+                </span>
+                , {location}
+              </figcaption>
+            </figure>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
-  </section>
+  </Band>
 );
 
 export default TestimonialSection;

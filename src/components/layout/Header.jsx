@@ -3,21 +3,41 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/auth/useAuth";
 import { useAdmin } from "../../hooks/auth/useAdmin";
 import { useCart } from "../../hooks/carts/useCart";
+import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import { NAV_ITEMS } from "../../constants/navigation/NavigationConstants.js";
+import Button from "../ui/Button.jsx";
 import Icon from "../ui/Icon.jsx";
+import AccountLinks from "./AccountLinks.jsx";
 import NavDisclosure from "./NavDisclosure.jsx";
-import StartingLights from "../decor/StartingLights.jsx";
-import UtilityStrip from "./UtilityStrip.jsx";
 import Wordmark from "./Wordmark.jsx";
+
+const CartLink = ({ count }) => (
+  <Link
+    to="/cart"
+    aria-label={`Cart${count > 0 ? ` (${count} items)` : ""}`}
+    className="relative flex h-11 w-11 items-center justify-center text-chalk transition-colors duration-base hover:text-asphalt-300"
+  >
+    <Icon name="shopping-cart" className="h-6 w-6" />
+    {count > 0 && (
+      <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-race-600 px-1 text-xs font-semibold text-chalk">
+        {count}
+      </span>
+    )}
+  </Link>
+);
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const userMenuRef = useRef(null);
+  const userButtonRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { isStaff } = useAdmin();
-  const { getTotalItems } = useCart();
+  /* Counted from the subscribed items: the store's own getter reads the saved cart mid-hydration,
+     which no longer matches the served header and makes React redraw the page. */
+  const cartItems = useCart((cart) => cart.items);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -34,375 +54,221 @@ const Header = () => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
+  /* Escape closes whichever menu is open and hands focus back to its button. */
+  useEffect(() => {
+    if (!isMenuOpen && !isUserMenuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      (isMenuOpen ? menuButtonRef : userButtonRef).current?.focus();
+      setIsMenuOpen(false);
+      setIsUserMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isMenuOpen, isUserMenuOpen]);
+
+  /* Tabbing out of the header closes the drawer, so focus never lands on the page it covers. */
+  const handleBlur = (e) => {
+    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+      setIsMenuOpen(false);
+      setIsUserMenuOpen(false);
+    }
+  };
+
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const closeMenu = () => setIsMenuOpen(false);
   const handleSignOut = async () => {
     await signOut();
     setIsUserMenuOpen(false);
+    setIsMenuOpen(false);
   };
-  const cartCount = getTotalItems();
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-header">
-      <div
-        className="h-[var(--header-stripe)] race-stripe"
-        aria-hidden="true"
-      />
+    <header
+      data-theme="dark"
+      className="fixed inset-x-0 top-0 z-header"
+      onBlur={handleBlur}
+    >
+      <div className="page-wrap flex h-[var(--header-height)] items-center justify-between gap-4">
+        <Wordmark to="/" onNavigate={scrollToTop} />
 
-      <UtilityStrip />
-
-      <div className="bg-asphalt-900 border-b border-white/10 shadow-track lg:shadow-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[var(--header-bar)]">
-            <Wordmark
-              to="/"
-              onNavigate={scrollToTop}
-              size="md"
-              tone="dark"
-              showTagline
-              className="hidden sm:flex"
-            />
-            <Wordmark
-              to="/"
-              onNavigate={scrollToTop}
-              size="sm"
-              tone="dark"
-              showTagline={false}
-              className="sm:hidden"
-            />
-
-            <div className="hidden lg:flex items-center gap-3">
+        <nav aria-label="Primary" className="hidden items-center lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive = location.pathname === item.href;
+            if (item.panel) {
+              return (
+                <NavDisclosure
+                  key={item.label}
+                  item={item}
+                  isActive={isActive}
+                  onNavigate={scrollToTop}
+                />
+              );
+            }
+            return (
               <Link
-                to="/cart"
-                aria-label={`Cart${cartCount > 0 ? ` (${cartCount} items)` : ""}`}
-                className="relative flex h-11 w-11 items-center justify-center rounded-md text-gray-300 hover:text-chalk hover:bg-asphalt-700/60 transition-colors duration-base"
+                key={item.label}
+                to={item.href}
+                onClick={scrollToTop}
+                aria-current={isActive ? "page" : undefined}
+                className="nav-link px-2.5 xl:px-4"
               >
-                <Icon name="shopping-cart" className="h-5 w-5" />
-                {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-race-600 text-chalk text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center ring-2 ring-asphalt-950/40">
-                    {cartCount}
-                  </span>
-                )}
+                {item.label}
               </Link>
-              <div className="w-px h-6 bg-asphalt-700" aria-hidden="true" />
-              {user ? (
-                <div className="relative" ref={userMenuRef}>
-                  <button
-                    onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                    aria-label="Your Account"
-                    aria-expanded={isUserMenuOpen}
-                    aria-haspopup="true"
-                    aria-controls="account-panel"
-                    className="flex h-11 items-center gap-2.5 px-3 rounded-md text-gray-300 hover:text-chalk hover:bg-asphalt-700/60 transition-colors duration-base"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-asphalt-700 flex items-center justify-center">
-                      <Icon name="user" className="h-4 w-4 text-gray-300" />
-                    </div>
-                    <span className="text-sm font-semibold max-w-[120px] truncate hidden xl:block">
-                      {user.email?.split("@")[0]}
-                    </span>
-                    <Icon
-                      name="chevron-down"
-                      className={`h-3.5 w-3.5 transition-transform duration-base ease-snap ${isUserMenuOpen ? "rotate-180" : ""}`}
-                    />
-                  </button>
-                  {isUserMenuOpen && (
-                    <div
-                      id="account-panel"
-                      data-nav-dropdown
-                      className="absolute right-0 z-drawer mt-2 w-64 rounded-lg overflow-hidden border border-asphalt-200 bg-chalk shadow-lift origin-top-right"
-                    >
-                      <div className="px-5 py-3.5 border-b border-asphalt-100 bg-asphalt-50">
-                        <p className="text-[10px] uppercase tracking-widest text-asphalt-500 font-display">
-                          Signed in as
-                        </p>
-                        <p className="text-sm text-asphalt-800 font-semibold truncate mt-1">
-                          {user.email}
-                        </p>
-                      </div>
-                      <div className="py-1.5">
-                        <Link
-                          to="/dashboard"
-                          onClick={() => setIsUserMenuOpen(false)}
-                          className="flex items-center gap-3 px-5 py-2.5 text-sm text-asphalt-700 hover:text-asphalt-900 hover:bg-asphalt-50 transition-colors duration-base"
-                        >
-                          <Icon
-                            name="shopping-bag"
-                            className="h-4 w-4 text-race-600"
-                          />
-                          My Purchases
-                        </Link>
-                        {isStaff && (
-                          <Link
-                            to="/staff"
-                            onClick={() => setIsUserMenuOpen(false)}
-                            className="flex items-center gap-3 px-5 py-2.5 text-sm text-asphalt-700 hover:text-asphalt-900 hover:bg-asphalt-50 transition-colors duration-base"
-                          >
-                            <Icon
-                              name="shield"
-                              className="h-4 w-4 text-race-600"
-                            />
-                            Staff Panel
-                          </Link>
-                        )}
-                        {isStaff && (
-                          <Link
-                            to="/traffic"
-                            onClick={() => setIsUserMenuOpen(false)}
-                            className="flex items-center gap-3 px-5 py-2.5 text-sm text-asphalt-700 hover:text-asphalt-900 hover:bg-asphalt-50 transition-colors duration-base"
-                          >
-                            <Icon
-                              name="bar-chart"
-                              className="h-4 w-4 text-race-600"
-                            />
-                            Site Traffic
-                          </Link>
-                        )}
-                      </div>
-                      <div className="border-t border-asphalt-100 py-1.5">
-                        <button
-                          onClick={handleSignOut}
-                          className="w-full flex items-center gap-3 px-5 py-2.5 text-sm text-race-700 hover:bg-race-50 transition-colors duration-base"
-                        >
-                          <Icon name="log-out" className="h-4 w-4" />
-                          Sign Out
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <Link
-                    to="/login"
-                    className="flex h-11 items-center px-4 text-sm font-bold text-gray-300 hover:text-chalk transition-colors duration-base"
-                  >
-                    Sign In
-                  </Link>
-                  <Link
-                    to="/signup"
-                    className="flex h-11 items-center px-5 rounded-md text-sm font-bold text-chalk bg-race-600 hover:bg-race-500 transition-colors duration-base shadow-race"
-                  >
-                    Sign Up
-                  </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hidden items-center gap-1 lg:flex xl:gap-3">
+          {user ? (
+            <div className="relative" ref={userMenuRef}>
+              <button
+                ref={userButtonRef}
+                type="button"
+                onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+                aria-label="Your account"
+                aria-expanded={isUserMenuOpen}
+                aria-haspopup="true"
+                aria-controls="account-panel"
+                className="nav-link gap-2 px-3"
+              >
+                <Icon name="user" className="h-5 w-5" />
+                <Icon
+                  name="chevron-down"
+                  className={`h-3.5 w-3.5 transition-transform duration-base ease-snap ${isUserMenuOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+              {isUserMenuOpen && (
+                <div
+                  id="account-panel"
+                  className="absolute right-0 z-drawer mt-3 w-64 border border-white/15 bg-asphalt-900 py-2"
+                >
+                  <p className="truncate px-5 py-2 text-[0.9375rem] text-asphalt-300">
+                    {user.email}
+                  </p>
+                  <AccountLinks
+                    isStaff={isStaff}
+                    onNavigate={() => setIsUserMenuOpen(false)}
+                    onSignOut={handleSignOut}
+                  />
                 </div>
               )}
             </div>
+          ) : (
+            <Link to="/login" className="nav-link px-3">
+              Sign in
+            </Link>
+          )}
+          <CartLink count={cartCount} />
+          <Button to="/pricing" size="sm">
+            Buy tickets
+          </Button>
+        </div>
 
-            <div className="flex items-center gap-1 lg:hidden">
-              <Link
-                to="/cart"
-                aria-label={`Cart${cartCount > 0 ? ` (${cartCount} items)` : ""}`}
-                className="relative p-2.5 rounded-md text-gray-300 hover:text-chalk"
-              >
-                <Icon name="shopping-cart" className="h-6 w-6" />
-                {cartCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-race-600 text-chalk text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center ring-2 ring-asphalt-950/40">
-                    {cartCount}
-                  </span>
-                )}
-              </Link>
-              <button
-                className="p-2.5 rounded-md text-gray-300 hover:text-chalk hover:bg-asphalt-700/60 transition-colors duration-base"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                aria-label="Toggle Menu"
-                aria-expanded={isMenuOpen}
-                aria-haspopup="true"
-                aria-controls="mobile-menu"
-              >
-                <Icon
-                  name={isMenuOpen ? "close" : "menu"}
-                  className="h-6 w-6"
-                />
-              </button>
-            </div>
-          </div>
+        <div className="flex items-center gap-1 lg:hidden">
+          <CartLink count={cartCount} />
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="-mr-2.5 flex h-11 w-11 items-center justify-center text-chalk"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+            aria-haspopup="true"
+            aria-controls="mobile-menu"
+          >
+            <Icon name={isMenuOpen ? "close" : "menu"} className="h-7 w-7" />
+          </button>
         </div>
       </div>
 
-      <div className="hidden lg:block bg-asphalt-950 border-b border-white/10 shadow-track">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center h-[var(--header-nav)]">
-            <StartingLights />
-            <div className="w-px h-5 bg-chalk/15 mx-5" aria-hidden="true" />
-            <nav aria-label="Primary" className="flex items-center">
-              {NAV_ITEMS.map((item) => {
-                const isActive = location.pathname === item.href;
-                if (item.panel) {
-                  return (
-                    <NavDisclosure
-                      key={item.label}
-                      item={item}
-                      isActive={isActive}
-                      onNavigate={scrollToTop}
-                    />
-                  );
-                }
-                return (
-                  <Link
-                    key={item.label}
-                    to={item.href}
-                    onClick={scrollToTop}
-                    aria-current={isActive ? "page" : undefined}
-                    className="relative group flex h-11 items-center px-5"
-                  >
-                    <span
-                      className={`block text-base font-display tracking-speedway uppercase leading-none transition-colors duration-base ease-snap ${
-                        isActive
-                          ? "text-chalk"
-                          : "text-gray-400 group-hover:text-chalk"
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`absolute bottom-1 left-1/2 -translate-x-1/2 h-[3px] w-3/5 rounded-pill bg-race-500 origin-center transition-transform duration-slow ease-snap ${
-                        isActive
-                          ? "scale-x-100"
-                          : "scale-x-0 group-hover:scale-x-50"
-                      }`}
-                    />
-                  </Link>
-                );
-              })}
-            </nav>
-            <div className="w-px h-5 bg-chalk/15 mx-5" aria-hidden="true" />
-            <StartingLights />
-          </div>
-        </div>
-      </div>
-
-      {isMenuOpen && (
-        <button
-          type="button"
-          aria-label="Close Menu"
-          className="fixed inset-0 bg-asphalt-950/80 z-sticky lg:hidden cursor-pointer"
-          onClick={() => setIsMenuOpen(false)}
-        />
-      )}
-
+      {/* Hidden, not just off screen, while closed, so the keyboard never lands inside it. */}
       <div
         id="mobile-menu"
-        className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] z-drawer lg:hidden bg-asphalt-900 border-l border-white/10 shadow-lift transform transition-transform duration-slow ease-drawer ${
-          isMenuOpen ? "translate-x-0" : "translate-x-full"
+        inert={isMenuOpen ? undefined : ""}
+        className={`fixed inset-x-0 bottom-0 top-[var(--header-height)] z-drawer flex flex-col overflow-y-auto overscroll-contain bg-asphalt-950 pb-[env(safe-area-inset-bottom,0px)] transition-[opacity,visibility] duration-base ease-snap lg:hidden ${
+          isMenuOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        {/* The drawer reaches both edges, so its content pads off the device's safe areas. */}
-        <div className="flex flex-col h-full pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]">
-          <div className="flex items-center justify-between px-5 py-4 bg-asphalt-950 border-b border-white/10">
-            <Wordmark
-              to="/"
-              onNavigate={() => {
-                setIsMenuOpen(false);
-                scrollToTop();
-              }}
-              size="sm"
-              tone="dark"
-              showTagline={false}
-            />
-            <button
-              onClick={() => setIsMenuOpen(false)}
-              className="flex h-11 w-11 items-center justify-center rounded-md text-gray-400 hover:text-chalk hover:bg-asphalt-700/60 transition-colors duration-base"
-              aria-label="Close Menu"
+        <nav aria-label="Menu" className="page-wrap w-full py-4">
+          {NAV_ITEMS.map((item) => (
+            <div key={item.label} className="border-b border-white/15">
+              <Link
+                to={item.href}
+                aria-current={
+                  location.pathname === item.href ? "page" : undefined
+                }
+                className="flex min-h-14 items-center font-display text-3xl text-chalk aria-[current=page]:text-race-400"
+                onClick={() => {
+                  closeMenu();
+                  scrollToTop();
+                }}
+              >
+                {item.label}
+              </Link>
+              {item.panel && (
+                <ul className="-mt-1 grid grid-cols-2 gap-x-4 pb-2">
+                  {item.panel.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        to={link.href}
+                        state={link.state}
+                        onClick={closeMenu}
+                        className="flex min-h-11 items-center leading-tight text-asphalt-200"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </nav>
+        <div className="page-wrap mt-auto w-full pb-6">
+          {user ? (
+            <div className="-mx-5">
+              <p className="truncate px-5 py-2 text-[0.9375rem] text-asphalt-300">
+                {user.email}
+              </p>
+              <AccountLinks
+                isStaff={isStaff}
+                onNavigate={closeMenu}
+                onSignOut={handleSignOut}
+              />
+            </div>
+          ) : (
+            <div className="flex gap-3">
+              <Button
+                to="/login"
+                variant="outlineLight"
+                onClick={closeMenu}
+                className="flex-1"
+              >
+                Sign in
+              </Button>
+              <Button
+                to="/signup"
+                variant="outlineLight"
+                onClick={closeMenu}
+                className="flex-1"
+              >
+                Sign up
+              </Button>
+            </div>
+          )}
+          <div className="mt-3 flex gap-3">
+            <Button
+              href={CONTACT_INFO.phoneTel}
+              variant="outlineLight"
+              className="flex-1"
             >
-              <Icon name="close" className="h-5 w-5" />
-            </button>
-          </div>
-          <div
-            className="h-[var(--header-stripe)] race-stripe"
-            aria-hidden="true"
-          />
-          {/* Contained, so scrolling to the end doesn't drag the page behind the drawer. */}
-          <nav className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 space-y-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = location.pathname === item.href;
-              return (
-                <Link
-                  key={item.label}
-                  to={item.href}
-                  className={`flex items-center gap-3 px-4 py-3.5 rounded-md text-base font-display tracking-speedway uppercase transition-colors duration-base ease-snap ${
-                    isActive
-                      ? "text-chalk bg-asphalt-800"
-                      : "text-gray-400 hover:text-chalk hover:bg-asphalt-800/70"
-                  }`}
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    scrollToTop();
-                  }}
-                >
-                  <span
-                    className={`block w-1 h-5 rounded-full ${
-                      isActive ? "bg-race-500" : "bg-transparent"
-                    }`}
-                  />
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="p-4 border-t border-asphalt-700 space-y-2">
-            {user ? (
-              <>
-                <div className="px-4 py-2.5 text-xs text-gray-400 font-medium truncate bg-asphalt-800 rounded-md">
-                  {user.email}
-                </div>
-                <Link
-                  to="/dashboard"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center gap-3 px-4 py-3 rounded-md text-sm font-semibold text-gray-300 hover:text-chalk hover:bg-asphalt-800 transition-colors duration-base"
-                >
-                  <Icon name="shopping-bag" className="h-4 w-4 text-race-500" />
-                  My Purchases
-                </Link>
-                {isStaff && (
-                  <Link
-                    to="/staff"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center gap-3 px-4 py-3 rounded-md text-sm font-semibold text-gray-300 hover:text-chalk hover:bg-asphalt-800 transition-colors duration-base"
-                  >
-                    <Icon name="shield" className="h-4 w-4 text-race-500" />
-                    Staff Panel
-                  </Link>
-                )}
-                {isStaff && (
-                  <Link
-                    to="/traffic"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center gap-3 px-4 py-3 rounded-md text-sm font-semibold text-gray-300 hover:text-chalk hover:bg-asphalt-800 transition-colors duration-base"
-                  >
-                    <Icon name="bar-chart" className="h-4 w-4 text-race-500" />
-                    Site Traffic
-                  </Link>
-                )}
-                <button
-                  onClick={() => {
-                    handleSignOut();
-                    setIsMenuOpen(false);
-                  }}
-                  className="w-full flex items-center gap-3 px-4 py-3 rounded-md text-sm font-semibold text-race-400 hover:bg-race-950/40 transition-colors duration-base"
-                >
-                  <Icon name="log-out" className="h-4 w-4" />
-                  Sign Out
-                </button>
-              </>
-            ) : (
-              <div className="flex gap-2">
-                <Link
-                  to="/login"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="flex-1 text-center px-4 py-3 rounded-md text-sm font-bold text-chalk bg-asphalt-800 hover:bg-asphalt-700 transition-colors duration-base"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  to="/signup"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="flex-1 text-center px-4 py-3 rounded-md text-sm font-bold text-chalk bg-race-600 hover:bg-race-500 transition-colors duration-base"
-                >
-                  Sign Up
-                </Link>
-              </div>
-            )}
+              Call
+            </Button>
+            <Button to="/pricing" onClick={closeMenu} className="flex-1">
+              Buy tickets
+            </Button>
           </div>
         </div>
       </div>

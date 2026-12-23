@@ -10,7 +10,6 @@ import {
   StatCardSkeleton,
 } from "../../components/ui/Skeleton.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
-import { SHARE_IMAGE, SITE_URL } from "../../utils/seo/SchemaUtility.js";
 import { formatShortDateTime } from "../../utils/format/FormatUtility.js";
 import { hourAt } from "../../utils/dates/TimeZoneUtility.js";
 
@@ -21,14 +20,6 @@ export const metadata = {
   canonical: "/traffic",
   robots: "noindex, nofollow",
   crumbs: [{ name: "Site Traffic", path: "/traffic" }],
-  openGraph: {
-    "og:title": "Site Traffic | Speedway 146 Staff Tools",
-    "og:description":
-      "Visitor figures for baytowngokarts.com: pages, sources, cities and hours, for Speedway 146 staff working the gate and the phone.",
-    "og:url": SITE_URL + "/traffic",
-    "og:image": SHARE_IMAGE,
-    "og:type": "website",
-  },
 };
 
 const STAT_CARDS = [
@@ -87,7 +78,7 @@ const countByKey = (traffic, keyFn, limit = 10) => {
 
 const RankedList = ({ icon, title, entries, total, barColor, emptyText }) => (
   <div className="bg-white rounded-lg p-6 shadow-track border border-asphalt-200">
-    <h2 className="font-display tracking-speedway uppercase text-sm text-asphalt-900 mb-4 flex items-center gap-2">
+    <h2 className="font-semibold text-lg text-asphalt-900 mb-4 flex items-center gap-2">
       <Icon name={icon} className="h-4 w-4 text-race-600" />
       {title}
     </h2>
@@ -96,7 +87,7 @@ const RankedList = ({ icon, title, entries, total, barColor, emptyText }) => (
         {entries.map(([label, count], idx) => (
           <div key={label} className="flex items-center justify-between">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="text-sm font-bold text-asphalt-400 w-6 tabular-nums">
+              <span className="text-sm font-bold text-asphalt-600 w-6 tabular-nums">
                 {idx + 1}
               </span>
               <span className="text-asphalt-700 font-medium truncate max-w-[200px]">
@@ -118,7 +109,7 @@ const RankedList = ({ icon, title, entries, total, barColor, emptyText }) => (
         ))}
       </div>
     ) : (
-      <p className="text-asphalt-500 text-center py-4 text-sm">{emptyText}</p>
+      <p className="text-asphalt-600 text-center py-4 text-sm">{emptyText}</p>
     )}
   </div>
 );
@@ -132,9 +123,7 @@ const StatCard = ({ icon, label, value, accent }) => {
           <Icon name={icon} className={`h-6 w-6 ${a.text}`} />
         </div>
         <div>
-          <p className="text-[10px] font-display tracking-speedway uppercase text-asphalt-500">
-            {label}
-          </p>
+          <p className="text-sm font-semibold text-asphalt-600">{label}</p>
           <p className="font-display text-4xl tracking-wide text-asphalt-900 leading-none tabular-nums">
             {value}
           </p>
@@ -206,9 +195,7 @@ export default function TrafficView() {
   if (staffLoading) {
     return (
       <div className="min-h-dvh bg-asphalt-900 flex items-center justify-center">
-        <div className="text-chalk text-xl font-display tracking-speedway uppercase">
-          Loading…
-        </div>
+        <div className="text-chalk text-xl font-semibold">Loading…</div>
       </div>
     );
   }
@@ -216,34 +203,21 @@ export default function TrafficView() {
   if (!isStaff) return null;
 
   return (
-    <div className="w-full -mt-20">
+    <div className="w-full">
       <RouteMeta metadata={metadata} />
       <StaffNav />
-      <section className="relative bg-asphalt-900 overflow-hidden pt-32 pb-12">
-        <div
-          className="absolute inset-0 pointer-events-none asphalt-grain opacity-60"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute top-0 left-0 right-0 h-1.5 race-stripe"
-          aria-hidden="true"
-        />
+      <section className="relative bg-asphalt-900 overflow-hidden py-8 lg:py-10">
         <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 text-gray-300 hover:text-chalk mb-6 transition-colors duration-base ease-snap font-display tracking-speedway uppercase text-xs"
+            className="flex items-center gap-2 text-gray-300 hover:text-chalk mb-6 transition-colors duration-base ease-snap font-semibold text-sm"
           >
             <Icon name="arrow-left" className="h-4 w-4" />
             Back
           </button>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <div className="inline-block mb-4 px-3 py-1 bg-race-600 text-chalk rounded-full text-xs font-display tracking-speedway uppercase">
-                Analytics
-              </div>
-              <h1 className="text-4xl lg:text-5xl font-bold text-chalk mb-2">
-                Site Traffic
-              </h1>
+              <h1 className="text-section mb-3 text-chalk">Site traffic</h1>
               <p className="text-gray-400">
                 Where visitors arrive from, how they navigate, and on what
                 device.
@@ -254,7 +228,7 @@ export default function TrafficView() {
                 <button
                   key={range}
                   onClick={() => setTimeRange(range)}
-                  className={`px-4 py-2 rounded-md font-display tracking-speedway uppercase text-xs transition-colors duration-base ease-snap active:scale-95 ${
+                  className={`px-4 py-2 rounded-md font-semibold text-sm transition-colors duration-base ease-snap active:scale-95 ${
                     timeRange === range
                       ? "bg-race-600 text-chalk shadow-race"
                       : "bg-asphalt-800 text-gray-300 hover:bg-asphalt-700"
@@ -315,7 +289,7 @@ export default function TrafficView() {
                 />
               </div>
               <div className="bg-white rounded-lg p-6 shadow-track border border-asphalt-200 mb-8">
-                <h2 className="font-display tracking-speedway uppercase text-sm text-asphalt-900 mb-4 flex items-center gap-2">
+                <h2 className="font-semibold text-lg text-asphalt-900 mb-4 flex items-center gap-2">
                   <Icon name="clock" className="h-4 w-4 text-race-600" />
                   Traffic by Hour
                 </h2>
@@ -338,7 +312,7 @@ export default function TrafficView() {
                         title={`${hour}:00, ${count} views`}
                       />
                       {hour % 3 === 0 && (
-                        <span className="text-xs text-asphalt-500 mt-1 tabular-nums">
+                        <span className="text-sm text-asphalt-600 mt-1 tabular-nums">
                           {hour}
                         </span>
                       )}
@@ -383,7 +357,7 @@ export default function TrafficView() {
                 />
               </div>
               <div className="bg-white rounded-lg p-6 shadow-track border border-asphalt-200">
-                <h2 className="font-display tracking-speedway uppercase text-sm text-asphalt-900 mb-4 flex items-center gap-2">
+                <h2 className="font-semibold text-lg text-asphalt-900 mb-4 flex items-center gap-2">
                   <Icon name="trending-up" className="h-4 w-4 text-race-600" />
                   Recent Activity
                 </h2>
@@ -394,7 +368,7 @@ export default function TrafficView() {
                         {["Time", "Page", "Device", "Source"].map((h) => (
                           <th
                             key={h}
-                            className="text-left py-3 px-4 text-[10px] font-display tracking-speedway uppercase text-asphalt-500"
+                            className="text-left py-3 px-4 text-sm font-semibold text-asphalt-600"
                           >
                             {h}
                           </th>
@@ -417,7 +391,7 @@ export default function TrafficView() {
                             </td>
                             <td className="py-3 px-4">
                               <span
-                                className={`text-[10px] px-2 py-0.5 rounded-full font-display tracking-speedway uppercase ${DEVICE_BADGE_COLORS[device]}`}
+                                className={`text-sm px-2 py-0.5 rounded-full font-semibold ${DEVICE_BADGE_COLORS[device]}`}
                               >
                                 {device}
                               </span>
@@ -431,7 +405,7 @@ export default function TrafficView() {
                     </tbody>
                   </table>
                   {traffic.length === 0 && (
-                    <p className="text-asphalt-500 text-center py-8">
+                    <p className="text-asphalt-600 text-center py-8">
                       No traffic recorded for this period
                     </p>
                   )}

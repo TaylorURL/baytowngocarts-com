@@ -7,12 +7,15 @@ import Icon from "../ui/Icon.jsx";
 const NavDisclosure = ({ item, isActive, onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
   const holderRef = useRef(null);
+  const buttonRef = useRef(null);
   const panelId = useId();
 
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (e) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key !== "Escape") return;
+      buttonRef.current?.focus();
+      setIsOpen(false);
     };
     const onPointer = (e) => {
       if (holderRef.current && !holderRef.current.contains(e.target)) {
@@ -27,8 +30,9 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
     };
   }, [isOpen]);
 
-  const close = () => {
-    setIsOpen(false);
+  const close = () => setIsOpen(false);
+  const closeToTop = () => {
+    close();
     onNavigate?.();
   };
 
@@ -42,33 +46,22 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
     >
       <Link
         to={item.href}
-        onClick={close}
+        onClick={closeToTop}
         aria-current={isActive ? "page" : undefined}
-        className="group relative flex h-11 items-center pl-5 pr-1"
+        className="nav-link pl-3 pr-1 xl:pl-4"
       >
-        <span
-          className={`block text-base font-display tracking-speedway uppercase leading-none transition-colors duration-base ease-snap ${
-            isActive ? "text-chalk" : "text-gray-400 group-hover:text-chalk"
-          }`}
-        >
-          {item.label}
-        </span>
-        <span
-          aria-hidden="true"
-          className={`absolute bottom-1 left-1/2 -translate-x-1/2 h-[3px] w-3/5 rounded-pill bg-race-500 origin-center transition-transform duration-slow ease-snap ${
-            isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"
-          }`}
-        />
+        {item.label}
       </Link>
 
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={isOpen}
         aria-haspopup="true"
         aria-controls={panelId}
         aria-label={`${item.label} sections`}
         onClick={() => setIsOpen((open) => !open)}
-        className="flex h-11 items-center pr-4 pl-0.5 text-gray-500 hover:text-chalk transition-colors duration-base ease-snap"
+        className="nav-link pl-1 pr-3"
       >
         <Icon
           name="chevron-down"
@@ -81,70 +74,31 @@ const NavDisclosure = ({ item, isActive, onNavigate }) => {
       <div
         id={panelId}
         data-nav-panel
+        inert={isOpen ? undefined : ""}
         data-state={isOpen ? "open" : "closed"}
-        className={`absolute left-1/2 top-full z-drawer w-[40rem] -translate-x-1/2 pt-3 transition-[opacity,transform] duration-base ease-snap ${
-          isOpen
-            ? "opacity-100 translate-y-0"
-            : "pointer-events-none opacity-0 -translate-y-1"
+        className={`absolute left-0 top-full z-drawer w-80 pt-3 transition-[opacity,visibility] duration-base ease-snap ${
+          isOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <div className="overflow-hidden rounded-lg border border-white/10 bg-asphalt-900 shadow-lift">
-          <div className="h-[3px] race-stripe" aria-hidden="true" />
-          <div className="flex">
-            <div className="min-w-0 flex-1 p-3">
-              <p className="px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-gray-400">
-                {item.panel.summary}
-              </p>
-              <ul>
-                {item.panel.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      to={link.href}
-                      onClick={close}
-                      tabIndex={isOpen ? 0 : -1}
-                      className="group/row block rounded-md px-3 py-2.5 transition-colors duration-base ease-snap hover:bg-asphalt-800"
-                    >
-                      <span className="block font-display tracking-speedway uppercase text-sm text-chalk">
-                        {link.label}
-                      </span>
-                      <span className="mt-1 block text-xs leading-relaxed text-gray-400">
-                        {link.description}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="w-60 flex-none border-l border-white/10 bg-asphalt-950 p-5">
-              <div className="space-y-2">
-                <p className="font-display text-[10px] tracking-speedway uppercase text-race-500">
-                  {item.panel.feature.eyebrow}
-                </p>
-                <p className="font-display text-lg leading-tight tracking-tight text-chalk">
-                  {item.panel.feature.title}
-                </p>
-              </div>
-              <div className="mt-6 space-y-2">
-                <p className="font-display text-4xl leading-none tracking-wide tabular-nums text-chalk">
-                  {item.panel.feature.figure}
-                </p>
-                <p className="text-xs text-gray-400">
-                  {item.panel.feature.note}
-                </p>
-                <Link
-                  to={item.panel.feature.href}
-                  onClick={close}
-                  tabIndex={isOpen ? 0 : -1}
-                  className="inline-flex min-h-11 items-center gap-2 font-display text-xs tracking-speedway uppercase text-race-400 transition-colors duration-base ease-snap hover:text-chalk"
-                >
-                  {item.panel.feature.cta}
-                  <Icon name="arrow-right" className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ul className="border border-white/15 bg-asphalt-900 py-2">
+          {item.panel.links.map((link) => (
+            <li key={link.label}>
+              <Link
+                to={link.href}
+                state={link.state}
+                onClick={close}
+                className="block px-5 py-3 transition-colors duration-base hover:bg-asphalt-800"
+              >
+                <span className="block font-semibold text-chalk">
+                  {link.label}
+                </span>
+                <span className="mt-0.5 block text-[0.9375rem] leading-snug text-asphalt-300">
+                  {link.description}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

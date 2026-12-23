@@ -41,16 +41,27 @@
     <link rel="dns-prefetch" href="https://sunday.tail1f78d7.ts.net" />
     <link
       rel="preload"
-      href="/images/14.webp"
-      imagesrcset="/images/14-480.webp 480w, /images/14-720.webp 720w, /images/14-768.webp 768w, /images/14-960.webp 960w, /images/14.webp 1800w"
-      imagesizes="100vw"
+      href="/images/16-phone.webp"
+      imagesrcset="/images/16-phone-480.webp 480w, /images/16-phone-720.webp 720w, /images/16-phone-768.webp 768w, /images/16-phone-960.webp 960w, /images/16-phone.webp 1200w"
+      imagesizes="98vw"
+      media="(max-width: 639.98px)"
       as="image"
       type="image/webp"
       fetchpriority="high"
     />
     <link
       rel="preload"
-      href="/fonts/bebas-neue-latin.woff2"
+      href="/images/14.webp"
+      imagesrcset="/images/14-480.webp 480w, /images/14-720.webp 720w, /images/14-768.webp 768w, /images/14-960.webp 960w, /images/14.webp 1800w"
+      imagesizes="100vw"
+      media="(min-width: 640px)"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      href="/fonts/speedway-display-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -368,6 +379,12 @@
             "",
           );
           if (!src && !set) return false;
+          // Inside a <picture> the browser may be showing a <source>, so each one moves to the new URL too.
+          var picture = element.parentNode;
+          var sources =
+            picture && picture.nodeName === "PICTURE"
+              ? picture.getElementsByTagName("source")
+              : [];
           try {
             element.setAttribute("data-retried", String(attempt));
           } catch (ignored) {
@@ -390,6 +407,13 @@
             if (issued) return;
             issued = true;
             try {
+              for (var i = 0; i < sources.length; i += 1)
+                sources[i].setAttribute(
+                  "srcset",
+                  (sources[i].getAttribute("srcset") || "")
+                    .replace(ATTEMPTS, "")
+                    .replace(/\.webp /g, ".webp?attempt=" + attempt + " "),
+                );
               if (set)
                 element.setAttribute(
                   "srcset",
@@ -779,9 +803,52 @@
         }
       })();
     </script>
-    <!-- TaylorURL console analytics, added after load. The site key is public by design;
-         staff and purchase pages are skipped, as in the site's own counter. -->
     <script>
+      // A search link to /faq is served with every answer. They stay unseen until FAQView.jsx has
+      // filtered them, so nothing jumps, or until the app has had time enough and hasn't come.
+      if (
+        location.pathname === "/faq" &&
+        /[?&]search=[^&]/.test(location.search)
+      ) {
+        document.documentElement.setAttribute("data-filtering", "");
+        setTimeout(function () {
+          document.documentElement.removeAttribute("data-filtering");
+        }, 8000);
+      }
+      // Notes a visitor's own scrolling or typing before the app runs. ScrollToTop.jsx reads it,
+      // then stops it.
+      (function () {
+        var kinds = ["wheel", "touchmove", "keydown", "pointerdown", "focusin"];
+        var quiet = { capture: true, passive: true };
+        function isOwn(event) {
+          if (event.type === "keydown")
+            return /^(Arrow|Page|Home$|End$| $)/.test(event.key);
+          // Only a press on the scrollbar, which sits outside the page's own width.
+          if (event.type === "pointerdown")
+            return event.clientX >= document.documentElement.clientWidth;
+          if (event.type === "focusin")
+            return event.target.matches(
+              "input, select, textarea, [contenteditable]",
+            );
+          return true;
+        }
+        function note(event) {
+          if (isOwn(event)) window.visitorInput.seen = true;
+        }
+        window.visitorInput = {
+          seen: false,
+          stop: function () {
+            kinds.forEach(function (kind) {
+              removeEventListener(kind, note, quiet);
+            });
+          },
+        };
+        kinds.forEach(function (kind) {
+          addEventListener(kind, note, quiet);
+        });
+      })();
+      // TaylorURL console analytics, added after load. The site key is public by design;
+      // staff and purchase pages are skipped, as in the site's own counter.
       addEventListener("load", function () {
         var tracker = document.createElement("script");
         tracker.src =

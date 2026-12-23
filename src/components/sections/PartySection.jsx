@@ -1,164 +1,85 @@
-import { Link } from "react-router-dom";
-import Button from "../ui/Button.jsx";
-import Icon from "../ui/Icon.jsx";
-import SectionEyebrow from "../ui/SectionEyebrow.jsx";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import { PARTY_PROMO } from "../../constants/promos/PartyPromoConstants.js";
+import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
+import { STRIPE_PARTY_PACKAGES } from "../../constants/checkout/StripeConstants.js";
+import Band from "../ui/Band.jsx";
+import Button from "../ui/Button.jsx";
 import Photo from "../ui/Photo.jsx";
+import SectionHeading from "../ui/SectionHeading.jsx";
+import Wing from "../ui/Wing.jsx";
+
+const [PARTY, ...UPGRADES] = STRIPE_PARTY_PACKAGES;
+
+const ADD_ONS = UPGRADES.map(({ id, name, price }) => ({
+  id,
+  name: name.replace(" Upgrade", ""),
+  price: price.replace(".00", ""),
+}));
+
+const INCLUDED = [
+  { count: "20", what: "racing wristbands" },
+  { count: "2", what: "hours of organized racing" },
+  { count: "3", what: "hours in the private party room" },
+  { count: "60", what: "guests fit in the room" },
+];
 
 const PartySection = () => (
-  <section className="relative py-24 bg-chalk overflow-hidden">
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-3 flex flex-col gap-5" data-aos="fade">
-            <SectionEyebrow tone="light">{PARTY_PROMO.eyebrow}</SectionEyebrow>
-
-            <h2
-              className="font-display text-4xl lg:text-6xl tracking-tight leading-[0.92] text-asphalt-900"
-              data-aos="fade"
-              data-aos-delay="80"
-            >
-              {PARTY_PROMO.title}
-              <span className="block text-race-600">
-                {PARTY_PROMO.titleAccent}
-              </span>
-            </h2>
-
-            <div
-              className="flex items-center gap-3"
-              aria-hidden="true"
-              data-aos="fade"
-              data-aos-delay="120"
-            >
-              <span className="block h-[2px] w-12 bg-race-600 rounded-full" />
-              <span className="block h-[2px] w-3 bg-asphalt-300 rounded-full" />
-            </div>
-
-            <p
-              className="text-lg text-asphalt-600 leading-relaxed max-w-xl"
-              data-aos="fade"
-              data-aos-delay="160"
-            >
-              {PARTY_PROMO.description}
-            </p>
-
-            <ul
-              className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-asphalt-100"
-              data-aos="fade"
-              data-aos-delay="200"
-            >
-              {PARTY_PROMO.facts.map((fact) => (
-                <li
-                  key={fact}
-                  className="flex items-center gap-3 py-3 border-b border-asphalt-100 text-sm font-medium text-asphalt-700"
-                >
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-race-600/10 ring-1 ring-race-600/25">
-                    <Icon
-                      name="check"
-                      className="h-3.5 w-3.5 text-race-600"
-                      strokeWidth={2.25}
-                    />
-                  </span>
-                  <span>{fact}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div
-              className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-3"
-              data-aos="fade"
-              data-aos-delay="260"
-            >
-              <Button
-                to={PARTY_PROMO.faqLink}
-                size="lg"
-                variant="primary"
-                className="group whitespace-nowrap"
-              >
-                {PARTY_PROMO.faqCta}
-                <Icon
-                  name="arrow-right"
-                  className="h-5 w-5 transition-transform duration-base ease-snap group-hover:translate-x-1"
-                />
-              </Button>
-              <a href={CONTACT_INFO.phoneTel}>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="whitespace-nowrap"
-                >
-                  <Icon name="phone" className="h-5 w-5" />
-                  Call to Book
-                </Button>
-              </a>
-            </div>
-
-            <p
-              className="text-sm text-asphalt-500"
-              data-aos="fade"
-              data-aos-delay="300"
-            >
-              Dates are locked in by phone:{" "}
-              <a
-                href={CONTACT_INFO.phoneTel}
-                className="text-asphalt-700 hover:text-race-600 transition-colors duration-base"
-              >
-                {CONTACT_INFO.phone}
-              </a>
-              .
-            </p>
+  <Band surface="royal" labelledBy="party" className="lg:grid lg:grid-cols-2">
+    <div className="page-half page-half-start py-12 lg:py-24">
+      <SectionHeading id="party" title="Have the party at the track">
+        We set up the tables and chairs and run the races. You bring the guests.
+      </SectionHeading>
+      <div className="py-8">
+        <Wing
+          size="lg"
+          tone="white"
+          figure={PARTY.price.replace(".00", "")}
+          title="Race party"
+          note="All-access package"
+        />
+      </div>
+      <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-7">
+        {INCLUDED.map(({ count, what }) => (
+          <li key={what}>
+            <span className="block font-display text-5xl leading-none">
+              {count}
+            </span>
+            <span className="mt-2 block leading-snug">{what}</span>
+          </li>
+        ))}
+      </ul>
+      <dl className="mt-8 border-b border-[var(--border-default)]">
+        {ADD_ONS.map(({ id, name, price }) => (
+          <div
+            key={id}
+            className="flex items-center justify-between gap-4 border-t border-[var(--border-default)] py-3"
+          >
+            <dt className="text-lg font-semibold">{name}</dt>
+            <dd className="font-display text-2xl leading-none">+{price}</dd>
           </div>
-
-          <div className="lg:col-span-2" data-aos="fade" data-aos-delay="120">
-            <Link
-              to={PARTY_PROMO.faqLink}
-              className="group relative block rounded-lg overflow-hidden border border-asphalt-200 hover:border-race-500 shadow-track hover:shadow-lift hover:-translate-y-1 transition-[border-color,box-shadow,transform] duration-base ease-snap"
-            >
-              <div className="relative bg-asphalt-800 image-hover h-80 lg:h-[26rem] overflow-hidden">
-                <Photo
-                  src={PARTY_PROMO.image}
-                  sizes="(min-width: 1024px) 384px, 92vw"
-                  alt={PARTY_PROMO.imageAlt}
-                  width={PARTY_PROMO.imageWidth}
-                  height={PARTY_PROMO.imageHeight}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-asphalt-950/70 via-asphalt-950/25 to-transparent" />
-                <div className="absolute top-4 right-4 bg-race-600 text-chalk px-2.5 py-2 rounded-md shadow-lift ring-1 ring-inset ring-race-300/60">
-                  <Icon name="cake" className="h-5 w-5" />
-                </div>
-                {/* Scrim so the caption reads over any part of the photo. */}
-                <div className="absolute bottom-0 left-0 right-0 px-6 pb-6 pt-16 bg-gradient-to-t from-asphalt-950/95 via-asphalt-950/60 to-transparent">
-                  <div className="font-display tracking-speedway uppercase text-[11px] text-chalk/90">
-                    The Party Room
-                  </div>
-                  <div className="mt-1 font-display text-2xl text-chalk tracking-tight leading-none">
-                    60 guests · 20 wristbands
-                  </div>
-                  <div className="mt-3 inline-flex items-center gap-2 font-display tracking-speedway text-sm text-chalk">
-                    <span className="relative">
-                      Party FAQs
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-0 -bottom-0.5 h-[2px] w-6 bg-race-500 transition-[width] duration-base ease-snap group-hover:w-full"
-                      />
-                    </span>
-                    <Icon
-                      name="arrow-right"
-                      className="h-4 w-4 transition-transform duration-base ease-snap group-hover:translate-x-1"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div aria-hidden="true" className="h-1 bg-race-600" />
-            </Link>
-          </div>
-        </div>
+        ))}
+      </dl>
+      <p className="mt-4 text-base text-[var(--fg-muted)]">
+        Parties share the track with public riders unless you add Race Together
+        or Private Track. Book by phone. A 20% deposit holds the date.
+      </p>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button to="/pricing?tab=parties" variant="light">
+          See party packages
+        </Button>
+        <Button href={CONTACT_INFO.phoneTel} variant="outlineLight">
+          Call {CONTACT_INFO.phone}
+        </Button>
       </div>
     </div>
-  </section>
+    <div className="photo-fill photo-crew aspect-[5/4] lg:aspect-auto">
+      <Photo
+        {...PHOTOS.crew}
+        sizes="(min-width: 1024px) 75vw, 100vw"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </Band>
 );
 
 export default PartySection;

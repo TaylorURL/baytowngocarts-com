@@ -1,58 +1,28 @@
 import { Link } from "react-router-dom";
 import { logoSrcSet } from "../../utils/images/ImageUtility.js";
 
-const SIZES = {
-  sm: { logo: "h-9 w-9", primary: "text-lg", secondary: "text-[10px]" },
-  md: { logo: "h-11 w-11", primary: "text-xl", secondary: "text-[11px]" },
-  lg: { logo: "h-14 w-14", primary: "text-2xl", secondary: "text-[11px]" },
-};
-
-const Wordmark = ({
-  to = "/",
-  onNavigate,
-  size = "md",
-  tone = "dark", // "dark" | "light": match the surface behind it
-  showTagline = true,
-  className = "",
-}) => {
-  const s = SIZES[size];
-  const primaryColor = tone === "dark" ? "text-chalk" : "text-asphalt-900";
-  const secondaryColor = tone === "dark" ? "text-gray-400" : "text-asphalt-600";
-
+const Wordmark = ({ to, onNavigate }) => {
   const inner = (
-    <div className={`flex h-11 items-center gap-3 ${className}`}>
+    <span className="flex items-center gap-2.5">
       <img
         src="/images/logo.webp"
         srcSet={logoSrcSet("/images/logo.webp", 512)}
         sizes="64px"
-        alt="Speedway 146 logo"
+        alt=""
         loading="eager"
         width="512"
         height="560"
-        className={`${s.logo} object-contain bg-transparent transition-transform duration-base ease-snap group-hover:scale-105`}
+        className="h-12 w-auto lg:h-14"
       />
-      <div className="leading-none">
-        <div
-          className={`font-display ${s.primary} tracking-speedway ${primaryColor}`}
-        >
-          SPEEDWAY <span className="text-race-500">146</span>
-        </div>
-        {showTagline && (
-          <div
-            className={`mt-1 ${s.secondary} uppercase tracking-widest font-semibold ${secondaryColor}`}
-          >
-            Go-Kart Racing · Baytown TX
-          </div>
-        )}
-      </div>
-    </div>
+      <span className="whitespace-nowrap font-display text-xl leading-none text-chalk xl:text-2xl">
+        Speedway 146
+      </span>
+    </span>
   );
 
   if (!to) return inner;
-  /* The name sits outside what the breakpoint hides, so the link always has an accessible name. */
   return (
-    <Link to={to} onClick={onNavigate} className="group inline-block">
-      <span className="sr-only">Speedway 146 Home</span>
+    <Link to={to} onClick={onNavigate} aria-label="Speedway 146 home">
       {inner}
     </Link>
   );

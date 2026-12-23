@@ -7,6 +7,8 @@ html {
   /* clip, not hidden: hidden makes a scroll container and breaks the fixed header and sticky panels. */
   overflow-x: clip;
   scroll-padding-top: var(--header-height);
+  /* Keeps a focused control clear of the bar docked over the bottom of /pricing. */
+  scroll-padding-bottom: var(--docked-reserve, 0px);
 }
 
 body {
@@ -32,12 +34,13 @@ body {
   h4,
   h5,
   h6 {
-    font-family: "Bebas Neue", "Bebas Neue Fallback", system-ui, sans-serif;
-    letter-spacing: 0.02em;
+    font-family:
+      "Speedway Display", "Speedway Display Fallback", system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
     text-wrap: balance;
     overflow-wrap: anywhere;
     min-width: 0;
-    /* All caps have no descenders, so a line-height under 1 still doesn't collide. */
     line-height: 1.02;
   }
 
@@ -160,17 +163,21 @@ body {
     transform: none;
   }
 
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  input:where(:not([type="checkbox"], [type="radio"], [type="range"])),
   select {
     min-height: var(--control-height);
   }
 
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  /* Kept this light so a padding class still wins on a field with an icon or button inside. */
+  input:where(:not([type="checkbox"], [type="radio"], [type="range"])),
   select,
   textarea {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border: 2px solid var(--field-border);
+    border-radius: var(--radius-md);
     background-color: var(--field-bg);
-    border-color: var(--field-border);
-    color: var(--fg-default);
+    color: var(--field-fg);
     /* The focus ring is an outline reserved at rest, so nothing shifts on focus. */
     outline: 2px solid transparent;
     outline-offset: 1px;
@@ -194,7 +201,7 @@ body {
   input[aria-invalid="true"],
   select[aria-invalid="true"],
   textarea[aria-invalid="true"] {
-    border-color: var(--accent-primary);
+    border-color: var(--fg-error);
     /* The ring shows the error as well as the colour, so red isn't the only signal. */
     outline: 3px solid var(--field-invalid-ring);
     outline-offset: 0;
@@ -205,8 +212,8 @@ body {
     appearance: none;
     -webkit-appearance: none;
     background-image:
-      linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%),
-      linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);
+      linear-gradient(45deg, transparent 50%, var(--field-fg) 50%),
+      linear-gradient(135deg, var(--field-fg) 50%, transparent 50%);
     background-position:
       calc(100% - 18px) center,
       calc(100% - 13px) center;
@@ -223,16 +230,16 @@ body {
   input:-webkit-autofill:focus,
   textarea:-webkit-autofill,
   select:-webkit-autofill {
-    -webkit-text-fill-color: var(--fg-default);
+    -webkit-text-fill-color: var(--field-fg);
     -webkit-box-shadow: var(--fill-autofill-mask);
     box-shadow: var(--fill-autofill-mask);
-    caret-color: var(--fg-default);
+    caret-color: var(--field-fg);
     transition: background-color var(--dur-autofill-hold) var(--ease-decel) 0s;
   }
 
   input::placeholder,
   textarea::placeholder {
-    color: var(--fg-subtle);
+    color: var(--field-placeholder);
     opacity: 1;
   }
 
@@ -244,6 +251,12 @@ body {
 
 main {
   padding-top: var(--header-height);
+}
+
+/* Set in index.html while a search link's answers are still unfiltered. */
+html[data-filtering] .faq-answers,
+html[data-filtering] .section-defer {
+  visibility: hidden;
 }
 
 @layer components {
@@ -261,24 +274,6 @@ main {
     line-height: 1.35;
     text-wrap: pretty;
   }
-
-  /* Hidden only under `js-reveal`, which utils/motion/RevealUtility.js sets, so without script everything shows.
-     `data-aos-shown` marks sections already on screen, which stay visible. */
-  .js-reveal [data-aos="fade"] {
-    opacity: 0;
-    transition: opacity var(--dur-reveal) var(--ease-snap);
-  }
-
-  .js-reveal [data-aos="fade"].aos-animate,
-  .js-reveal [data-aos="fade"][data-aos-shown] {
-    opacity: 1;
-  }
-
-  /* The hero is always on the first screen, so it is never hidden, whatever order the script runs in. */
-  .js-reveal [data-hero] [data-aos="fade"] {
-    opacity: 1;
-    transition: none;
-  }
 }
 
 @layer utilities {
@@ -287,19 +282,6 @@ main {
   }
   .animate-slide-up {
     animation: slideUp var(--dur-slow) var(--ease-snap) both;
-  }
-
-  /* Only with (hover: hover), so touch devices never stick in the lifted state. */
-  .hover-lift {
-    transition:
-      transform var(--dur-slow) var(--ease-snap),
-      box-shadow var(--dur-slow) var(--ease-snap);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .hover-lift:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lift);
-    }
   }
 
   .button-hover {
@@ -312,36 +294,11 @@ main {
     transform: scale(0.97);
   }
 
-  .touch-target {
-    min-height: 44px;
-    min-width: 44px;
-  }
-
   /* `auto` skips layout for sections nobody has reached and remembers their real height afterwards.
      The placeholder height only applies before the first pass. */
   .section-defer {
     content-visibility: auto;
     contain-intrinsic-size: auto 720px;
-  }
-
-  .image-hover {
-    overflow: hidden;
-  }
-  .image-hover img {
-    transition: transform var(--dur-slow) var(--ease-snap);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .image-hover:hover img {
-      transform: scale(1.08);
-    }
-  }
-
-  /* Three shadows: one isn't enough over busy photos. */
-  .hero-text-shadow {
-    text-shadow:
-      2px 2px 12px var(--ink-veil-strong),
-      0 0 24px var(--ink-veil),
-      4px 4px 18px var(--ink-veil-soft);
   }
 
   /* On software rendering (set by the head probe) the page paints flat: each gradient, shadow and blur
@@ -358,64 +315,284 @@ main {
     mix-blend-mode: normal !important;
   }
 
-  /* Removes the hero's empty overlay layers too; compositing them alone held the first frame for a second. */
-  html[data-gpu="software"] .hero-overlay {
-    display: none;
-  }
-
-  .asphalt-grain {
-    pointer-events: none;
-    background-image:
-      radial-gradient(
-        circle at 18% 22%,
-        color-mix(in srgb, var(--color-asphalt-700) 60%, transparent) 0,
-        transparent 38%
-      ),
-      radial-gradient(
-        circle at 78% 65%,
-        color-mix(in srgb, var(--color-asphalt-700) 55%, transparent) 0,
-        transparent 42%
-      ),
-      linear-gradient(
-        180deg,
-        var(--color-asphalt-900),
-        var(--color-asphalt-950)
-      );
-  }
-
-  /* Keep the contrast low; as a foreground pattern it overwhelms everything. */
-  .checker-overlay {
-    background-image:
-      linear-gradient(45deg, var(--color-black) 25%, transparent 25%),
-      linear-gradient(-45deg, var(--color-black) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, var(--color-black) 75%),
-      linear-gradient(-45deg, transparent 75%, var(--color-black) 75%);
-    background-size: 20px 20px;
-    background-position:
-      0 0,
-      0 10px,
-      10px -10px,
-      -10px 0;
-  }
-
-  .caution-tape {
-    background-image: repeating-linear-gradient(
-      135deg,
-      var(--color-caution-500) 0 14px,
-      var(--color-asphalt-900) 14px 28px
-    );
-  }
-
-  .race-stripe {
-    background-image: repeating-linear-gradient(
-      135deg,
-      var(--color-race-600) 0 12px,
-      var(--color-race-700) 12px 24px
-    );
-  }
-
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+/* The kart wing: a painted board tilted at --rake with its pale end board showing behind.
+   Wings are the only thing on the site that tilts. */
+@layer components {
+  .wing {
+    --wing-size: 1rem;
+    position: relative;
+    /* Half of sin(--rake) of its width, so the corners never reach the text around it. */
+    margin-block: min(7.6%, 2.6rem);
+    font-size: var(--wing-size);
+    transform: rotate(var(--rake));
+    transform-origin: 50% 50%;
+  }
+  .wing-end {
+    position: absolute;
+    inset: -0.5em 1.1em 0.7em -0.45em;
+    background: var(--color-asphalt-300)
+      linear-gradient(100deg, var(--color-asphalt-200), transparent);
+    transform: skewX(6deg);
+  }
+  .wing-face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    overflow: hidden;
+    padding: 0.7em 1em 1.75em;
+    border: 2px solid var(--color-white);
+    background: var(--wing-field);
+    color: var(--wing-ink);
+  }
+  .wing-paint {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+  }
+  .wing-sweep {
+    fill: var(--wing-sweep);
+  }
+  .wing-line {
+    fill: var(--wing-line);
+  }
+  .wing-base {
+    fill: var(--wing-base);
+  }
+  .wing-figure,
+  .wing-copy {
+    position: relative;
+  }
+  .wing-figure {
+    font-family: theme("fontFamily.display");
+    font-size: 3.6em;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-shadow: 0.045em 0.045em 0 var(--wing-shade);
+  }
+  .wing-unit {
+    margin-left: 0.12em;
+    font-size: 0.45em;
+  }
+  .wing-title,
+  .wing-note {
+    display: block;
+    line-height: 1.15;
+  }
+  .wing-title {
+    font-family: theme("fontFamily.display");
+    font-size: 1.35em;
+  }
+  .wing-note {
+    margin-top: 0.2em;
+    font-size: max(1em, 0.9375rem);
+    font-weight: 600;
+  }
+
+  .wing-red {
+    --wing-field: var(--color-race-600);
+    --wing-ink: var(--color-white);
+    --wing-shade: var(--color-black);
+    --wing-sweep: var(--color-race-800);
+    --wing-line: var(--color-white);
+    --wing-base: var(--color-royal-600);
+  }
+  .wing-blue {
+    --wing-field: var(--color-royal-600);
+    --wing-ink: var(--color-white);
+    --wing-shade: var(--color-black);
+    --wing-sweep: var(--color-royal-800);
+    --wing-line: var(--color-white);
+    --wing-base: var(--color-race-600);
+  }
+  .wing-white {
+    --wing-field: var(--color-white);
+    --wing-ink: var(--color-royal-700);
+    --wing-shade: var(--color-asphalt-200);
+    --wing-sweep: var(--color-asphalt-200);
+    --wing-line: var(--color-race-600);
+    --wing-base: var(--color-royal-700);
+  }
+  .wing-black {
+    --wing-field: var(--color-asphalt-950);
+    --wing-ink: var(--color-white);
+    --wing-shade: var(--color-race-600);
+    --wing-sweep: var(--color-asphalt-700);
+    --wing-line: var(--color-white);
+    --wing-base: var(--color-race-600);
+  }
+
+  /* Stacked while narrow: the figure over its caption. */
+  .wing-hero .wing-face,
+  .wing-md .wing-face {
+    display: block;
+  }
+  .wing-hero .wing-copy,
+  .wing-md .wing-copy {
+    margin-top: 0.4em;
+  }
+  .wing-hero {
+    --wing-size: clamp(0.8rem, 3.6vw, 1.25rem);
+  }
+  .wing-hero .wing-figure {
+    font-size: 2.85em;
+  }
+  .wing-md {
+    --wing-size: clamp(0.85rem, 3.7vw, 1.25rem);
+  }
+  .wing-lg {
+    --wing-size: clamp(0.95rem, 4.3vw, 1.6rem);
+    max-width: 34rem;
+  }
+  @media (min-width: 1024px) {
+    .wing-hero {
+      --wing-size: clamp(1.15rem, 1.65vw, 1.6rem);
+    }
+    .wing-hero .wing-face {
+      display: flex;
+    }
+    .wing-hero .wing-figure {
+      font-size: 3.6em;
+    }
+    .wing-hero .wing-copy {
+      margin-top: 0;
+    }
+  }
+
+  /* The page's one entrance: the hero wings drop from level to the rake. */
+  .wing-settles {
+    animation: wingSettle 700ms var(--ease-snap) 150ms backwards;
+  }
+
+  .skeleton {
+    background-color: color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  .page-wrap {
+    margin-inline: auto;
+    max-width: 84rem;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  /* The text half of a split band, lined up with .page-wrap's outer edge. */
+  .page-half {
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  @media (min-width: 1024px) {
+    .page-half {
+      padding-left: 5rem;
+      padding-right: max(3.5rem, calc(50vw - 42rem + 3.5rem));
+    }
+    .page-half-start {
+      padding-left: max(3.5rem, calc(50vw - 42rem + 3.5rem));
+      padding-right: 5rem;
+    }
+  }
+
+  .photo-fill {
+    position: relative;
+    background: var(--color-asphalt-950);
+  }
+  .photo-fill img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .photo-top img {
+    object-position: 50% 0;
+  }
+
+  /* The crew photo from its sponsor board down: that carries another business's phone number. */
+  .photo-crew {
+    overflow: hidden;
+  }
+  .photo-crew img {
+    inset: auto 0 0;
+    height: 157%;
+    object-position: 30% 40%;
+  }
+
+  /* Only empty sky fades into the band above; the karts and their wings are left as shot. */
+  .hero-photo {
+    background: var(--color-asphalt-950);
+  }
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 39 / 50;
+    object-fit: cover;
+    object-position: 50% 100%;
+    mask-image: linear-gradient(transparent, black 3%);
+  }
+  @media (min-width: 640px) {
+    .hero-photo {
+      margin-top: calc(-0.5rem - 6vw);
+    }
+    .hero-photo img {
+      aspect-ratio: 1800 / 1200;
+      mask-image: linear-gradient(transparent, black 7%);
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-photo {
+      margin-top: calc(-1.25rem - 6vw);
+    }
+  }
+
+  .text-hero {
+    font-size: clamp(3.5rem, 17vw, 5.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+  }
+  .text-page {
+    font-size: clamp(2.75rem, 6.2vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+  .text-section {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+  }
+  .text-block {
+    font-size: 1.75rem;
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+  @media (min-width: 1024px) {
+    .text-hero {
+      font-size: clamp(5.5rem, 9.2vw, 9rem);
+    }
+  }
+
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-chalk);
+    text-underline-offset: 0.5em;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--color-race-500);
+  }
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    text-decoration-line: underline;
+  }
+}
+
+@keyframes wingSettle {
+  from {
+    transform: rotate(0deg) translateY(-1rem);
   }
 }
 
@@ -492,12 +669,6 @@ main {
     transition-duration: var(--dur-none) !important;
     scroll-behavior: auto !important;
   }
-  .hover-lift:hover {
-    transform: none;
-  }
-  .image-hover:hover img {
-    transform: none;
-  }
   a:active,
   button:active,
   summary:active,
@@ -506,5 +677,25 @@ main {
   [role="menuitem"]:active,
   [role="link"]:active {
     transform: none;
+  }
+}
+
+/* The credit line ships dimmer than small text can be read on night, with links under 24px high. */
+footer [data-taylorurl-bar] [data-tu-right] {
+  opacity: 1;
+}
+footer [data-taylorurl-bar] a,
+footer [data-taylorurl-bar] span {
+  opacity: 0.8;
+}
+footer [data-taylorurl-bar] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 24px;
+}
+@media (pointer: coarse) {
+  footer [data-taylorurl-bar] a {
+    min-height: 44px;
   }
 }
