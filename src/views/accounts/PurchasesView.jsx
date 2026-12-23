@@ -18,7 +18,7 @@ import RouteMeta from "../../components/shell/RouteMeta.jsx";
 export const metadata = {
   title: "Your Purchases | Speedway 146 Baytown",
   description:
-    "Every racing wristband and party package you have bought from Speedway 146, with the receipt to show at the gate when you arrive.",
+    "Every race ticket and party package you have bought from Speedway 146, with the receipt to show at the gate when you arrive.",
   canonical: "/dashboard",
   robots: "noindex, nofollow",
   crumbs: [{ name: "Your Purchases", path: "/dashboard" }],
