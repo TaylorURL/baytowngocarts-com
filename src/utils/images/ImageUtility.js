@@ -32,6 +32,7 @@ const PHOTO_SIZES = {
   "/images/18.webp": { width: 1200, height: 1800 },
   "/images/19.webp": { width: 1200, height: 1800 },
   "/images/21.webp": { width: 1600, height: 2400 },
+  "/images/21-phone.webp": { width: 1600, height: 640 },
 };
 
 /* The intrinsic box of a photo, falling back to the most common shape. */

@@ -18,6 +18,7 @@ export const metadata = {
     "Height and age limits, what to wear, how long a heat runs, whether you can bring your own food, and the rest of what people ask first.",
   canonical: "/faq",
   heroImage: "/images/21.webp",
+  heroImageTall: "/images/21-phone.webp",
   robots: "index, follow",
   crumbs: [{ name: "FAQ", path: "/faq" }],
 };
@@ -220,7 +221,7 @@ const FAQView = () => {
           surface="night"
           heading="Go-kart questions, answered"
           crumbs={metadata.crumbs}
-          photo="blueKart"
+          photo="blueKartStrip"
         >
           <div className="max-w-[28rem]">
             <Search

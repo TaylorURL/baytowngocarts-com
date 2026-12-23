@@ -42,4 +42,12 @@ export const PHOTOS = {
     height: 2400,
     alt: "A driver leaning into a turn in a blue winged kart",
   },
+  /* The FAQ opening is a shallow strip on phones, so they get a file cut to it. */
+  blueKartStrip: {
+    src: "/images/21.webp",
+    width: 1600,
+    height: 2400,
+    tall: { src: "/images/21-phone.webp", width: 1600 },
+    alt: "A driver leaning into a turn in a blue winged kart",
+  },
 };
