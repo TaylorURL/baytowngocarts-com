@@ -162,7 +162,7 @@ const Header = () => {
           )}
           <CartLink count={cartCount} />
           <Button to="/pricing" size="sm">
-            Buy tickets
+            Buy Tickets
           </Button>
         </div>
 
@@ -267,7 +267,7 @@ const Header = () => {
               Call
             </Button>
             <Button to="/pricing" onClick={closeMenu} className="flex-1">
-              Buy tickets
+              Buy Tickets
             </Button>
           </div>
         </div>
