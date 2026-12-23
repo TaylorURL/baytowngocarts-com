@@ -11,7 +11,7 @@ import RouteMeta from "../../components/shell/RouteMeta.jsx";
 export const metadata = {
   title: "Sign In to Your Speedway 146 Account",
   description:
-    "Sign in to see your Speedway 146 orders, racing wristbands and party bookings, and to pull up a receipt at the gate in Baytown.",
+    "Sign in to see your Speedway 146 orders, race tickets and party bookings, and to pull up a receipt at the gate in Baytown.",
   canonical: "/login",
   robots: "noindex, follow",
   crumbs: [{ name: "Sign In", path: "/login" }],

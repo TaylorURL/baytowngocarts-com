@@ -12,7 +12,7 @@ import RouteMeta from "../../components/shell/RouteMeta.jsx";
 export const metadata = {
   title: "Create a Speedway 146 Account | Baytown",
   description:
-    "Create a Speedway 146 account to book racing online, keep your wristbands together in one place, and pull up a receipt at the gate.",
+    "Create a Speedway 146 account to book racing online, keep your race tickets together in one place, and pull up a receipt at the gate.",
   canonical: "/signup",
   robots: "noindex, follow",
   crumbs: [{ name: "Create Account", path: "/signup" }],

@@ -1,8 +1,10 @@
 import { BOUNCE_PRICING } from "../../constants/attractions/BounceConstants.js";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
+import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
 import Band from "../ui/Band.jsx";
 import Button from "../ui/Button.jsx";
 import FactList from "../ui/FactList.jsx";
+import Photo from "../ui/Photo.jsx";
 import PriceTable from "../ui/PriceTable.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
 
@@ -23,7 +25,7 @@ const PASS_FACTS = [
 
 const BouncePanel = () => (
   <>
-    <Band labelledBy="bounce" className="py-8 pb-16 lg:py-12 lg:pb-24">
+    <Band labelledBy="bounce" className="py-8 pb-16 lg:py-12 lg:pb-16">
       <div className="page-wrap grid gap-12 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-7">
           <h2 id="bounce" className="sr-only">
@@ -45,15 +47,24 @@ const BouncePanel = () => (
       </div>
     </Band>
 
-    <Band surface="concrete" labelledBy="rentals" className="py-14 lg:py-20">
-      <div className="page-wrap flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+    <Band
+      surface="concrete"
+      labelledBy="rentals"
+      className="lg:grid lg:min-h-[34rem] lg:grid-cols-2"
+    >
+      <div className="photo-fill aspect-[5/4] lg:aspect-auto">
+        <Photo
+          {...PHOTOS.sams}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div className="page-half py-16 lg:self-center lg:py-24">
         <SectionHeading id="rentals" title="Rent a bounce house">
           Off-site rentals include setup. Call for units and pricing.
         </SectionHeading>
-        <Button
-          href={CONTACT_INFO.phoneTel}
-          className="sm:self-start lg:self-auto"
-        >
+        <Button href={CONTACT_INFO.phoneTel} className="mt-8 w-full sm:w-auto">
           Call {CONTACT_INFO.phone}
         </Button>
       </div>
