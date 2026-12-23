@@ -30,6 +30,12 @@ export const PHOTOS = {
     height: 1800,
     alt: "A driver at the wheel of black kart 41 under its red and white wing",
   },
+  starKart: {
+    src: "/images/18.webp",
+    width: 1200,
+    height: 1800,
+    alt: "A driver in a backwards cap steering black kart 41, stars painted on its side",
+  },
   blueKart: {
     src: "/images/21.webp",
     width: 1600,
