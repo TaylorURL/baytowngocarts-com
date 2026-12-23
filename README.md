@@ -1,0 +1,11 @@
+# Speedway 146
+
+This is the website for Speedway 146, an outdoor go-kart track in Baytown, Texas. Visitors use it to see prices and hours and buy race tickets online, and staff use it to follow orders and revenue.
+
+[![React](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTaylorURL%2Fbaytowngocarts-com%2Fmain%2Fpackage-lock.json&query=%24.packages%5B%27node_modules%2Freact%27%5D.version&label=React&logo=react&logoColor=white&color=087EA4)](https://react.dev)
+[![Vite](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTaylorURL%2Fbaytowngocarts-com%2Fmain%2Fpackage-lock.json&query=%24.packages%5B%27node_modules%2Fvite%27%5D.version&label=Vite&logo=vite&logoColor=white&color=646CFF)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTaylorURL%2Fbaytowngocarts-com%2Fmain%2Fpackage-lock.json&query=%24.packages%5B%27node_modules%2Ftailwindcss%27%5D.version&label=Tailwind%20CSS&logo=tailwindcss&logoColor=white&color=0E7490)](https://tailwindcss.com)
+[![React Router](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTaylorURL%2Fbaytowngocarts-com%2Fmain%2Fpackage-lock.json&query=%24.packages%5B%27node_modules%2Freact-router-dom%27%5D.version&label=React%20Router&logo=reactrouter&logoColor=white&color=CA4245)](https://reactrouter.com)
+[![Supabase](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTaylorURL%2Fbaytowngocarts-com%2Fmain%2Fpackage-lock.json&query=%24.packages%5B%27node_modules%2F%40supabase%2Fsupabase-js%27%5D.version&label=Supabase&logo=supabase&logoColor=white&color=2F855A)](https://supabase.com)
+[![Stripe](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FTaylorURL%2Fbaytowngocarts-com%2Fmain%2Fsupabase%2Ffunctions%2Fcreate-checkout%2Findex.ts&search=stripe%40%28%5B%5Cd.%5D%2B%29&replace=%241&label=Stripe&logo=stripe&logoColor=white&color=635BFF)](https://stripe.com)
+[![Node.js](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTaylorURL%2Fbaytowngocarts-com%2Fmain%2Fpackage.json&query=%24.engines.node&label=Node.js&logo=nodedotjs&logoColor=white&color=417E38)](https://nodejs.org)
