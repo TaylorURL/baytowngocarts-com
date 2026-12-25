@@ -1,8 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useCart, useCartHydrated } from "../../hooks/carts/useCart";
 import { useAuth } from "../../hooks/auth/useAuth";
-import { supabaseClient } from "../../services/supabase/SupabaseService";
+import {
+  createCheckoutSession,
+  lookUpPromo,
+} from "../../services/checkout/CheckoutService.js";
+import {
+  calculateFees,
+  discountName,
+} from "../../utils/pricing/OrderFeeUtility.js";
 import { parsePriceString } from "../../utils/pricing/PricingUtility.js";
 import { formatDollars } from "../../utils/format/FormatUtility.js";
 import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
@@ -13,6 +20,8 @@ import QuantityStepper from "../../components/pricing/QuantityStepper.jsx";
 import Band from "../../components/ui/Band.jsx";
 import Button from "../../components/ui/Button.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import OrderSummary from "./parts/OrderSummary.jsx";
+import PromoCodeField from "./parts/PromoCodeField.jsx";
 
 export const metadata = {
   title: "Your Cart | Speedway 146 Go-Karts Baytown",
@@ -23,95 +32,8 @@ export const metadata = {
   crumbs: [{ name: "Cart", path: "/cart" }],
 };
 
-const TRANSACTION_FEE_PERCENT = 0.04;
-const PLATFORM_FEE_PERCENT = 0.01;
-const COMBINED_FEE_PERCENT = TRANSACTION_FEE_PERCENT + PLATFORM_FEE_PERCENT;
-const FIXED_FEE = 0.3;
-const TEXAS_SALES_TAX_PERCENT = 0.0825;
-const GROUP_DISCOUNT_THRESHOLD = 15;
-const GROUP_DISCOUNT_PERCENT = 0.1;
 const PENDING_PURCHASE_KEY = "pendingPurchase";
-const GROUP_DISCOUNT_DISPLAY = `${GROUP_DISCOUNT_PERCENT * 100}%`;
-const SALES_TAX_DISPLAY = `${TEXAS_SALES_TAX_PERCENT * 100}%`;
 
-/* Mirrors create-checkout: a promo code and the group discount don't stack; the larger comes off before tax and fees. */
-function calculateFees(rawSubtotal, totalPeople, promoPercent = 0) {
-  const qualifiesForGroupDiscount = totalPeople >= GROUP_DISCOUNT_THRESHOLD;
-  const groupPercent = qualifiesForGroupDiscount ? GROUP_DISCOUNT_PERCENT : 0;
-  const usePromo = promoPercent > groupPercent;
-  const discountPercent = Math.max(groupPercent, promoPercent);
-  const discount = rawSubtotal * discountPercent;
-  const subtotal = rawSubtotal - discount;
-  const salesTax = subtotal * TEXAS_SALES_TAX_PERCENT;
-  const serviceFee = subtotal * COMBINED_FEE_PERCENT + FIXED_FEE;
-  const total = subtotal + salesTax + serviceFee;
-  return {
-    rawSubtotal,
-    discount,
-    discountPercent,
-    usePromo,
-    qualifiesForGroupDiscount,
-    subtotal,
-    salesTax,
-    serviceFee,
-    total,
-  };
-}
-
-/* Checks the buyer's code for display only; create-checkout checks it again. A sign-up code
-   mailed before the account existed is claimed by the first account with that address. */
-async function lookUpPromo(code) {
-  const client = await supabaseClient();
-  const { data: own, error } = await client
-    .from("promo_codes")
-    .select("percent_off, expires_at, redeemed_at")
-    .eq("code", code)
-    .maybeSingle();
-  if (error) return { status: "error", message: "Couldn't check that code." };
-  let data = own;
-  if (!data) {
-    const claimed = await client.rpc("claim_offer_code", { p_code: code });
-    if (claimed.error) {
-      return { status: "error", message: "Couldn't check that code." };
-    }
-    data = claimed.data?.[0] ?? null;
-  }
-  if (!data) {
-    return {
-      status: "invalid",
-      message:
-        "That code isn't valid on this account. A code only works on an account with the email it was sent to.",
-    };
-  }
-  if (data.redeemed_at) {
-    return { status: "invalid", message: "That code has already been used." };
-  }
-  if (new Date(data.expires_at).getTime() <= Date.now()) {
-    return { status: "invalid", message: "That code has expired." };
-  }
-  return { status: "valid", percentOff: data.percent_off };
-}
-/* The buyer's identity comes from the session token, never from the body. */
-async function createCheckoutSession(checkoutItems, promoCode) {
-  const { data, error } = await (
-    await supabaseClient()
-  ).functions.invoke("create-checkout", {
-    body: {
-      items: checkoutItems,
-      successUrl: `${window.location.origin}/success`,
-      cancelUrl: `${window.location.origin}/cart`,
-      ...(promoCode ? { promoCode } : {}),
-    },
-  });
-  if (error) {
-    const refused = await error.context?.json?.().catch(() => null);
-    throw new Error(refused?.error || "Please try again.");
-  }
-  if (!data?.url) {
-    throw new Error("No checkout URL returned");
-  }
-  return data.url;
-}
 function CartItemRow({ item, onUpdateQuantity, onRemove }) {
   const { product, quantity } = item;
   const unitPrice = parsePriceString(product.price);
@@ -184,157 +106,6 @@ const EmptyCart = ({ promoCode }) => (
   </div>
 );
 
-function PromoCodeField({ promoCode, promo, onApply, onRemove }) {
-  const [draft, setDraft] = useState("");
-  /* A code that was just entered and isn't coming off is read out once. OrderStatus reads out one that is. */
-  const [refusal, setRefusal] = useState("");
-  const isAwaited = useRef(false);
-  const submit = (e) => {
-    e.preventDefault();
-    if (draft.trim()) {
-      isAwaited.current = true;
-      setRefusal("");
-      onApply(draft);
-    }
-    setDraft("");
-  };
-  useEffect(() => {
-    if (!isAwaited.current || !promo.message || promo.status === "checking")
-      return;
-    isAwaited.current = false;
-    if (promo.status !== "valid") setRefusal(promo.message);
-  }, [promo.status, promo.message]);
-  const announcement = (
-    <p role="alert" className="sr-only">
-      {refusal}
-    </p>
-  );
-  if (promoCode) {
-    const tone =
-      promo.status === "valid"
-        ? "text-green-700"
-        : promo.status === "checking"
-          ? "text-[var(--fg-muted)]"
-          : "text-race-700";
-    return (
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="font-semibold">Code {promoCode}</p>
-          {promo.message && <p className={tone}>{promo.message}</p>}
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            setRefusal("");
-            onRemove();
-          }}
-          className="-mt-2 min-h-11 pl-3 font-semibold underline underline-offset-4"
-        >
-          Remove
-        </button>
-        {announcement}
-      </div>
-    );
-  }
-  return (
-    <form onSubmit={submit} className="flex flex-wrap gap-x-2 gap-y-1.5">
-      <label htmlFor="promo-code" className="w-full font-semibold">
-        Promo code
-      </label>
-      <input
-        id="promo-code"
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-        autoComplete="off"
-        className="min-w-0 flex-1 rounded-md border-2 px-3 uppercase"
-      />
-      <Button type="submit" variant="secondary" size="sm">
-        Apply
-      </Button>
-      {announcement}
-    </form>
-  );
-}
-
-const discountName = (fees, promoCode) =>
-  fees.usePromo
-    ? `Promo ${promoCode} (${Math.round(fees.discountPercent * 100)}%)`
-    : `Group Discount (${GROUP_DISCOUNT_DISPLAY})`;
-
-const SummaryRow = ({ label, value, className = "" }) => (
-  <div className={`flex items-baseline justify-between gap-4 ${className}`}>
-    <dt>{label}</dt>
-    <dd className="font-semibold tabular-nums">{value}</dd>
-  </div>
-);
-
-function OrderSummary({
-  fees,
-  totalItems,
-  isProcessing,
-  onCheckout,
-  promoField,
-  promoCode,
-}) {
-  const remainingForDiscount = GROUP_DISCOUNT_THRESHOLD - totalItems;
-  return (
-    <section
-      data-theme="light"
-      aria-labelledby="order-total"
-      className="rounded-md p-6 sm:p-8 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]"
-    >
-      <h2 id="order-total" className="text-block">
-        Order total
-      </h2>
-      <dl className="mt-6 space-y-3">
-        <SummaryRow label="Total items:" value={totalItems} />
-        <SummaryRow label="Subtotal:" value={formatDollars(fees.rawSubtotal)} />
-        {fees.discount > 0 && (
-          <SummaryRow
-            label={`${discountName(fees, promoCode)}:`}
-            value={`-${formatDollars(fees.discount)}`}
-            className="text-green-700"
-          />
-        )}
-        <SummaryRow
-          label={`Sales tax (${SALES_TAX_DISPLAY}):`}
-          value={formatDollars(fees.salesTax)}
-        />
-        <SummaryRow
-          label="Transaction fee:"
-          value={formatDollars(fees.serviceFee)}
-        />
-      </dl>
-      {remainingForDiscount > 0 && (
-        <p className="mt-4 text-[var(--fg-muted)]">
-          {GROUP_DISCOUNT_THRESHOLD} or more items in one order:{" "}
-          {GROUP_DISCOUNT_DISPLAY} off. Add {remainingForDiscount} more to get
-          it.
-        </p>
-      )}
-      <div className="mt-6 border-t border-[var(--border-strong)] pt-5">
-        {promoField}
-      </div>
-      <p className="mt-6 flex items-baseline justify-between gap-4 border-t-2 border-asphalt-950 pt-5 font-display">
-        <span className="text-2xl">Total:</span>{" "}
-        <span className="text-4xl leading-none tabular-nums">
-          {formatDollars(fees.total)}
-        </span>
-      </p>
-      <Button
-        fullWidth
-        onClick={onCheckout}
-        disabled={isProcessing}
-        className="mt-6"
-      >
-        {isProcessing ? "Processing..." : "Proceed to checkout"}
-      </Button>
-      <p className="mt-4 text-center text-[var(--fg-muted)]">
-        Secure payment powered by Stripe
-      </p>
-    </section>
-  );
-}
 export default function CartView() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
