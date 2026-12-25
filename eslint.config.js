@@ -48,6 +48,14 @@ export default [
     },
   },
   {
+    // Sent to the browser as written, so it keeps to syntax an old browser can parse: `catch` needs its name.
+    files: ["src/services/reporting/**/*.js"],
+    rules: {
+      "no-empty": ["error", { allowEmptyCatch: true }],
+      "no-unused-vars": ["error", { caughtErrors: "none" }],
+    },
+  },
+  {
     // Build scripts run in Node, not a browser.
     files: ["scripts/**/*.js"],
     languageOptions: { globals: globals.node },

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { SOFTWARE_RENDERER } from "./src/services/rendering/SoftwareRendererService.js";
@@ -12,6 +13,26 @@ const buildYear = Number(
     year: "numeric",
   }).format(new Date()),
 );
+
+/* Puts the error reporter's modules where index.html names them, without their imports and exports, so they
+   run inline as one script before anything else loads. A module's comments are sent with the page. */
+function headScriptSplicer() {
+  const splice = (path) =>
+    readFileSync(path, "utf8")
+      .replace(/^(?:import [^;]*;\n)*\n*/, "")
+      .replace(/^export /gm, "")
+      .trimEnd();
+  return {
+    name: "head-script-splicer",
+    transformIndexHtml: {
+      order: "pre",
+      handler: (html, { filename }) =>
+        html.replace(/^( *)\/\/ Splice: (\S+)$/gm, (_, indent, path) =>
+          splice(join(dirname(filename), path)).replace(/^(?=.)/gm, indent),
+        ),
+    },
+  };
+}
 
 /* An inline head script that marks machines drawing in software (like PageSpeed's), before first paint,
    so the stylesheet can drop the costly background layers. */
@@ -33,7 +54,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     __BUILD_VERSION__: JSON.stringify(version),
     __BUILD_YEAR__: JSON.stringify(buildYear),
   },
-  plugins: [react(), softwareRendererProbe()],
+  plugins: [react(), headScriptSplicer(), softwareRendererProbe()],
   build: {
     /* Every browser the site sees supports these; an older default ships needless polyfills. */
     target: ["chrome107", "edge107", "firefox104", "safari16"],
