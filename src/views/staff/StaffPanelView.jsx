@@ -1,17 +1,14 @@
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAdmin } from "../../hooks/auth/useAdmin";
 import { supabaseClient } from "../../services/supabase/SupabaseService";
-import {
-  formatCents,
-  formatDollars,
-  formatShortDateTime,
-} from "../../utils/format/FormatUtility.js";
+import { formatDollars } from "../../utils/format/FormatUtility.js";
 import Icon from "../../components/ui/Icon.jsx";
 import PageHero from "../../components/layout/PageHero.jsx";
-import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import StaffNav from "../../components/layout/StaffNav.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
+import OrderCards from "./parts/OrderCards.jsx";
+import OrderTable from "./parts/OrderTable.jsx";
 import {
   midnightOn,
   partsAt,
@@ -102,59 +99,6 @@ function getDateFilterStart(filterKey) {
       return null;
   }
 }
-function OrderDetail({ order, onOpen }) {
-  return (
-    <div className="border-t border-asphalt-200 bg-asphalt-50 p-4 space-y-4">
-      <div className="flex items-center gap-2 text-sm text-asphalt-600">
-        <Icon name="mail" className="h-4 w-4 text-asphalt-600" />
-        <span>{order.customer_email || "N/A"}</span>
-      </div>
-      <div>
-        <h3 className="text-sm font-semibold text-asphalt-600 mb-2">Items</h3>
-        <div className="space-y-2">
-          {order.items?.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex justify-between items-center bg-white rounded-md p-3 border border-asphalt-100"
-            >
-              <div>
-                <p className="font-medium text-asphalt-900 text-sm">
-                  {item.product_name}
-                </p>
-                <p className="text-sm text-asphalt-600 tabular-nums">
-                  {item.quantity} × {formatCents(item.price)}
-                </p>
-              </div>
-              <span className="font-bold text-asphalt-900 text-sm tabular-nums">
-                {formatCents(item.subtotal)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex justify-between items-center bg-white rounded-md p-3 border-2 border-asphalt-200">
-        <div>
-          <p className="font-semibold text-sm text-asphalt-700">Total</p>
-          <p className="text-sm text-asphalt-600 tabular-nums">
-            {order.total_quantity}{" "}
-            {order.total_quantity > 1 ? "people" : "person"}
-          </p>
-        </div>
-        <span className="text-xl font-black text-race-600 tabular-nums">
-          {formatCents(order.total_amount)}
-        </span>
-      </div>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="w-full bg-race-600 hover:bg-race-500 text-chalk font-semibold text-sm py-3 rounded-md transition-colors duration-base ease-snap active:scale-95 flex items-center justify-center gap-2"
-      >
-        <Icon name="eye" className="h-4 w-4" />
-        Full Order
-      </button>
-    </div>
-  );
-}
 export default function StaffPanelView() {
   const navigate = useNavigate();
   const { isStaff, loading: staffLoading } = useAdmin();
@@ -244,6 +188,7 @@ export default function StaffPanelView() {
   );
   const toggleOrder = (orderId) =>
     setExpandedOrder(expandedOrder === orderId ? null : orderId);
+  const openOrder = (orderId) => navigate(`/purchase/${orderId}`);
   if (staffLoading || loading) {
     return (
       <div className="min-h-dvh bg-asphalt-900 flex items-center justify-center">
@@ -378,165 +323,18 @@ export default function StaffPanelView() {
                 </div>
               ) : (
                 <>
-                  <div className="hidden lg:block overflow-x-auto">
-                    <table className="w-full">
-                      <thead>
-                        <tr className="border-b-2 border-asphalt-200">
-                          {[
-                            "Order #",
-                            "Customer",
-                            "Items",
-                            "Qty",
-                            "Amount",
-                            "Date",
-                            "Status",
-                            "Action",
-                          ].map((header) => (
-                            <th
-                              key={header}
-                              scope="col"
-                              className="text-left py-3 px-4 text-sm font-semibold text-asphalt-600"
-                            >
-                              {header}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {displayOrders.map((order) => (
-                          <Fragment key={order.id}>
-                            <tr className="border-b border-asphalt-100 hover:bg-asphalt-50 transition-colors duration-base ease-snap">
-                              <td className="py-4 px-4">
-                                <span className="font-mono text-sm font-semibold text-asphalt-900 tabular-nums">
-                                  {order.order_number}
-                                </span>
-                              </td>
-                              <td className="py-4 px-4">
-                                <span className="text-sm text-asphalt-700">
-                                  {order.customer_email || "N/A"}
-                                </span>
-                              </td>
-                              <td className="py-4 px-4">
-                                <span className="text-sm text-asphalt-700 tabular-nums">
-                                  {order.items?.length || 0}
-                                </span>
-                              </td>
-                              <td className="py-4 px-4">
-                                <span className="text-sm font-semibold text-asphalt-900 tabular-nums">
-                                  {order.total_quantity}
-                                </span>
-                              </td>
-                              <td className="py-4 px-4">
-                                <span className="text-sm font-bold text-green-600 tabular-nums">
-                                  {formatCents(order.total_amount)}
-                                </span>
-                              </td>
-                              <td className="py-4 px-4">
-                                <span className="text-sm text-asphalt-600 tabular-nums">
-                                  {formatShortDateTime(order.created_at)}
-                                </span>
-                              </td>
-                              <td className="py-4 px-4">
-                                <StatusBadge status={order.status} />
-                              </td>
-                              <td className="py-4 px-4">
-                                <div className="flex items-center gap-4">
-                                  <button
-                                    type="button"
-                                    onClick={() => toggleOrder(order.id)}
-                                    aria-expanded={expandedOrder === order.id}
-                                    className="text-asphalt-600 hover:text-asphalt-900 font-semibold text-sm flex items-center gap-1 transition-colors duration-base ease-snap"
-                                  >
-                                    <Icon
-                                      name="chevron-down"
-                                      className={`h-4 w-4 transition-transform duration-base ease-snap ${
-                                        expandedOrder === order.id
-                                          ? "rotate-180"
-                                          : ""
-                                      }`}
-                                      aria-hidden="true"
-                                    />
-                                    Items
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      navigate(`/purchase/${order.id}`)
-                                    }
-                                    className="text-race-600 hover:text-race-700 font-semibold text-sm flex items-center gap-1 transition-colors duration-base ease-snap"
-                                  >
-                                    <Icon
-                                      name="eye"
-                                      className="h-4 w-4"
-                                      aria-hidden="true"
-                                    />
-                                    View
-                                  </button>
-                                </div>
-                              </td>
-                            </tr>
-                            {expandedOrder === order.id && (
-                              <tr className="border-b border-asphalt-100">
-                                <td colSpan={8} className="p-0">
-                                  <OrderDetail
-                                    order={order}
-                                    onOpen={() =>
-                                      navigate(`/purchase/${order.id}`)
-                                    }
-                                  />
-                                </td>
-                              </tr>
-                            )}
-                          </Fragment>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="lg:hidden space-y-3">
-                    {displayOrders.map((order) => (
-                      <div
-                        key={order.id}
-                        className="border border-asphalt-200 rounded-md overflow-hidden"
-                      >
-                        <button
-                          onClick={() => toggleOrder(order.id)}
-                          className="w-full text-left p-4 hover:bg-asphalt-50 transition-colors"
-                        >
-                          <div className="flex items-center justify-between mb-2">
-                            <span className="font-mono text-sm font-bold text-asphalt-900 tabular-nums">
-                              {order.order_number}
-                            </span>
-                            <StatusBadge status={order.status} />
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                              <span className="text-lg font-bold text-green-600 tabular-nums">
-                                {formatCents(order.total_amount)}
-                              </span>
-                              <span className="text-sm text-asphalt-600 tabular-nums">
-                                {order.total_quantity} ppl
-                              </span>
-                            </div>
-                            <Icon
-                              name="chevron-down"
-                              className={`h-5 w-5 text-asphalt-600 transition-transform duration-base ease-snap ${
-                                expandedOrder === order.id ? "rotate-180" : ""
-                              }`}
-                            />
-                          </div>
-                          <p className="text-sm text-asphalt-600 mt-1 tabular-nums">
-                            {formatShortDateTime(order.created_at)}
-                          </p>
-                        </button>
-                        {expandedOrder === order.id && (
-                          <OrderDetail
-                            order={order}
-                            onOpen={() => navigate(`/purchase/${order.id}`)}
-                          />
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                  <OrderTable
+                    orders={displayOrders}
+                    expandedOrder={expandedOrder}
+                    onToggle={toggleOrder}
+                    onOpen={openOrder}
+                  />
+                  <OrderCards
+                    orders={displayOrders}
+                    expandedOrder={expandedOrder}
+                    onToggle={toggleOrder}
+                    onOpen={openOrder}
+                  />
                 </>
               )}
             </div>
