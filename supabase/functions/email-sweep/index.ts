@@ -39,7 +39,7 @@ const db = createClient(SUPABASE_URL, env("SUPABASE_SERVICE_ROLE_KEY"), {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-const { claim, deliver, sendConfirmation } = mailer(db, {
+const { claim, deliver, releaseCutOff, sendConfirmation } = mailer(db, {
   resendKey: RESEND_API_KEY,
   from: env("EMAIL_FROM") || "Speedway 146 <hello@baytowngokarts.com>",
   // Replies go to the domain, and email-inbound forwards them to the track's Gmail.
@@ -185,7 +185,7 @@ async function sendOne(
       kind,
       email,
       unsubscribeOneClick(candidate.unsubscribe_token),
-      `${held.id}-${held.attempts}`,
+      held.key,
     );
     delivered = true;
     const sentAt = new Date().toISOString();
@@ -419,6 +419,7 @@ serve(async (req: Request) => {
     }
 
     const settled = await settleOpen(options.dryRun);
+    const cutOff = options.dryRun ? null : await releaseCutOff();
     const now = new Date();
     const report: Record<string, unknown> = {};
     const budget = { ...PER_SWEEP };
@@ -462,6 +463,7 @@ serve(async (req: Request) => {
     const answer: Record<string, unknown> = {
       dryRun: options.dryRun,
       settled,
+      cutOff,
       report,
       givenUp: dropped,
     };

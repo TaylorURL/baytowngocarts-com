@@ -1,5 +1,7 @@
 import {
+  OFFER_KINDS,
   ORDER_KIND,
+  SIGNUP_KIND,
   renderEmail,
   type MailKind,
 } from "./MailTemplateService.ts";
@@ -11,7 +13,8 @@ import type { PurchaseItem } from "../../utils/orders/OrderUtility.ts";
 // deno-lint-ignore no-explicit-any
 type Db = any;
 
-export type Claim = { id: string; attempts: number };
+// `key` is the Idempotency-Key the send goes out under.
+export type Claim = { id: string; attempts: number; key: string };
 
 export type OrderDue = {
   purchase_id: string;
@@ -33,6 +36,12 @@ export type MailConfig = {
 
 export const MAX_ATTEMPTS = 3;
 
+// No function run lasts this long, so a row still claimed after it belongs to a send that was cut off.
+const CUT_OFF_MS = 10 * 60 * 1000;
+const CUT_OFF = "cut off midway";
+const CUT_OFF_CODE =
+  "cut off midway with a discount code: check whether the mail service sent it before sending it again";
+
 export function mailer(db: Db, config: MailConfig) {
   /* Writes the log row for this send, or retakes one a failed send left. Null if someone else holds it. */
   async function claim(
@@ -51,12 +60,15 @@ export function mailer(db: Db, config: MailConfig) {
       })
       .select("id, attempts")
       .single();
-    if (!inserted.error) return inserted.data;
+    if (!inserted.error) {
+      const { id, attempts } = inserted.data;
+      return { id, attempts, key: `${id}-${attempts}` };
+    }
     if (inserted.error.code !== "23505") throw inserted.error;
 
     const held = await db
       .from("email_log")
-      .select("id, attempts, status")
+      .select("id, attempts, status, error")
       .eq("kind", kind)
       .eq("ref", candidate.ref)
       .single();
@@ -78,7 +90,39 @@ export function mailer(db: Db, config: MailConfig) {
       .select("id, attempts")
       .maybeSingle();
     if (retaken.error) throw retaken.error;
-    return retaken.data ?? null;
+    if (!retaken.data) return null;
+    // A cut-off send may have gone out, so its retry keeps the same key and Resend won't mail it twice.
+    const { id, attempts } = held.data;
+    const turn = held.data.error === CUT_OFF ? attempts : attempts + 1;
+    return { ...retaken.data, key: `${id}-${turn}` };
+  }
+
+  /* Hands back sends that were cut off midway. One with no discount code is retried by a later sweep.
+     One with a code counts as given up, because a retry would mint a second code. */
+  async function releaseCutOff(): Promise<{ retried: number; raised: number }> {
+    const before = new Date(Date.now() - CUT_OFF_MS).toISOString();
+    const coded = `(${[...OFFER_KINDS, SIGNUP_KIND].join(",")})`;
+    const raised = await db
+      .from("email_log")
+      .update({
+        status: "failed",
+        attempts: MAX_ATTEMPTS,
+        error: CUT_OFF_CODE,
+      })
+      .eq("status", "claimed")
+      .lt("updated_at", before)
+      .filter("kind", "in", coded)
+      .select("id");
+    if (raised.error) throw raised.error;
+    const retried = await db
+      .from("email_log")
+      .update({ status: "failed", error: CUT_OFF })
+      .eq("status", "claimed")
+      .lt("updated_at", before)
+      .not("kind", "in", coded)
+      .select("id");
+    if (retried.error) throw retried.error;
+    return { retried: retried.data.length, raised: raised.data.length };
   }
 
   /* Hands one message to Resend and returns its id. Confirmations get no one-click unsubscribe:
@@ -146,13 +190,7 @@ export function mailer(db: Db, config: MailConfig) {
           placedAt: new Date(order.placed_at),
         },
       });
-      const providerId = await deliver(
-        to,
-        ORDER_KIND,
-        email,
-        null,
-        `${held.id}-${held.attempts}`,
-      );
+      const providerId = await deliver(to, ORDER_KIND, email, null, held.key);
       const stamped = await db
         .from("email_log")
         .update({
@@ -194,5 +232,5 @@ export function mailer(db: Db, config: MailConfig) {
     return order ? await sendConfirmation(order, null) : "done";
   }
 
-  return { claim, deliver, sendConfirmation, confirmPurchase };
+  return { claim, deliver, releaseCutOff, sendConfirmation, confirmPurchase };
 }
