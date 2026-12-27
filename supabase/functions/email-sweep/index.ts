@@ -143,6 +143,22 @@ async function mintOffer(
   throw new Error("could not mint a unique promo code");
 }
 
+const WRITE_TRIES = 3;
+
+/* Runs one database write, trying again after a short pause when it errors. */
+async function withRetries(
+  write: () => PromiseLike<{ error: unknown }>,
+): Promise<void> {
+  let lastError: unknown = null;
+  for (let tries = 0; tries < WRITE_TRIES; tries += 1) {
+    if (tries > 0) await pause(500 * tries);
+    const { error } = await write();
+    if (!error) return;
+    lastError = error;
+  }
+  throw lastError;
+}
+
 async function sendOne(
   kind: Kind,
   candidate: Candidate,
@@ -154,6 +170,7 @@ async function sendOne(
   if (!held) return "held";
 
   let offer: (Offer & { id: string }) | null = null;
+  let delivered = false;
   try {
     if (OFFER_KINDS.includes(kind))
       offer = await mintOffer(kind, candidate.user_id);
@@ -170,29 +187,42 @@ async function sendOne(
       unsubscribeOneClick(candidate.unsubscribe_token),
       `${held.id}-${held.attempts}`,
     );
+    delivered = true;
     const sentAt = new Date().toISOString();
-    const stamped = await db
-      .from("email_log")
-      .update({
-        status: "sent",
-        sent_at: sentAt,
-        provider_id: providerId,
-        promo_code_id: offer?.id ?? null,
-      })
-      .eq("id", held.id);
-    if (stamped.error) throw stamped.error;
+    await withRetries(() =>
+      db
+        .from("email_log")
+        .update({
+          status: "sent",
+          sent_at: sentAt,
+          provider_id: providerId,
+          promo_code_id: offer?.id ?? null,
+        })
+        .eq("id", held.id),
+    );
     if (candidate.attempt_id) {
       const column =
         kind === "checkout_reminder" ? "reminder_sent_at" : "offer_sent_at";
-      const marked = await db
-        .from("checkout_attempts")
-        .update({ [column]: sentAt })
-        .eq("id", candidate.attempt_id);
-      if (marked.error) throw marked.error;
+      await withRetries(() =>
+        db
+          .from("checkout_attempts")
+          .update({ [column]: sentAt })
+          .eq("id", candidate.attempt_id),
+      );
     }
     return "sent";
   } catch (cause) {
     const message = cause instanceof Error ? cause.message : String(cause);
+    // Once mailed, the code must keep working and the row must not be retried, so a log failure is only reported.
+    if (delivered) {
+      console.error(
+        "email-sweep: %s %s went out but was not stamped: %s",
+        kind,
+        candidate.ref,
+        message,
+      );
+      return "sent";
+    }
     console.error(
       "email-sweep: %s %s failed: %s",
       kind,
