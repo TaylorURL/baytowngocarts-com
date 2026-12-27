@@ -17,6 +17,7 @@ The edge functions live in `supabase/functions/<name>/index.ts`, with shared cod
 
 - `pg_cron` posts to `email-sweep` on two clocks. Every 30 seconds: settle open checkouts with Stripe and confirm new orders. Every 15 minutes: the same, plus any cart reminders, cart offers and come-back emails that are due.
 - Each send writes `email_log` first, and its unique `(kind, ref)` stops the next sweep from sending it twice. Failed sends are retried by later sweeps, three times at most.
+- A send still claimed after ten minutes was cut off midway. The sweep hands a receipt or reminder back for another try under the same `Idempotency-Key`, so Resend doesn't mail it twice. An email with a discount code counts as given up instead, because a retry would mint a second code. The sweep's answer counts both under `cutOff`.
 - Every order gets one confirmation, usually from `checkout-complete`. The sweep confirms any order from the last day that has none, at any hour and even if the buyer unsubscribed, because it is a receipt, not marketing.
 - Confirmations stay off until the function's `ORDER_CONFIRMATIONS` secret is `on`. A test that names an account and an inbox (`onlyUserId` with `deliverTo`) runs either way, and so does `orderId`, which confirms one order at any age. `dryRun` reports what a sweep would save and send, and writes nothing.
 - Templates are in `_shared/services/emails/MailTemplateService.ts`, sending in `_shared/services/emails/MailService.ts`, order rows in `_shared/utils/orders/OrderUtility.ts`.
