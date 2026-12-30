@@ -1,6 +1,6 @@
 # Checkout and email
 
-The edge functions live in `supabase/functions/<name>/index.ts`, with shared code in `supabase/functions/_shared/`. A merge does not deploy them; they go out with `supabase functions deploy`. Their folder names are URLs that pg_cron, Stripe, Resend and sent mail already call, so never rename them.
+The edge functions live in `supabase/functions/<name>/index.ts`, with shared code in `supabase/functions/_shared/`. A merge to `main` deploys each one that changed, and `supabase/config.toml` holds its `verify_jwt`. Their folder names are URLs that pg_cron, Stripe, Resend and sent mail already call, so never rename them.
 
 ## Prices and orders
 
