@@ -53,5 +53,5 @@ export async function createCheckoutSession(checkoutItems, promoCode) {
   if (!data?.url) {
     throw new Error("No checkout URL returned");
   }
-  return data.url;
+  return { url: data.url, sessionId: data.sessionId };
 }

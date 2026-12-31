@@ -27,9 +27,8 @@ const describe = (order, touched, discountBefore) => {
   return [...changes, ...rest].filter(Boolean).join(" ");
 };
 
-/* Reads each change to an order out once. `order` is { lines: [{ name, quantity }], itemCount, total,
-   discount, typedName }, worded as on screen, or null while it is still loading. The first order is the
-   page as it loaded, so it stays silent. */
+/* Reads each change to an order out once; the first is the page as it loaded, so it stays silent. `order` is
+   { lines: [{ name, quantity }], itemCount, total, discount, typedName } as worded on screen, or null while loading. */
 const OrderStatus = ({ order }) => {
   const memory = useRef(null);
   const [message, setMessage] = useState("");

@@ -32,8 +32,7 @@ const HOLIDAY = {
 };
 
 /* Where an instant falls in the standing week, on the track's clock. Around a holiday, or when
-   the next opening lands on one, it gives the standing days and no time.
-   @returns {{today: string|null, isOpen: boolean, text: string}} */
+   the next opening lands on one, it gives the standing days and no time. */
 export const openingAt = (now) => {
   const { year, month, day, hour, minute } = partsAt(now);
   const date = { year, month, day };

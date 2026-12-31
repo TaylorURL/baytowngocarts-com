@@ -4,6 +4,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@13.10.0?target=deno";
 // @ts-ignore
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { orderNumber } from "../_shared/utils/orders/OrderUtility.ts";
 
 // Server-to-server, so no CORS origin; Allow-Headers stays so Stripe's signature header gets through.
 const corsHeaders = {
@@ -79,11 +80,8 @@ serve(async (req) => {
         }
       }
 
-      const orderNumber = `SPW146-${new Date().getFullYear()}-${Date.now().toString().slice(-6)}`;
-
       const purchaseData = {
         user_id: session.metadata?.user_id,
-        order_number: orderNumber,
         items: items,
         total_amount: session.amount_total,
         total_quantity: items.reduce((sum, item) => sum + item.quantity, 0),
@@ -93,13 +91,20 @@ serve(async (req) => {
           session.customer_email || session.customer_details?.email,
       };
 
-      const { error } = await supabaseClient
-        .from("purchases")
-        .insert(purchaseData)
-        .select();
+      const insertPurchase = () =>
+        supabaseClient
+          .from("purchases")
+          .insert({ ...purchaseData, order_number: orderNumber(new Date()) });
+      // deno-lint-ignore no-explicit-any
+      const numberTaken = (cause: any) =>
+        cause?.code === "23505" &&
+        String(cause.message).includes("order_number");
 
-      // 23505 means the success page saved this order first. That's not a failure, and a 500 would make Stripe retry forever.
-      if (error && error.code !== "23505") {
+      let { error } = await insertPurchase();
+      if (numberTaken(error)) ({ error } = await insertPurchase());
+
+      // Any other 23505 means the success page saved this order first, which is not a failure.
+      if (error && (error.code !== "23505" || numberTaken(error))) {
         console.error("Error saving purchase:", error);
         return new Response(
           JSON.stringify({

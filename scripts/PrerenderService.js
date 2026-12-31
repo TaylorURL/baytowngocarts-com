@@ -55,9 +55,6 @@ const rawText = (markup) =>
       close,
   );
 
-/* Starts the bundle one frame after first paint: a deferred module script can run
-   before a slow phone paints, holding the finished page blank. */
-
 /* Recovers a failed entry import with one reload per boot. Retrying the import can't work:
    the failure is cached per URL. The mark lives in sessionStorage and in history state, for when storage is blocked. */
 const bootScript = (src) =>
@@ -126,6 +123,8 @@ function offerRetry(html) {
   return html.replace("</body>", () => `  ${notice}\n  </body>`);
 }
 
+/* Starts the bundle one frame after first paint: a deferred module script can run
+   before a slow phone paints, holding the finished page blank. */
 function paintFirst(html) {
   const entry = html.match(
     /^[ \t]*<script type="module" crossorigin src="([^"]+)"><\/script>\n/m,

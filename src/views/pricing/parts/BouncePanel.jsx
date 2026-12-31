@@ -1,12 +1,12 @@
-import { BOUNCE_PRICING } from "../../constants/attractions/BounceConstants.js";
-import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
-import Band from "../ui/Band.jsx";
-import Button from "../ui/Button.jsx";
-import FactList from "../ui/FactList.jsx";
-import Photo from "../ui/Photo.jsx";
-import PriceTable from "../ui/PriceTable.jsx";
-import SectionHeading from "../ui/SectionHeading.jsx";
+import { BOUNCE_PRICING } from "../../../constants/attractions/BounceConstants.js";
+import { CONTACT_INFO } from "../../../constants/businesses/BusinessConstants.js";
+import { PHOTOS } from "../../../constants/galleries/PhotoConstants.js";
+import Band from "../../../components/ui/Band.jsx";
+import Button from "../../../components/ui/Button.jsx";
+import FactList from "../../../components/ui/FactList.jsx";
+import Photo from "../../../components/ui/Photo.jsx";
+import PriceTable from "../../../components/ui/PriceTable.jsx";
+import SectionHeading from "../../../components/ui/SectionHeading.jsx";
 
 const PASS_ROWS = BOUNCE_PRICING.map(({ title, description, price }) => ({
   key: title,

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useToast } from "../../hooks/toasts/useToast.js";
@@ -11,12 +11,12 @@ import { parsePriceString } from "../../utils/pricing/PricingUtility.js";
 import { useCart } from "../../hooks/carts/useCart";
 import useHydrated from "../../hooks/rendering/useHydrated.js";
 import PageHero from "../../components/layout/PageHero.jsx";
-import BouncePanel from "../../components/pricing/BouncePanel.jsx";
-import PartyPanel from "../../components/pricing/PartyPanel.jsx";
+import BouncePanel from "./parts/BouncePanel.jsx";
+import PartyPanel from "./parts/PartyPanel.jsx";
 import QuantityStepper from "../../components/pricing/QuantityStepper.jsx";
-import SelectionBar from "../../components/pricing/SelectionBar.jsx";
-import TabButton from "../../components/pricing/TabButton.jsx";
-import TicketsPanel from "../../components/pricing/TicketsPanel.jsx";
+import SelectionBar from "./parts/SelectionBar.jsx";
+import TabButton from "./parts/TabButton.jsx";
+import TicketsPanel from "./parts/TicketsPanel.jsx";
 import Wing from "../../components/ui/Wing.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import { productSchema } from "../../utils/seo/SchemaUtility.js";
@@ -152,6 +152,9 @@ const PricingView = () => {
     0,
   );
 
+  /* Held while a selection moves to the cart, so a second tap doesn't add it again. */
+  const moving = useRef(false);
+
   const addSelectedToCart = () => {
     addItems(
       allProducts.map((product) => ({
@@ -168,6 +171,8 @@ const PricingView = () => {
       : new Promise((resolve) => setTimeout(resolve, 0));
 
   const handleAddAllToCart = async () => {
+    if (moving.current) return;
+    moving.current = true;
     notify("Added to cart");
     await paintFirst();
     /* Drawn before focus moves, so the link is read out with its new count. */
@@ -176,10 +181,13 @@ const PricingView = () => {
       setQuantities({});
       setSelectionRound((round) => round + 1);
     });
+    moving.current = false;
     focusCartLink();
   };
 
   const handleGoToCart = async () => {
+    if (moving.current) return;
+    moving.current = true;
     await paintFirst();
     addSelectedToCart();
     navigate("/cart");

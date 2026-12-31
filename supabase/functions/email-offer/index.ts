@@ -4,11 +4,13 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
   SIGNUP_KIND,
-  newPromoCode,
   renderEmail,
-  type Offer,
-} from "../_shared/services/emails/MailTemplateService.ts";
-import { mailer } from "../_shared/services/emails/MailService.ts";
+} from "../_shared/utils/emails/MailTemplateUtility.ts";
+import {
+  promoCodes,
+  type MintedOffer,
+} from "../_shared/services/checkout/PromoCodeService.ts";
+import { MailRefused, mailer } from "../_shared/services/emails/MailService.ts";
 
 /* Mails a one-time 10% code (mailing proves the address). One code per inbox ever, claimed in email_log first;
    sign-ups are rate-limited per network and site-wide. `dryRun` renders the email and touches nothing. */
@@ -23,6 +25,8 @@ const RESEND_API_KEY = env("RESEND_API_KEY");
 const db = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
+
+const { mintOffer, keptOffer } = promoCodes(db);
 
 const { claim, deliver } = mailer(db, {
   resendKey: RESEND_API_KEY,
@@ -172,34 +176,6 @@ const unsubscribePage = (token: string) =>
 const unsubscribeOneClick = (token: string) =>
   `${SUPABASE_URL}/functions/v1/email-unsubscribe?token=${encodeURIComponent(token)}`;
 
-/* A single-use code for the account, or for the address when there is no account yet. */
-async function mintOffer(
-  email: string,
-  userId: string | null,
-): Promise<Offer & { id: string }> {
-  const expiresAt = new Date(Date.now() + OFFER_LIFETIME_MS);
-  // A clash on the unique code is a one-in-a-billion draw; one more try covers it.
-  for (let tries = 0; tries < 2; tries += 1) {
-    const code = newPromoCode();
-    const { data, error } = await db
-      .from("promo_codes")
-      .insert({
-        code,
-        user_id: userId,
-        email,
-        percent_off: OFFER_PERCENT,
-        reason: SIGNUP_KIND,
-        expires_at: expiresAt.toISOString(),
-      })
-      .select("id")
-      .single();
-    if (!error)
-      return { id: data.id, code, percentOff: OFFER_PERCENT, expiresAt };
-    if (error.code !== "23505") throw error;
-  }
-  throw new Error("could not mint a unique promo code");
-}
-
 serve(async (req: Request) => {
   const cors = corsFor(req);
   const json = (body: unknown, status = 200) =>
@@ -311,21 +287,39 @@ serve(async (req: Request) => {
     const held = await claim(SIGNUP_KIND, { user_id: userId, ref: key }, email);
     if (!held) return json({ status: "already" });
 
-    let offer: (Offer & { id: string }) | null = null;
+    let minted: MintedOffer | null = null;
+    let posted = false;
     let delivered = false;
     try {
-      offer = await mintOffer(email, userId);
+      let offer = held.offerId ? await keptOffer(held.offerId) : null;
+      if (!offer) {
+        offer = minted = await mintOffer(
+          {
+            user_id: userId,
+            email,
+            percent_off: OFFER_PERCENT,
+            reason: SIGNUP_KIND,
+          },
+          OFFER_LIFETIME_MS,
+        );
+        const noted = await db
+          .from("email_log")
+          .update({ promo_code_id: offer.id })
+          .eq("id", held.id);
+        if (noted.error) throw noted.error;
+      }
       const message = renderEmail({
         kind: SIGNUP_KIND,
         offer,
         unsubscribeUrl: unsubscribePage(subscriber.token),
       });
+      posted = true;
       const providerId = await deliver(
         email,
         SIGNUP_KIND,
         message,
         unsubscribeOneClick(subscriber.token),
-        `${held.id}-${held.attempts}`,
+        held.key,
       );
       delivered = true;
       const stamped = await db
@@ -351,8 +345,10 @@ serve(async (req: Request) => {
         return json({ status: "sent" });
       }
       console.error("email-offer: send %s failed: %s", held.id, message);
-      // A code nobody received is withdrawn, so the retry mints a fresh one.
-      if (offer) await db.from("promo_codes").delete().eq("id", offer.id);
+      // A code nobody received is withdrawn. One that may have been mailed stays on the row for the next try.
+      if (minted && (!posted || cause instanceof MailRefused)) {
+        await db.from("promo_codes").delete().eq("id", minted.id);
+      }
       await db
         .from("email_log")
         .update({ status: "failed", error: message.slice(0, 1000) })

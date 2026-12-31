@@ -1,9 +1,8 @@
 import weightsHref from "../../styles/barlow-weights.css?url";
 import { whenSettled } from "../../utils/timing/IdleUtility.js";
 
-/* Loads the Barlow weights the first screen doesn't use after the page has shown, so they don't take
-   bandwidth from the hero. Attached as a marked link, not imported, so the stylesheet recovery in index.html asks for it
-   again on its spread clock without ever reloading the page or showing the notice over it. */
+/* Loads the Barlow weights the first screen doesn't use once the page has shown, to leave bandwidth for the hero.
+   The link is marked optional, so the stylesheet recovery in index.html never reloads the page over it. */
 export function startFontWeights() {
   whenSettled(() => {
     try {

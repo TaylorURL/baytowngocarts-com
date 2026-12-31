@@ -7,6 +7,10 @@ import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
 import AuthShell from "../../components/layout/AuthShell.jsx";
 import { useAuth } from "../../hooks/auth/useAuth";
 import { supabaseClient } from "../../services/supabase/SupabaseService";
+import {
+  readPending,
+  takePending,
+} from "../../services/checkout/PendingPurchaseService.js";
 import { useCart } from "../../hooks/carts/useCart";
 import { priceStringToCents } from "../../utils/pricing/PricingUtility.js";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
@@ -67,13 +71,19 @@ const SuccessView = () => {
   const [loading, setLoading] = useState(true);
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
-  const { clearCart } = useCart();
+  const { takeOut } = useCart();
   const serverCall = useRef(null);
   const purchaseAttempted = useRef(false);
 
   /* The server saves and confirms the order; only if that fails does the page write it from the cart.
      stripe_session_id is unique, so the order is recorded once whoever writes first. */
   useEffect(() => {
+    /* Only what this checkout bought leaves the cart, and only once, so a reload can't empty a newer one. */
+    const emptyCart = (sessionId) => {
+      const bought = takePending(sessionId);
+      if (bought) takeOut(bought.items, bought.promoCode);
+    };
+
     const createPurchase = async () => {
       const sessionId = searchParams.get("session_id");
       if (!sessionId) {
@@ -82,8 +92,7 @@ const SuccessView = () => {
       }
       if (!serverCall.current) serverCall.current = completeOnServer(sessionId);
       if (await serverCall.current) {
-        localStorage.removeItem("pendingPurchase");
-        clearCart();
+        emptyCart(sessionId);
         setLoading(false);
         return;
       }
@@ -104,19 +113,17 @@ const SuccessView = () => {
           .limit(1);
 
         if (existingPurchase && existingPurchase.length > 0) {
-          localStorage.removeItem("pendingPurchase");
-          clearCart();
+          emptyCart(sessionId);
           setLoading(false);
           return;
         }
 
-        const pendingPurchaseStr = localStorage.getItem("pendingPurchase");
-        if (!pendingPurchaseStr) {
+        const pendingPurchase = readPending(sessionId);
+        if (!pendingPurchase) {
           setLoading(false);
           return;
         }
 
-        const pendingPurchase = JSON.parse(pendingPurchaseStr);
         const orderNumber = `SPW146-${new Date().getFullYear()}-${Date.now().toString().slice(-6)}`;
 
         const purchaseData = {
@@ -147,8 +154,7 @@ const SuccessView = () => {
           console.error("Error creating purchase:", error);
         }
 
-        localStorage.removeItem("pendingPurchase");
-        clearCart();
+        emptyCart(sessionId);
       } catch (error) {
         console.error("Error in createPurchase:", error);
       }

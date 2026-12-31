@@ -1,9 +1,9 @@
-import HeroSection from "../../components/sections/HeroSection.jsx";
-import RacingSection from "../../components/sections/RacingSection.jsx";
-import PricesSection from "../../components/sections/PricesSection.jsx";
-import GallerySection from "../../components/sections/GallerySection.jsx";
-import PartySection from "../../components/sections/PartySection.jsx";
-import TestimonialSection from "../../components/sections/TestimonialSection.jsx";
+import HeroSection from "./parts/HeroSection.jsx";
+import RacingSection from "./parts/RacingSection.jsx";
+import PricesSection from "./parts/PricesSection.jsx";
+import GallerySection from "./parts/GallerySection.jsx";
+import PartySection from "./parts/PartySection.jsx";
+import TestimonialSection from "./parts/TestimonialSection.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import { FULL_HERO_SIZES } from "../../utils/images/ImageUtility.js";
 

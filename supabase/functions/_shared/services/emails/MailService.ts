@@ -4,7 +4,7 @@ import {
   SIGNUP_KIND,
   renderEmail,
   type MailKind,
-} from "./MailTemplateService.ts";
+} from "../../utils/emails/MailTemplateUtility.ts";
 import type { PurchaseItem } from "../../utils/orders/OrderUtility.ts";
 
 /* Sends through Resend with email_log as the ledger. The log row is written first, and its unique
@@ -13,8 +13,14 @@ import type { PurchaseItem } from "../../utils/orders/OrderUtility.ts";
 // deno-lint-ignore no-explicit-any
 type Db = any;
 
-// `key` is the Idempotency-Key the send goes out under.
-export type Claim = { id: string; attempts: number; key: string };
+// `key` is the Idempotency-Key, the same on every try of one row, so Resend mails it once.
+// `offerId` is the code an earlier try may have mailed.
+export type Claim = {
+  id: string;
+  attempts: number;
+  key: string;
+  offerId: string | null;
+};
 
 export type OrderDue = {
   purchase_id: string;
@@ -36,10 +42,13 @@ export type MailConfig = {
 
 export const MAX_ATTEMPTS = 3;
 
+/* Resend refused the message, so it is certain this try sent nothing. */
+export class MailRefused extends Error {}
+
 // No function run lasts this long, so a row still claimed after it belongs to a send that was cut off.
 const CUT_OFF_MS = 10 * 60 * 1000;
 const CUT_OFF = "cut off midway";
-const CUT_OFF_CODE =
+export const CUT_OFF_CODE =
   "cut off midway with a discount code: check whether the mail service sent it before sending it again";
 
 export function mailer(db: Db, config: MailConfig) {
@@ -62,13 +71,13 @@ export function mailer(db: Db, config: MailConfig) {
       .single();
     if (!inserted.error) {
       const { id, attempts } = inserted.data;
-      return { id, attempts, key: `${id}-${attempts}` };
+      return { id, attempts, key: id, offerId: null };
     }
     if (inserted.error.code !== "23505") throw inserted.error;
 
     const held = await db
       .from("email_log")
-      .select("id, attempts, status, error")
+      .select("id, attempts, status")
       .eq("kind", kind)
       .eq("ref", candidate.ref)
       .single();
@@ -87,14 +96,12 @@ export function mailer(db: Db, config: MailConfig) {
       .eq("id", held.data.id)
       .eq("status", "failed")
       .eq("attempts", held.data.attempts)
-      .select("id, attempts")
+      .select("id, attempts, promo_code_id")
       .maybeSingle();
     if (retaken.error) throw retaken.error;
     if (!retaken.data) return null;
-    // A cut-off send may have gone out, so its retry keeps the same key and Resend won't mail it twice.
-    const { id, attempts } = held.data;
-    const turn = held.data.error === CUT_OFF ? attempts : attempts + 1;
-    return { ...retaken.data, key: `${id}-${turn}` };
+    const { id, attempts, promo_code_id } = retaken.data;
+    return { id, attempts, key: id, offerId: promo_code_id ?? null };
   }
 
   /* Hands back sends that were cut off midway. One with no discount code is retried by a later sweep.
@@ -125,8 +132,8 @@ export function mailer(db: Db, config: MailConfig) {
     return { retried: retried.data.length, raised: raised.data.length };
   }
 
-  /* Hands one message to Resend and returns its id. Confirmations get no one-click unsubscribe:
-     they are receipts, not a list. */
+  /* Hands one message to Resend and returns its id. Any error but MailRefused may still have sent it.
+     Confirmations get no one-click unsubscribe: they are receipts, not a list. */
   async function deliver(
     to: string,
     kind: MailKind,
@@ -161,12 +168,35 @@ export function mailer(db: Db, config: MailConfig) {
       }),
     });
     const answer = await response.json().catch(() => ({}));
-    if (!response.ok || !answer.id) {
-      throw new Error(
-        `resend answered ${response.status}: ${answer.message ?? "no id"}`,
-      );
+    if (response.ok && answer.id) return answer.id;
+    const message = `resend answered ${response.status}: ${answer.message ?? "no id"}`;
+    // A 409 means an earlier try under this key was taken; a 408, a 5xx or a cut-short answer proves nothing.
+    const refused =
+      response.status >= 400 &&
+      response.status < 500 &&
+      ![408, 409].includes(response.status);
+    throw refused ? new MailRefused(message) : new Error(message);
+  }
+
+  /* `deliver` for a sweep's discount code: an unclear answer is asked again at once under the same key,
+     because the kept code stops email_candidates from offering this send to a later sweep. */
+  async function deliverCoded(
+    ...message: Parameters<typeof deliver>
+  ): Promise<string> {
+    let unclear: unknown = null;
+    for (let tries = 0; tries < MAX_ATTEMPTS; tries += 1) {
+      if (tries > 0) {
+        await new Promise((resolve) => setTimeout(resolve, 1000 * tries));
+      }
+      try {
+        return await deliver(...message);
+      } catch (cause) {
+        // A refusal says nothing about an earlier try that was unclear.
+        if (cause instanceof MailRefused && !unclear) throw cause;
+        if (!(cause instanceof MailRefused)) unclear = cause;
+      }
     }
-    return answer.id;
+    throw unclear;
   }
 
   async function sendConfirmation(
@@ -232,5 +262,12 @@ export function mailer(db: Db, config: MailConfig) {
     return order ? await sendConfirmation(order, null) : "done";
   }
 
-  return { claim, deliver, releaseCutOff, sendConfirmation, confirmPurchase };
+  return {
+    claim,
+    deliver,
+    deliverCoded,
+    releaseCutOff,
+    sendConfirmation,
+    confirmPurchase,
+  };
 }

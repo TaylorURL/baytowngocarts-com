@@ -2,6 +2,10 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 // @ts-ignore
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  promoCodes,
+  type MintedOffer,
+} from "../_shared/services/checkout/PromoCodeService.ts";
 import { checkouts } from "../_shared/services/checkout/CheckoutService.ts";
 import {
   CHECKOUT_KINDS,
@@ -9,15 +13,15 @@ import {
   OFFER_KINDS,
   ORDER_KIND,
   centralHour,
-  newPromoCode,
   renderEmail,
   type CartLine,
   type EmailKind,
   type Kind,
-  type Offer,
-} from "../_shared/services/emails/MailTemplateService.ts";
+} from "../_shared/utils/emails/MailTemplateUtility.ts";
 import {
+  CUT_OFF_CODE,
   MAX_ATTEMPTS,
+  MailRefused,
   mailer,
   type OrderDue,
 } from "../_shared/services/emails/MailService.ts";
@@ -39,13 +43,16 @@ const db = createClient(SUPABASE_URL, env("SUPABASE_SERVICE_ROLE_KEY"), {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-const { claim, deliver, releaseCutOff, sendConfirmation } = mailer(db, {
-  resendKey: RESEND_API_KEY,
-  from: env("EMAIL_FROM") || "Speedway 146 <hello@baytowngokarts.com>",
-  // Replies go to the domain, and email-inbound forwards them to the track's Gmail.
-  replyTo: env("EMAIL_REPLY_TO") || "hello@baytowngokarts.com",
-  confirmationsOn: CONFIRMATIONS_ON,
-});
+const { claim, deliver, deliverCoded, releaseCutOff, sendConfirmation } =
+  mailer(db, {
+    resendKey: RESEND_API_KEY,
+    from: env("EMAIL_FROM") || "Speedway 146 <hello@baytowngokarts.com>",
+    // Replies go to the domain, and email-inbound forwards them to the track's Gmail.
+    replyTo: env("EMAIL_REPLY_TO") || "hello@baytowngokarts.com",
+    confirmationsOn: CONFIRMATIONS_ON,
+  });
+
+const { mintOffer } = promoCodes(db);
 
 const { recover, settleOpen } = checkouts(db, STRIPE_SECRET_KEY);
 
@@ -115,34 +122,6 @@ const unsubscribePage = (token: string) =>
 const unsubscribeOneClick = (token: string) =>
   `${SUPABASE_URL}/functions/v1/email-unsubscribe?token=${encodeURIComponent(token)}`;
 
-async function mintOffer(
-  kind: Kind,
-  userId: string,
-): Promise<Offer & { id: string }> {
-  const expiresAt = new Date(
-    Date.now() + (OFFER_LIFETIME_MS[kind] ?? 72 * HOUR_MS),
-  );
-  // A clash on the unique code is a one-in-a-billion draw; one more try covers it.
-  for (let tries = 0; tries < 2; tries += 1) {
-    const code = newPromoCode();
-    const { data, error } = await db
-      .from("promo_codes")
-      .insert({
-        code,
-        user_id: userId,
-        percent_off: OFFER_PERCENT,
-        reason: kind,
-        expires_at: expiresAt.toISOString(),
-      })
-      .select("id")
-      .single();
-    if (!error)
-      return { id: data.id, code, percentOff: OFFER_PERCENT, expiresAt };
-    if (error.code !== "23505") throw error;
-  }
-  throw new Error("could not mint a unique promo code");
-}
-
 const WRITE_TRIES = 3;
 
 /* Runs one database write, trying again after a short pause when it errors. */
@@ -169,18 +148,35 @@ async function sendOne(
   const held = await claim(kind, candidate, to);
   if (!held) return "held";
 
-  let offer: (Offer & { id: string }) | null = null;
+  let offer: MintedOffer | null = null;
+  let posted = false;
   let delivered = false;
   try {
-    if (OFFER_KINDS.includes(kind))
-      offer = await mintOffer(kind, candidate.user_id);
+    if (OFFER_KINDS.includes(kind)) {
+      const minted = await mintOffer(
+        {
+          user_id: candidate.user_id,
+          percent_off: OFFER_PERCENT,
+          reason: kind,
+        },
+        OFFER_LIFETIME_MS[kind] ?? 72 * HOUR_MS,
+      );
+      offer = minted;
+      await withRetries(() =>
+        db
+          .from("email_log")
+          .update({ promo_code_id: minted.id })
+          .eq("id", held.id),
+      );
+    }
     const email = renderEmail({
       kind,
       items: candidate.items,
       offer,
       unsubscribeUrl: unsubscribePage(candidate.unsubscribe_token),
     });
-    const providerId = await deliver(
+    posted = true;
+    const providerId = await (offer ? deliverCoded : deliver)(
       to,
       kind,
       email,
@@ -229,6 +225,18 @@ async function sendOne(
       candidate.ref,
       message,
     );
+    // The customer may hold this code, so it keeps working and the send is raised instead of minting another.
+    if (offer && posted && !(cause instanceof MailRefused)) {
+      await db
+        .from("email_log")
+        .update({
+          status: "failed",
+          attempts: MAX_ATTEMPTS,
+          error: CUT_OFF_CODE,
+        })
+        .eq("id", held.id);
+      return "failed";
+    }
     // A code nobody received is withdrawn, so the retry mints a fresh one and the 90-day limit isn't spent.
     if (offer) await db.from("promo_codes").delete().eq("id", offer.id);
     await db
@@ -239,9 +247,8 @@ async function sendOne(
   }
 }
 
-/* Emails that failed their last allowed try and that no later sweep will send. Each one keeps every
-   answer failed until it is put right: the cause fixed and its attempts set back to 0 so the next
-   sweep sends it, or the row deleted. */
+/* Emails that failed their last allowed try. Each keeps every answer failed until its attempts are set
+   back to 0, so the next sweep sends it, or its row is deleted. */
 async function givenUp() {
   const since = new Date(Date.now() - GIVEN_UP_DAYS * 24 * HOUR_MS);
   const { data, error } = await db

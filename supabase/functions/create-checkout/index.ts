@@ -4,6 +4,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@13.10.0?target=deno";
 // @ts-ignore
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { promoHolds } from "../_shared/services/checkout/PromoHoldService.ts";
 
 // @ts-ignore
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
@@ -24,6 +25,15 @@ const supabaseClient = createClient(
     },
   },
 );
+
+const { close, hold } = promoHolds(supabaseClient, stripe.checkout.sessions);
+
+const HOLD_REFUSALS = {
+  used: "That promo code has already been used.",
+  settling:
+    "A payment with that promo code is still going through. Remove the code, or try again once it has.",
+  superseded: "Checkout was opened again. Please use the newest page.",
+};
 
 const ALLOWED_ORIGIN = "https://baytowngokarts.com";
 
@@ -342,8 +352,8 @@ serve(async (req) => {
 
     const session = await stripe.checkout.sessions.create(sessionConfig);
 
-    // Feeds the cart reminder if the session expires unpaid. A failure only costs a reminder, so it is logged.
-    const { error: attemptError } = await supabaseClient
+    // Feeds the cart reminder if the session expires unpaid, and holds the promo code while it is open.
+    const { data: attempt, error: attemptError } = await supabaseClient
       .from("checkout_attempts")
       .insert({
         user_id: userId,
@@ -352,9 +362,29 @@ serve(async (req) => {
         items: items.map((item) => ({ id: item.id, quantity: item.quantity })),
         promo_code_id: usePromo && promo ? promo.id : null,
         expires_at: new Date(expiresAt * 1000).toISOString(),
-      });
+      })
+      .select("id, stripe_session_id, status, created_at")
+      .single();
     if (attemptError) {
       console.error("Error recording checkout attempt:", attemptError);
+    }
+
+    if (usePromo && promo) {
+      let outcome;
+      try {
+        if (attemptError) throw attemptError;
+        outcome = await hold(promo.id, attempt);
+      } catch (error) {
+        // Without the hold the code could be spent twice, so this checkout can't stay payable.
+        await close(session.id);
+        throw error;
+      }
+      if (outcome !== "held") {
+        return new Response(JSON.stringify({ error: HOLD_REFUSALS[outcome] }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 409,
+        });
+      }
     }
 
     return new Response(

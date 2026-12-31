@@ -30,6 +30,18 @@ const rebuild = (lines) =>
     return [{ product, quantity }];
   });
 
+const STORAGE_KEY = "speedway146-cart";
+
+/* The saved cart, read back first so a change builds on what another tab saved. */
+const latest = (get) => {
+  try {
+    if (localStorage.getItem(STORAGE_KEY) !== null) useCart.persist.rehydrate();
+  } catch {
+    // With storage blocked, this tab's own cart is all there is.
+  }
+  return get();
+};
+
 /* Persisted, because checkout leaves for Stripe with a full page load. `skipHydration` keeps the
    saved cart out of hydration (the prerendered header has an empty cart); App reads it back after. */
 export const useCart = create(
@@ -38,7 +50,7 @@ export const useCart = create(
       items: [],
       promoCode: "",
       addItem: (product, quantity = 1) => {
-        const items = get().items;
+        const { items } = latest(get);
         const existingItem = items.find(
           (item) => item.product.id === product.id,
         );
@@ -56,7 +68,7 @@ export const useCart = create(
       },
       /* One write for a whole selection, so subscribers re-render once, not once per line. */
       addItems: (entries) => {
-        const items = [...get().items];
+        const items = [...latest(get).items];
         entries.forEach(({ product, quantity }) => {
           if (!(quantity > 0)) return;
           const index = items.findIndex(
@@ -76,11 +88,15 @@ export const useCart = create(
       /* Replaces the cart with saved lines, as a reminder email's link does. */
       restoreItems: (lines) => {
         const items = rebuild(lines);
-        if (items.length) set({ items });
+        if (!items.length) return;
+        latest(get);
+        set({ items });
       },
       removeItem: (productId) => {
         set({
-          items: get().items.filter((item) => item.product.id !== productId),
+          items: latest(get).items.filter(
+            (item) => item.product.id !== productId,
+          ),
         });
       },
       updateQuantity: (productId, quantity) => {
@@ -89,18 +105,31 @@ export const useCart = create(
           return;
         }
         set({
-          items: get().items.map((item) =>
+          items: latest(get).items.map((item) =>
             item.product.id === productId ? { ...item, quantity } : item,
           ),
         });
       },
-      setPromoCode: (promoCode) =>
+      setPromoCode: (promoCode) => {
+        latest(get);
         set({
           promoCode: String(promoCode || "")
             .trim()
             .toUpperCase(),
-        }),
-      clearCart: () => set({ items: [], promoCode: "" }),
+        });
+      },
+      /* Takes out what an order paid for and the code it used, and leaves anything added since. */
+      takeOut: (lines, usedCode) => {
+        const { items, promoCode } = latest(get);
+        const bought = new Map(lines.map(({ id, quantity }) => [id, quantity]));
+        set({
+          items: items.flatMap((item) => {
+            const left = item.quantity - (bought.get(item.product.id) ?? 0);
+            return left > 0 ? [{ ...item, quantity: left }] : [];
+          }),
+          promoCode: usedCode === promoCode ? "" : promoCode,
+        });
+      },
       getTotal: () =>
         get().items.reduce(
           (total, item) =>
@@ -111,7 +140,7 @@ export const useCart = create(
         get().items.reduce((total, item) => total + item.quantity, 0),
     }),
     {
-      name: "speedway146-cart",
+      name: STORAGE_KEY,
       version: 1,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
