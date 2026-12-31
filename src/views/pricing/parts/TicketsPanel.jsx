@@ -1,12 +1,12 @@
-import { STRIPE_PRODUCTS } from "../../constants/checkout/StripeConstants.js";
-import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
-import { UNLIMITED_WRISTBAND_SPECIAL } from "../../constants/promos/SpecialConstants.js";
-import Band from "../ui/Band.jsx";
-import Button from "../ui/Button.jsx";
-import FactList from "../ui/FactList.jsx";
-import Photo from "../ui/Photo.jsx";
-import PriceTable from "../ui/PriceTable.jsx";
-import SectionHeading from "../ui/SectionHeading.jsx";
+import { STRIPE_PRODUCTS } from "../../../constants/checkout/StripeConstants.js";
+import { PHOTOS } from "../../../constants/galleries/PhotoConstants.js";
+import { UNLIMITED_WRISTBAND_SPECIAL } from "../../../constants/promos/SpecialConstants.js";
+import Band from "../../../components/ui/Band.jsx";
+import Button from "../../../components/ui/Button.jsx";
+import FactList from "../../../components/ui/FactList.jsx";
+import Photo from "../../../components/ui/Photo.jsx";
+import PriceTable from "../../../components/ui/PriceTable.jsx";
+import SectionHeading from "../../../components/ui/SectionHeading.jsx";
 
 const TICKET_FACTS = [
   { label: "One ticket", value: "One five-minute race, adult or kid kart." },

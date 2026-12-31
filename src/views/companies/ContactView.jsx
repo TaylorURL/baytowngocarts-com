@@ -1,4 +1,4 @@
-import ContactForm from "../../components/forms/ContactForm.jsx";
+import ContactForm from "./parts/ContactForm.jsx";
 import PageHero from "../../components/layout/PageHero.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import Button from "../../components/ui/Button.jsx";

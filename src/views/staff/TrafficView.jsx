@@ -145,12 +145,18 @@ export default function TrafficView() {
   }, [isStaff, staffLoading, navigate]);
 
   useEffect(() => {
+    let current = true;
     const fetchTraffic = async () => {
       setLoading(true);
-      setTraffic(await getTrafficStats(timeRange));
+      const views = await getTrafficStats(timeRange);
+      if (!current) return;
+      setTraffic(views);
       setLoading(false);
     };
     fetchTraffic();
+    return () => {
+      current = false;
+    };
   }, [timeRange]);
 
   const pageViews = useMemo(

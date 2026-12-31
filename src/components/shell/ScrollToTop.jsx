@@ -11,9 +11,8 @@ const loaded = () =>
 
 const nextFrame = () => new Promise((done) => requestAnimationFrame(done));
 
-/* The browser jumps to a landing link's section before the bands above it have their real height, so it
-   can stop in the wrong place. The section is placed here, and again once photos and fonts are in.
-   Nothing moves after the visitor's own input, which index.html records from the first byte. */
+/* The browser jumps to a landing link's section before the bands above it have their real height, so it is placed
+   here, and again once photos and fonts are in, unless the visitor has moved (index.html records that). */
 const land = async (section) => {
   const input = window.visitorInput;
   const list = section?.parentElement;
@@ -35,9 +34,8 @@ const land = async (section) => {
   input?.stop();
 };
 
-/* Brings a link's section into view: the one in its hash, or the one a menu link names in its state.
-   Rendered beside the page, so it runs once that section exists. The location key changes on every
-   visit, so choosing the same link again scrolls again. */
+/* Brings the section named by a link's hash or state into view. Rendered beside the page, so that section exists.
+   The location key changes on every visit, so choosing the same link again scrolls again. */
 export const HashTarget = () => {
   const { pathname, hash, state, key } = useLocation();
   const named = state?.section;

@@ -1,15 +1,15 @@
-import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
+import { CONTACT_INFO } from "../../../constants/businesses/BusinessConstants.js";
 import {
   PARTY_ROOM,
   STRIPE_PARTY_PACKAGES,
-} from "../../constants/checkout/StripeConstants.js";
-import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
-import Band from "../ui/Band.jsx";
-import Button from "../ui/Button.jsx";
-import FactList from "../ui/FactList.jsx";
-import Photo from "../ui/Photo.jsx";
-import SectionHeading from "../ui/SectionHeading.jsx";
-import OrderLine from "./OrderLine.jsx";
+} from "../../../constants/checkout/StripeConstants.js";
+import { PHOTOS } from "../../../constants/galleries/PhotoConstants.js";
+import Band from "../../../components/ui/Band.jsx";
+import Button from "../../../components/ui/Button.jsx";
+import FactList from "../../../components/ui/FactList.jsx";
+import Photo from "../../../components/ui/Photo.jsx";
+import SectionHeading from "../../../components/ui/SectionHeading.jsx";
+import OrderLine from "../../../components/pricing/OrderLine.jsx";
 
 const PACKAGES = STRIPE_PARTY_PACKAGES.filter((p) => !p.isUpgrade);
 const UPGRADES = STRIPE_PARTY_PACKAGES.filter((p) => p.isUpgrade);

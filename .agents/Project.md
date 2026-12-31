@@ -11,7 +11,7 @@ Website for Speedway 146, a go-kart track in Baytown, Texas: race tickets, party
 npm install
 cp .env.example .env    # then set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
 npm run dev
-npm run build           # client build, SSR build of src/EntryServer.jsx, then scripts/prerender.js
+npm run build           # client build, SSR build of src/EntryServer.jsx, then scripts/PrerenderService.js
 npm run format:check
 npm run lint
 ```

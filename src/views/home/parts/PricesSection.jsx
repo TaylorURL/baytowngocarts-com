@@ -1,10 +1,10 @@
-import { BOUNCE_PRICING } from "../../constants/attractions/BounceConstants.js";
-import { STRIPE_PRODUCTS } from "../../constants/checkout/StripeConstants.js";
-import Band from "../ui/Band.jsx";
-import Button from "../ui/Button.jsx";
-import PriceTable from "../ui/PriceTable.jsx";
-import SectionHeading from "../ui/SectionHeading.jsx";
-import Wing from "../ui/Wing.jsx";
+import { BOUNCE_PRICING } from "../../../constants/attractions/BounceConstants.js";
+import { STRIPE_PRODUCTS } from "../../../constants/checkout/StripeConstants.js";
+import Band from "../../../components/ui/Band.jsx";
+import Button from "../../../components/ui/Button.jsx";
+import PriceTable from "../../../components/ui/PriceTable.jsx";
+import SectionHeading from "../../../components/ui/SectionHeading.jsx";
+import Wing from "../../../components/ui/Wing.jsx";
 
 const RACE_ROWS = STRIPE_PRODUCTS.map(({ id, tickets, perRace, price }) => ({
   key: id,

@@ -4,7 +4,7 @@ import Button from "../../components/ui/Button.jsx";
 import Icon from "../../components/ui/Icon.jsx";
 import Wing from "../../components/ui/Wing.jsx";
 import PageHero from "../../components/layout/PageHero.jsx";
-import TopicRail from "../../components/faqs/TopicRail.jsx";
+import TopicRail from "./parts/TopicRail.jsx";
 import RouteMeta from "../../components/shell/RouteMeta.jsx";
 import useHydrated from "../../hooks/rendering/useHydrated.js";
 import useSectionSpy from "../../hooks/scroll/useSectionSpy.js";
@@ -181,9 +181,8 @@ const FAQView = () => {
     (s) => s.id,
   );
 
-  /* The served page holds every answer, so filtering it shortens the page under whoever is already
-     further down: they go to the topic in the address, or to the top of the answers when that is
-     empty or the answers now start behind the header. */
+  /* Filtering shortens the served page under whoever is already further down, so they are taken
+     to the topic in the address, or to the top of the answers. */
   const answersRef = useRef(null);
   const filteredRef = useRef(false);
   useEffect(() => {

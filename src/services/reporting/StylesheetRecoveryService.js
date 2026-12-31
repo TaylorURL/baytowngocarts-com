@@ -84,11 +84,13 @@ function askAgain(url, next) {
 }
 function reloadForStylesheet(url) {
   try {
-    if (sessionStorage.getItem(STYLE_MARK) !== null) {
+    var spent = sessionStorage.getItem(STYLE_MARK) !== null;
+    if (!spent) sessionStorage.setItem(STYLE_MARK, url);
+    // A mark that didn't stick would let the page reload forever.
+    if (spent || sessionStorage.getItem(STYLE_MARK) !== url) {
       giveUpStylesheet();
       return;
     }
-    sessionStorage.setItem(STYLE_MARK, url);
   } catch (ignored) {
     giveUpStylesheet();
     return;
@@ -148,10 +150,8 @@ export function recoverStylesheet(url, optional) {
     return;
   }
   askAgain(url, function () {
-    // An optional sheet (like the extra font weights) is never reloaded over and never carries the notice,
-    // but it is asked for on the same spread clock as the design's own sheet: it is attached once the page
-    // has settled, so what loses it is a handover, a sleeping laptop or a cut-off response, and an ask in
-    // the same instant fails the same way. Only once the asks are spent is the failure reported.
+    // An optional sheet (like the extra font weights) never reloads the page or shows the notice.
+    // Its asks are spread out too, because one in the same instant fails the same way.
     if (optional) {
       var spent = styleAsks[url] || 0;
       if (spent >= STYLE_ASKS) {

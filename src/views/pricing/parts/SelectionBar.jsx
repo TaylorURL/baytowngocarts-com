@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { formatDollars } from "../../utils/format/FormatUtility.js";
-import Button from "../ui/Button.jsx";
-import OrderStatus from "./OrderStatus.jsx";
+import { formatDollars } from "../../../utils/format/FormatUtility.js";
+import Button from "../../../components/ui/Button.jsx";
+import OrderStatus from "../../../components/pricing/OrderStatus.jsx";
 
 /* Docked to the bottom while something is picked. Its measured height goes out as --docked-reserve,
    which the footer uses as padding. Measured because it changes with width. */

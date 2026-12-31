@@ -18,11 +18,13 @@ function reloadSpent() {
   }
 }
 
+/* Says whether the mark was kept. Without it, the page would reload forever. */
 function spendReload(chunk) {
   try {
     sessionStorage.setItem(RELOAD_MARK, chunk);
+    return sessionStorage.getItem(RELOAD_MARK) === chunk;
   } catch {
-    // sessionStorage can be blocked; then there is no mark to spend.
+    return false;
   }
 }
 
@@ -66,8 +68,7 @@ export function withBuildRefresh(loader) {
   };
   const refresh = (error) => {
     window.dispatchEvent(new Event(REFRESH_EVENT));
-    if (reloadSpent()) throw error;
-    spendReload(chunk);
+    if (reloadSpent() || !spendReload(chunk)) throw error;
     window.location.reload();
     /* The page is reloading, so this promise never settles. */
     return new Promise(() => {});

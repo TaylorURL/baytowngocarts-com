@@ -1,11 +1,11 @@
-import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
-import { STRIPE_PARTY_PACKAGES } from "../../constants/checkout/StripeConstants.js";
-import Band from "../ui/Band.jsx";
-import Button from "../ui/Button.jsx";
-import Photo from "../ui/Photo.jsx";
-import SectionHeading from "../ui/SectionHeading.jsx";
-import Wing from "../ui/Wing.jsx";
+import { CONTACT_INFO } from "../../../constants/businesses/BusinessConstants.js";
+import { PHOTOS } from "../../../constants/galleries/PhotoConstants.js";
+import { STRIPE_PARTY_PACKAGES } from "../../../constants/checkout/StripeConstants.js";
+import Band from "../../../components/ui/Band.jsx";
+import Button from "../../../components/ui/Button.jsx";
+import Photo from "../../../components/ui/Photo.jsx";
+import SectionHeading from "../../../components/ui/SectionHeading.jsx";
+import Wing from "../../../components/ui/Wing.jsx";
 
 const [PARTY, ...UPGRADES] = STRIPE_PARTY_PACKAGES;
 

@@ -9,13 +9,9 @@ import {
   SITE_URL,
 } from "../../constants/emails/MailConstants.ts";
 import type { Email, EmailInput } from "../../models/emails/Mail.ts";
-import {
-  blockHtml,
-  blockText,
-  checkerStrip,
-} from "../../utils/emails/MailBlockUtility.ts";
-import { contentFor } from "../../utils/emails/MailContentUtility.ts";
-import { escapeHtml } from "../../utils/emails/MailFormatUtility.ts";
+import { blockHtml, blockText, checkerStrip } from "./MailBlockUtility.ts";
+import { contentFor } from "./MailContentUtility.ts";
+import { escapeHtml } from "./MailFormatUtility.ts";
 
 export { SITE_URL };
 export {
@@ -40,7 +36,7 @@ export {
   formatDay,
   novemberOpen,
   siteUrl,
-} from "../../utils/emails/MailFormatUtility.ts";
+} from "./MailFormatUtility.ts";
 
 const PROMO_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 

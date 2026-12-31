@@ -29,7 +29,8 @@ export type StripeSession = {
   customer_email: string | null;
   customer_details?: { email: string | null } | null;
   metadata?: Record<string, string> | null;
-  payment_intent?: string | { id: string; created: number } | null;
+  payment_intent?:
+    string | { id: string; created: number; status?: string } | null;
 };
 
 export type PurchaseItem = {
@@ -53,10 +54,26 @@ export type PurchaseRow = {
 };
 
 /* Finished and paid. A bank debit can finish a session before it pays. */
-export const isPaid = (session: StripeSession) =>
+export const isPaid = (
+  session: Pick<StripeSession, "status" | "payment_status">,
+) =>
   session.status === "complete" &&
   (session.payment_status === "paid" ||
     session.payment_status === "no_payment_required");
+
+/* Finished, but the payment then failed. One still on its way is neither paid nor failed. */
+export function paymentFailed(
+  session: Pick<StripeSession, "status" | "payment_status" | "payment_intent">,
+): boolean {
+  const intent = session.payment_intent;
+  return (
+    session.status === "complete" &&
+    session.payment_status === "unpaid" &&
+    !!intent &&
+    typeof intent === "object" &&
+    ["requires_payment_method", "canceled"].includes(intent.status ?? "")
+  );
+}
 
 /* Whether this site opened the session, judged by where it sends the buyer. */
 export function isSiteSession(session: StripeSession): boolean {

@@ -6,6 +6,7 @@ import {
   createCheckoutSession,
   lookUpPromo,
 } from "../../services/checkout/CheckoutService.js";
+import { savePending } from "../../services/checkout/PendingPurchaseService.js";
 import {
   calculateFees,
   discountName,
@@ -31,8 +32,6 @@ export const metadata = {
   robots: "noindex, follow",
   crumbs: [{ name: "Cart", path: "/cart" }],
 };
-
-const PENDING_PURCHASE_KEY = "pendingPurchase";
 
 function CartItemRow({ item, onUpdateQuantity, onRemove }) {
   const { product, quantity } = item;
@@ -176,21 +175,21 @@ export default function CartView() {
         quantity: item.quantity,
       }));
       const fees = calculateFees(getTotal(), getTotalItems(), promoPercent);
-      localStorage.setItem(
-        PENDING_PURCHASE_KEY,
-        JSON.stringify({
-          items: checkoutItems,
-          subtotal: fees.subtotal,
-          serviceFee: fees.serviceFee,
-          total: fees.total,
-          totalQuantity: getTotalItems(),
-        }),
-      );
-      const checkoutUrl = await createCheckoutSession(
+      const usedCode = fees.usePromo ? promoCode : "";
+      const totalQuantity = getTotalItems();
+      const { url, sessionId } = await createCheckoutSession(
         checkoutItems,
-        fees.usePromo ? promoCode : undefined,
+        usedCode,
       );
-      window.location.href = checkoutUrl;
+      savePending(sessionId, {
+        items: checkoutItems,
+        subtotal: fees.subtotal,
+        serviceFee: fees.serviceFee,
+        total: fees.total,
+        totalQuantity,
+        promoCode: usedCode,
+      });
+      window.location.href = url;
     } catch (error) {
       alert(
         `Unable to process checkout: ${error.message || "Please try again."}`,

@@ -36,8 +36,8 @@ class ErrorBoundary extends Component {
     setTimeout(onDetached, 0);
   }
   render() {
-    if (this.state.hasError) return this.props.fallback ?? <DefaultFallback />;
-    return this.props.children;
+    const { children, fallback = <DefaultFallback /> } = this.props;
+    return this.state.hasError ? fallback : children;
   }
 }
 export default ErrorBoundary;

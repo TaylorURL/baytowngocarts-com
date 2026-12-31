@@ -8,14 +8,12 @@ import {
 } from "react";
 import { useLocation } from "react-router-dom";
 import ErrorBoundary from "../shell/ErrorBoundary.jsx";
-import { withBuildRefresh } from "../../services/routes/ChunkRecoveryService.js";
 import { whenSettled } from "../../utils/timing/IdleUtility.js";
 import { hasStoredSession } from "../../services/supabase/SupabaseService.js";
 import { useCart } from "../../hooks/carts/useCart.js";
 
-const EmailOfferDialog = lazy(
-  withBuildRefresh(() => import("./EmailOfferDialog.jsx")),
-);
+/* No reload if the file is missing: the visitor may have a form half filled in, so the offer just stays closed. */
+const EmailOfferDialog = lazy(() => import("./EmailOfferDialog.jsx"));
 
 /* The dialog is its own chunk, loaded only when it opens. It opens 2 s after the page settles, on public pages only,
    and never for signed-in visitors, code holders, crawlers, PageSpeed runs, or within two weeks of being closed. */
@@ -43,7 +41,9 @@ const readChoice = () => {
   }
 };
 
+/* A sign-up in another tab outlasts a dialog closed in this one. */
 const remember = (state) => {
+  if (state === "dismissed" && readChoice()?.state === "claimed") return;
   try {
     window.localStorage.setItem(
       STORE_KEY,

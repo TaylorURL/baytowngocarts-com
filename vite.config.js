@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { SOFTWARE_RENDERER } from "./src/services/rendering/SoftwareRendererService.js";
+import { SOFTWARE_RENDERER } from "./src/constants/rendering/RendererConstants.js";
 
 const { version } = JSON.parse(readFileSync("./package.json", "utf8"));
 /* Set at build so the copyright year matches between the prerendered page and hydration.

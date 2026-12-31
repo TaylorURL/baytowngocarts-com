@@ -1,13 +1,13 @@
-import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
+import { PHOTOS } from "../../../constants/galleries/PhotoConstants.js";
 import {
   KART_CLASSES,
   RACING_FACTS,
-} from "../../constants/home/RacingConstants.js";
-import Band from "../ui/Band.jsx";
-import FactList from "../ui/FactList.jsx";
-import Photo from "../ui/Photo.jsx";
-import SectionHeading from "../ui/SectionHeading.jsx";
-import Wing from "../ui/Wing.jsx";
+} from "../../../constants/home/RacingConstants.js";
+import Band from "../../../components/ui/Band.jsx";
+import FactList from "../../../components/ui/FactList.jsx";
+import Photo from "../../../components/ui/Photo.jsx";
+import SectionHeading from "../../../components/ui/SectionHeading.jsx";
+import Wing from "../../../components/ui/Wing.jsx";
 
 const RacingSection = () => (
   <Band

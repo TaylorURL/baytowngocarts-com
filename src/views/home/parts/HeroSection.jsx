@@ -1,13 +1,13 @@
-import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
+import { PHOTOS } from "../../../constants/galleries/PhotoConstants.js";
 import {
   STRIPE_PARTY_PACKAGES,
   STRIPE_PRODUCTS,
-} from "../../constants/checkout/StripeConstants.js";
-import { FULL_HERO_SIZES } from "../../utils/images/ImageUtility.js";
-import Button from "../ui/Button.jsx";
-import OpenState from "../ui/OpenState.jsx";
-import Photo from "../ui/Photo.jsx";
-import Wing from "../ui/Wing.jsx";
+} from "../../../constants/checkout/StripeConstants.js";
+import { FULL_HERO_SIZES } from "../../../utils/images/ImageUtility.js";
+import Button from "../../../components/ui/Button.jsx";
+import OpenState from "../../../components/ui/OpenState.jsx";
+import Photo from "../../../components/ui/Photo.jsx";
+import Wing from "../../../components/ui/Wing.jsx";
 
 const [SINGLE_RACE] = STRIPE_PRODUCTS;
 const [PARTY] = STRIPE_PARTY_PACKAGES;

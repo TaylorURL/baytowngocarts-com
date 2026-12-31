@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import Button from "../ui/Button.jsx";
-import Field from "../ui/Field.jsx";
-import { CONTACT_INFO } from "../../constants/businesses/BusinessConstants.js";
-import { UNLIMITED_WRISTBAND_SPECIAL } from "../../constants/promos/SpecialConstants.js";
+import Button from "../../../components/ui/Button.jsx";
+import Field from "../../../components/ui/Field.jsx";
+import { CONTACT_INFO } from "../../../constants/businesses/BusinessConstants.js";
+import { UNLIMITED_WRISTBAND_SPECIAL } from "../../../constants/promos/SpecialConstants.js";
 
 const EMAIL_LINK = (
   <a
@@ -33,9 +33,8 @@ const Ready = () => {
   );
 };
 
-/* Runs from the served page, so a send works before the app's scripts arrive. The mail is built here
-   because Chromium turns "+" and "&" into spaces and line breaks when it sends a form to a mailto address.
-   `live` hands the form over to React; `sent` tells it that the mail app was already opened. */
+/* Lets a send work before the app's scripts arrive; `live` and `sent` hand the form over to React.
+   Builds the mail itself because Chromium garbles "+" and "&" when it sends a form to a mailto address. */
 const EARLY_SEND = `(function (form) {
   form.addEventListener("submit", function (event) {
     if (form.live) return;

@@ -1,0 +1,33 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 131,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "supabase/functions/_shared/services/checkout/PromoCodeService.ts": "minting a code moved here from both email functions, which each held a copy; the sweep had grown past 500 lines.",
+    "src/components/shell/ErrorBoundary.jsx": "an explicit null fallback draws nothing; before, it drew the full error screen in place of the offer.",
+    "src/components/offers/EmailOffer.jsx": "review finding accepted; the offer loads without the reload.",
+    "src/services/routes/ChunkRecoveryService.js": "review finding accepted; the stylesheet reload had the same gap and got the same read back.",
+    "supabase/functions/_shared/services/checkout/CheckoutService.ts": "review finding accepted; a finished checkout whose payment failed is closed as void, not expired, so no cart reminder goes out for it.",
+    "supabase/functions/email-offer/index.ts": "review finding accepted; the code is noted on the email_log row before the send, so a second sign-up try mails the same code.",
+    "supabase/functions/email-sweep/index.ts": "review finding accepted; a coded send with an unclear answer is asked again at once, because email_candidates leaves out an account with a code from the last 90 days, so a later sweep would never retry it with the code kept.",
+    "supabase/functions/_shared/services/emails/MailService.ts": "review finding accepted; every try of an email_log row uses the row's id as its key. Resend's documentation says a key is kept 24 hours and is checked against mail already sent, so a refused first try does not block the retry.",
+    "supabase/config.toml, performance-budget.json, deno and lint config": "names their tools look up.",
+    "index.html": "six Splice lines are build markers, not a comment block.",
+    "pendingPurchase": "one storage key with one entry per checkout, so a copy saved by an older build still reads.",
+    "supabase/functions/_shared/services/checkout/PromoHoldService.ts": "the hold uses columns checkout_attempts already has, so no migration is needed.",
+    "src/components/shell/ScrollToTop.jsx": "draws nothing, but it is a component the router mounts, so it stays in shell/.",
+    "src/components/pricing/OrderLine.jsx, OrderStatus.jsx, QuantityStepper.jsx": "the cart and the pricing page both use them.",
+    "src/components/layout/StaffNav.jsx": "two staff views use it, so it stays shared.",
+    "src/components/ui/Stars.jsx": "one user today, but it is a plain rating mark like the rest of ui/, so it stays there.",
+    "api/*": "Vercel paths; vercel.json and the public /api/version name them.",
+    "supabase/functions/*": "folder names stay, each with its callers in .conventions/conventions.json.",
+    "rounds": "run directly against step 3's end conditions, one agent, no loop."
+  },
+  "misses": []
+}

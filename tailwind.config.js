@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Colours come from the CSS vars in Theme.css. The function form keeps `/opacity` modifiers
-// working; a plain var() string makes Tailwind silently drop utilities like `bg-asphalt-950/80`.
+// Colours come from Theme.css. The function form keeps utilities like `bg-asphalt-950/80` working.
 const withAlpha =
   (cssVar) =>
   ({ opacityValue }) =>

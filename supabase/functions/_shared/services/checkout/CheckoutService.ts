@@ -3,6 +3,7 @@ import {
   isSiteSession,
   orderNumber,
   paidAt,
+  paymentFailed,
   purchaseRow,
   type PurchaseRow,
   type StripeLineItem,
@@ -118,8 +119,8 @@ export function checkouts(db: Db, stripeKey: string) {
     return recorded;
   }
 
-  /* Checks every open checkout on Stripe: paid ones are completed, expired or missing ones closed,
-     still-open ones left for the next run. A dry run writes nothing. */
+  /* Checks every open checkout on Stripe: paid ones are completed, expired, failed or missing ones closed,
+     open or still settling ones left for the next run. A dry run writes nothing. */
   async function settleOpen(dryRun: boolean) {
     const settled = {
       recorded: 0,
@@ -168,6 +169,8 @@ export function checkouts(db: Db, stripeKey: string) {
           continue;
         }
         if (session.status === "expired") status = "expired";
+        // Its promo code is free again, and no cart reminder goes out for it.
+        else if (paymentFailed(session)) status = "void";
       } else {
         settled.errors += 1;
         console.error(

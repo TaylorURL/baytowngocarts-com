@@ -1,7 +1,7 @@
-import { TESTIMONIALS } from "../../constants/testimonials/TestimonialConstants.js";
-import Band from "../ui/Band.jsx";
-import Stars from "../ui/Stars.jsx";
-import SectionHeading from "../ui/SectionHeading.jsx";
+import { TESTIMONIALS } from "../../../constants/testimonials/TestimonialConstants.js";
+import Band from "../../../components/ui/Band.jsx";
+import Stars from "../../../components/ui/Stars.jsx";
+import SectionHeading from "../../../components/ui/SectionHeading.jsx";
 
 const TestimonialSection = () => (
   <Band surface="concrete" labelledBy="reviews">

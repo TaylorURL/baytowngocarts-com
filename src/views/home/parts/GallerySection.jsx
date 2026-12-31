@@ -1,5 +1,5 @@
-import { PHOTOS } from "../../constants/galleries/PhotoConstants.js";
-import Photo from "../ui/Photo.jsx";
+import { PHOTOS } from "../../../constants/galleries/PhotoConstants.js";
+import Photo from "../../../components/ui/Photo.jsx";
 
 const PAIR = [
   { photo: PHOTOS.blackKart, number: "41", sponsor: "KV Weld Motorsports" },
