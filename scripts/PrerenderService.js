@@ -193,8 +193,18 @@ function applyHead(html, head) {
   return out.replace(VIEWPORT, () => `${VIEWPORT}\n${heroes}`);
 }
 
+/* The shell serves only the cart, sign-in, account and staff pages. It asks not to be indexed and
+   drops the home page's address, which would name those pages as copies of home. */
+function privateShell(html) {
+  const robots = { name: "robots", content: "noindex" };
+  return html
+    .replace(patternFor({ rel: "canonical" }), "")
+    .replace(patternFor({ property: "og:url" }), "")
+    .replace("</head>", () => `${renderTag(robots)}\n  </head>`);
+}
+
 /* Unprerendered paths get the bare shell; the home page's markup would mismatch their tree. */
-writeFileSync(join(DIST, "app.html"), shell);
+writeFileSync(join(DIST, "app.html"), privateShell(shell));
 process.stdout.write("  fallback shell -> dist/app.html\n");
 
 /* A 404 document too, so an unknown path returns a 404 status with the site's chrome. */

@@ -11,7 +11,7 @@ import RouteMeta from "../../components/shell/RouteMeta.jsx";
 export const metadata = {
   title: "About Speedway 146 | Baytown Go-Kart Track",
   description:
-    "Speedway 146 has run outdoor kart racing in Baytown since 2019. The track, the painted karts, the height each one needs and how a five-minute race is timed.",
+    "Speedway 146 has run outdoor kart racing in Baytown since 2019. The track, painted karts, the height each one needs and how a five-minute race is timed.",
   canonical: "/about",
   heroImage: "/images/16-phone.webp",
   robots: "index, follow",
